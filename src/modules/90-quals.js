@@ -182,7 +182,7 @@ function viewOrg() {
   return html`<div class="ph"><div><h1 style="font-size:28px">هيكل الفروع والفرق</h1><p>الفرع ← مدير المشروع ← المهندس ← المراقب ← الفنيون والمعدات، مع الأعمال المفتوحة وحالة الشهادات — والإسناد مباشرة باسم المهندس أو المراقب.</p></div></div>
   <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="chips" role="group" aria-label="الفرع"><button type="button" class="chip" aria-pressed="${bf === 'all'}" data-act="org-b" data-v="all">كل الفروع</button>${branches.map((b) => html`<button type="button" class="chip" aria-pressed="${bf === b}" data-act="org-b" data-v="${b}">${b} <span class="t-mut">${T[b].crews}</span></button>`)}</div>
     <input class="in" type="search" data-input="org-q" value="${q}" placeholder="اسم مهندس أو مراقب أو فني أو رقم فرقة…" aria-label="بحث في الهيكل" style="max-width:320px"></div></div>
-  ${orgDeptPanel()}
+  ${orgDeptPanel()}${orgPeople()}${supportPanel()}
   ${branches.filter((b) => bf === 'all' || b === bf).map((b) => { const B = T[b]; const engs = Object.values(B.engs).map((E) => Object.assign({}, E, { crews: E.crews.filter(hit) })).filter((E) => E.crews.length); if (!engs.length) return '';
     return html`<section class="orgb card"><header class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">${b}</h2><p class="t-mut" style="margin:2px 0 0">مدير المشروع: ${pmOf(b).join('، ') || 'غير محدد'}</p></div>
       <div class="orgk"><span><b>${Object.keys(B.engs).length}</b> مهندس</span><span><b>${B.crews}</b> فرقة</span><span><b>${B.people}</b> فرد</span><span><b>${B.jobs}</b> عمل مفتوح</span>${B.cb ? html`<span class="bad"><b>${B.cb}</b> فرد بشهادات منتهية</span>` : ''}</div></header>
@@ -244,7 +244,7 @@ function orgDeptPanel() {
     <div class="chips" role="group" aria-label="القسم"><button type="button" class="chip" data-act="org-d" data-v="" aria-pressed="${!df}">كل الأقسام</button>${Object.keys(DEPTS).map((k) => html`<button type="button" class="chip" data-act="org-d" data-v="${k}" aria-pressed="${df === k}">${DEPTS[k]}</button>`)}</div>
     <div class="tblw"><table class="tbl"><thead><tr><th>الفرع</th>${Object.keys(DEPTS).map((k) => html`<th>${DEPTS[k]}</th>`)}<th>الإجمالي</th></tr></thead><tbody>${B.map((b) => html`<tr><td><b>${b}</b></td>${Object.keys(DEPTS).map((k) => html`<td class="${df === k ? 'hl' : ''}">${T[b][k] || '—'}</td>`)}<td><b>${T[b].n}</b></td></tr>`)}</tbody></table></div>
     <h3 style="font-size:15px;margin:14px 0 6px">الموظفون حسب المهندس المسؤول${df ? ' — ' + DEPTS[df] : ''}</h3>
-    <ul class="orgengs">${EL.slice(0, 40).map(([n, c]) => html`<li><span>${n}</span><b>${c}</b></li>`)}</ul>${EL.length > 40 ? html`<p class="t-mut">+${EL.length - 40} مهندساً آخر في تقرير CSV.</p>` : ''}</section>`;
+    <ul class="orgengs">${EL.slice(0, 40).map(([n, c]) => html`<li><button type="button" class="lnk" data-act="org-e" data-v="${n}" aria-pressed="${UI.orgE === n}">${n}</button><b>${c}</b></li>`)}</ul>${EL.length > 40 ? html`<p class="t-mut">+${EL.length - 40} مهندساً آخر في تقرير CSV.</p>` : ''}</section>`;
 }
 function orgCsv() {
   const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FQ0n3M1e4vUZNpJV3GroxKy9pdnamVZ1nDRZ6ZkEjHY=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: blob: 'self' https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dW2grxOPWyn8PFa/4pXeDoOYsKj2AuBg7ygRMpkAE48=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: blob: 'self' https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F172A"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
@@ -537,6 +537,33 @@ html.pf-lock{overflow:hidden}
 .pf-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 @media (max-width:560px){.pfhost{place-items:end center;padding:0}.pf-card{border-radius:22px 22px 0 0;max-height:94dvh;transform:translateY(40px)}.pf-hero{border-radius:22px 22px 0 0}.pf-grid{grid-template-columns:1fr 1fr}.pf-photo{width:78px;height:78px;border-radius:22px}.pf-title h2{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.pf-card,.pf-photo{transform:none!important;transition:opacity 200ms ease}.pf-body [style*="--i"]{animation:pfFade 200ms ease forwards;transform:none}.pf-glow,.pf-photo img{animation:none}.pf-ring-fg{animation:none;stroke-dashoffset:var(--o)}@keyframes pfFade{to{opacity:1}}}
+/* v20 · auth hero (work-focused), dashboard work panel, org people, support */
+.auth .hero{justify-content:flex-start;gap:28px;flex:1 1 600px;padding:44px 48px}.auth .pane{flex:1 1 480px}
+.auth .hero h1{font-size:30px;line-height:1.4;letter-spacing:-.01em;max-width:620px}
+.auth-kicker{font-size:13px;font-weight:700;color:#7DD3FC;letter-spacing:.01em}
+.auth-pipe{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.auth-pipe li{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#E2E8F0;opacity:0;transform:translateY(6px);animation:pfIn 420ms cubic-bezier(.23,1,.32,1) forwards;animation-delay:calc(var(--i) * 50ms)}
+.auth-pipe li span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#38BDF8;color:#0F172A;font-size:11px}
+.auth .hero ul.auth-mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.auth .hero .auth-mods li{gap:10px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);line-height:1.5}
+.auth-mods .nv-i{flex:none;width:22px;height:22px;color:#38BDF8;margin-top:2px}.auth-mods b{display:block;font-size:14.5px;color:#F8FAFC}.auth-mods span{font-size:12.5px;color:#94A3B8}
+.auth-foot{margin-top:auto;display:grid;gap:12px}.auth-sec{display:flex;align-items:center;gap:8px;font-size:12.5px!important;color:#94A3B8!important;margin:0!important}.auth-sec .nv-i{width:16px;height:16px;color:#4ADE80}
+@media (max-width:640px){.auth .hero h1{font-size:24px}.auth .hero ul.auth-mods{grid-template-columns:1fr}.auth .hero{gap:20px}}
+@media (prefers-reduced-motion:reduce){.auth-pipe li{animation:none;opacity:1;transform:none}}
+.dwork{display:grid;gap:14px;margin-bottom:14px}.dw-n{font-size:15px;font-weight:800;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);vertical-align:middle}
+.dw-chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}.dw-chip.warn{background:color-mix(in srgb,#F59E0B 18%,transparent);color:#B45309}.dw-chip.bad{background:color-mix(in srgb,#DC2626 14%,transparent);color:#B91C1C}
+.dw-pipe{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}@media (max-width:1100px){.dw-pipe{grid-template-columns:repeat(5,minmax(0,1fr))}}@media (max-width:560px){.dw-pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dw-st{position:relative;display:grid;gap:2px;text-align:start;padding:10px 10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;cursor:pointer;overflow:hidden;transition:transform 160ms cubic-bezier(.23,1,.32,1),border-color 160ms ease}
+.dw-st:active{transform:scale(.97)}@media (hover:hover) and (pointer:fine){.dw-st:hover{border-color:var(--sc)}}
+.dw-st b{font-size:22px;line-height:1.1}.dw-st span{font-size:11.5px;color:var(--mut);line-height:1.35}
+.dw-st i{position:absolute;inset-inline-start:0;bottom:0;height:4px;width:calc(var(--w) * 1%);background:var(--sc);border-radius:0 4px 0 0}
+.dw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.dw-box{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start}.dw-box h3{font-size:14px;margin:0}
+.dw-perm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dw-perm li{display:grid;padding:8px;border-radius:10px;text-align:center;background:color-mix(in srgb,var(--tx) 4%,transparent)}.dw-perm b{font-size:20px}.dw-perm span{font-size:11px;color:var(--mut)}
+.dw-perm .dw-bad b{color:#DC2626}.dw-perm .dw-warn b{color:#D97706}.dw-perm .dw-ok b{color:#16A34A}
+.dw-bars{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dw-bars li{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;align-items:center;gap:8px;font-size:12.5px}.dw-bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dw-bars i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--acc) 70%,transparent);width:calc(var(--w) * 1%)}
+.orgpeople,.orgsupport{margin-top:12px;display:grid;gap:10px}.orgengs .lnk[aria-pressed=true]{color:var(--tx);text-decoration:none;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:6px;padding:0 6px}
+.supl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.supl li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.supl li.open{border-inline-start:4px solid #F59E0B}.supl li.done{border-inline-start:4px solid #16A34A}.supl p{margin:4px 0 0;font-size:13px}.supl .ok{color:#15803D}
 </style>
 </head>
 <body>
@@ -1522,7 +1549,7 @@ function flPersonCard(e) {
       <div class="pc-id"><button type="button" class="pc-name" data-act="pf-open" data-id="${e.id}" title="عرض الملف التعريفي — ${e.name}"><b>${triName(e.name)}</b></button><span>${l && l.role === 'مراقب' ? supTag(l.crew) : e.job || '—'}</span><span class="pc-st ${bad ? 'bad' : 'ok'}">${bad ? bad + ' يحتاج إجراء' : 'مكتمل'}</span></div></header>
     ${(e.certs && e.certs.length) || e.auth ? html`<button type="button" class="pc-q" data-act="q-sel" data-id="${e.id}" aria-label="الشهادات والتأهيل — ${e.name}">${certPill(e)}${e.auth ? html`<span class="qpill">تفويض ${e.auth.type}</span>` : ''}<span class="pc-q-go">الشهادات ←</span></button>` : ''}
     <dl class="pc-meta"><div><dt>الفرقة</dt><dd>${l ? l.crew.id + ' · ' + l.role : '—'}</dd></div><div><dt>المهندس المسؤول</dt><dd>${l && l.crew.eng ? l.crew.eng.name : '—'}</dd></div></dl>
-    <div class="row" style="gap:6px">${contactBtn(rk, e.name)}${E ? '' : html`<span class="pill mutp" title="التعديل للمهندس المسؤول عن الفرقة أو الموارد البشرية أو مدير المشروع">عرض فقط</span>`}</div>${contactRow(rk, { iqama: e.iqama, phone: e.phone })}
+    <div class="row" style="gap:6px"><button class="btn sm" type="button" data-act="pf-export" data-id="${e.id}" title="تصدير ومشاركة الملف عبر واتساب أو البريد">تصدير ومشاركة</button>${contactBtn(rk, e.name)}${E ? '' : html`<span class="pill mutp" title="التعديل للمهندس المسؤول عن الفرقة أو الموارد البشرية أو مدير المشروع">عرض فقط</span>`}</div>${contactRow(rk, { iqama: e.iqama, phone: e.phone })}
     ${e.xfer ? html`<p class="pc-xfer">نُقل من ${e.xfer.from}${e.xfer.fromEng ? ' (' + e.xfer.fromEng + ')' : ''} إلى ${e.xfer.to}${e.xfer.toEng ? ' (' + e.xfer.toEng + ')' : ''} · ${fmtD(e.xfer.tm.slice(0, 10))}. صلاحية التجديد وتحديث الملفات لدى المهندس الجديد.</p>` : ''}
     <ul class="pc-docs">${FL_CARD_DOCS.map((t, k) => { const s = st[k]; const d = s.d || {};
       return html`<li class="${s.lvl}"><i class="pc-dot" aria-hidden="true"></i><span class="pc-t">${t}</span><span class="pc-v">${s.lvl === 'na' ? 'غير مطلوب' : s.lvl === 'miss' ? 'غير مرفق' : d.exp ? (s.lvl === 'bad' ? 'منتهية ' : '') + d.exp : 'مرفق'}</span>
@@ -3364,7 +3391,7 @@ function viewOrg() {
   return html`<div class="ph"><div><h1 style="font-size:28px">هيكل الفروع والفرق</h1><p>الفرع ← مدير المشروع ← المهندس ← المراقب ← الفنيون والمعدات، مع الأعمال المفتوحة وحالة الشهادات — والإسناد مباشرة باسم المهندس أو المراقب.</p></div></div>
   <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="chips" role="group" aria-label="الفرع"><button type="button" class="chip" aria-pressed="${bf === 'all'}" data-act="org-b" data-v="all">كل الفروع</button>${branches.map((b) => html`<button type="button" class="chip" aria-pressed="${bf === b}" data-act="org-b" data-v="${b}">${b} <span class="t-mut">${T[b].crews}</span></button>`)}</div>
     <input class="in" type="search" data-input="org-q" value="${q}" placeholder="اسم مهندس أو مراقب أو فني أو رقم فرقة…" aria-label="بحث في الهيكل" style="max-width:320px"></div></div>
-  ${orgDeptPanel()}
+  ${orgDeptPanel()}${orgPeople()}${supportPanel()}
   ${branches.filter((b) => bf === 'all' || b === bf).map((b) => { const B = T[b]; const engs = Object.values(B.engs).map((E) => Object.assign({}, E, { crews: E.crews.filter(hit) })).filter((E) => E.crews.length); if (!engs.length) return '';
     return html`<section class="orgb card"><header class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">${b}</h2><p class="t-mut" style="margin:2px 0 0">مدير المشروع: ${pmOf(b).join('، ') || 'غير محدد'}</p></div>
       <div class="orgk"><span><b>${Object.keys(B.engs).length}</b> مهندس</span><span><b>${B.crews}</b> فرقة</span><span><b>${B.people}</b> فرد</span><span><b>${B.jobs}</b> عمل مفتوح</span>${B.cb ? html`<span class="bad"><b>${B.cb}</b> فرد بشهادات منتهية</span>` : ''}</div></header>
@@ -3426,7 +3453,7 @@ function orgDeptPanel() {
     <div class="chips" role="group" aria-label="القسم"><button type="button" class="chip" data-act="org-d" data-v="" aria-pressed="${!df}">كل الأقسام</button>${Object.keys(DEPTS).map((k) => html`<button type="button" class="chip" data-act="org-d" data-v="${k}" aria-pressed="${df === k}">${DEPTS[k]}</button>`)}</div>
     <div class="tblw"><table class="tbl"><thead><tr><th>الفرع</th>${Object.keys(DEPTS).map((k) => html`<th>${DEPTS[k]}</th>`)}<th>الإجمالي</th></tr></thead><tbody>${B.map((b) => html`<tr><td><b>${b}</b></td>${Object.keys(DEPTS).map((k) => html`<td class="${df === k ? 'hl' : ''}">${T[b][k] || '—'}</td>`)}<td><b>${T[b].n}</b></td></tr>`)}</tbody></table></div>
     <h3 style="font-size:15px;margin:14px 0 6px">الموظفون حسب المهندس المسؤول${df ? ' — ' + DEPTS[df] : ''}</h3>
-    <ul class="orgengs">${EL.slice(0, 40).map(([n, c]) => html`<li><span>${n}</span><b>${c}</b></li>`)}</ul>${EL.length > 40 ? html`<p class="t-mut">+${EL.length - 40} مهندساً آخر في تقرير CSV.</p>` : ''}</section>`;
+    <ul class="orgengs">${EL.slice(0, 40).map(([n, c]) => html`<li><button type="button" class="lnk" data-act="org-e" data-v="${n}" aria-pressed="${UI.orgE === n}">${n}</button><b>${c}</b></li>`)}</ul>${EL.length > 40 ? html`<p class="t-mut">+${EL.length - 40} مهندساً آخر في تقرير CSV.</p>` : ''}</section>`;
 }
 function orgCsv() {
   const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
@@ -3558,7 +3585,7 @@ function profileHtml(e) {
       <dl class="pf-grid">${pfRow('رقم الإقامة', iq, n(), true)}${pfRow('الرقم الوظيفي', e.empNo, n(), true)}${pfRow('الجنسية', e.nat, n())}${pfRow('الفرع', e.branch || (l && l.crew.branch), n())}${pfRow('القسم', dep, n())}${pfRow('المهندس المسؤول', empEngineer(e), n())}${pfRow('الفرقة', l ? l.crew.id + ' — ' + l.crew.name : '', n())}${pfRow('الموقع', l && l.crew.site, n())}${pfRow('أرقام الأقفال', e.auth && e.auth.locks, n(), true)}${pfRow('الاسم بالإنجليزية', e.auth && e.auth.en, n(), true)}</dl>
       ${certs.length ? html`<h3 class="pf-h" style="--i:${n()}">الشهادات والدورات</h3><ul class="pf-certs">${certs.map((c) => { const st = certState(c); return html`<li class="pf-${st.lvl}" style="--i:${n()}"><i aria-hidden="true"></i><span>${certLabel(c.code)}</span><small>${c.exp || '—'}</small></li>`; })}</ul>` : ''}
       ${docs.length ? html`<h3 class="pf-h" style="--i:${n()}">المستندات</h3><ul class="pf-docs">${docs.map(([t, x]) => html`<li class="pf-${x.lvl}" style="--i:${n()}"><span>${t}</span><small>${x.lvl === 'miss' ? 'غير مرفق' : x.d && x.d.exp ? x.d.exp : 'مرفق'}</small></li>`)}</ul>` : ''}
-      <div class="pf-acts" style="--i:${n()}">${contactBtn('pf-' + e.id, e.name)}<button class="btn sm" type="button" data-act="q-sel" data-id="${e.id}">الشهادات بالتفصيل</button>${cardEditable(e) ? html`<button class="btn sm" type="button" data-act="emp-edit" data-id="${e.id}">تعديل الملف</button>` : ''}</div>${contactRow('pf-' + e.id, { iqama: e.iqama, phone: e.phone })}
+      <div class="pf-acts" style="--i:${n()}"><button class="btn sm pri" type="button" data-act="pf-export" data-id="${e.id}">تصدير ومشاركة</button>${contactBtn('pf-' + e.id, e.name)}<button class="btn sm" type="button" data-act="q-sel" data-id="${e.id}">الشهادات بالتفصيل</button>${cardEditable(e) ? html`<button class="btn sm" type="button" data-act="emp-edit" data-id="${e.id}">تعديل الملف</button>` : ''}</div>${contactRow('pf-' + e.id, { iqama: e.iqama, phone: e.phone })}
     </div></section>`;
 }
 function profileMount() {
@@ -3583,6 +3610,144 @@ const PROFILE_ACT = {
   'pf-open': (d) => profileOpen(d.id),
   'pf-close': () => profileClose(),
 };
+
+// ---- module: 98-work.js ----
+// ================= 98 · work dashboard, profile export/share, staff moves, issuer/receiver support =================
+
+// ---------- dashboard: transactions at a glance (Odoo baskets, permits, offices, engineers) ----------
+function dashWork() {
+  const J = jobsV().filter((j) => j.flow && j.stage !== 'closed'); if (!J.length) return '';
+  const S = J.some((j) => j.pipe === 'sheet') ? FL_SHEET.filter((s) => s !== 'closed') : FL_FULL.filter((s) => s !== 'closed');
+  const by = (f) => { const m = {}; J.forEach((j) => { const k = f(j) || '—'; m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const cnt = S.map((s) => [s, J.filter((j) => j.stage === s).length]); const tot = J.length;
+  const pd = J.filter((j) => j.permitExp).map((j) => daysTo(j.permitExp));
+  const pb = [['منتهية', pd.filter((n) => n < 0).length, 'bad'], ['خلال 5 أيام', pd.filter((n) => n >= 0 && n <= 5).length, 'bad'], ['خلال 14 يوماً', pd.filter((n) => n > 5 && n <= 14).length, 'warn'], ['سارية', pd.filter((n) => n > 14).length, 'ok']];
+  const un = J.filter((j) => !j.crewId).length, hi = J.filter((j) => j.prio === 'high').length;
+  const offices = by((j) => j.office).slice(0, 6), engs = by((j) => j.assignEng || (crewById(j.crewId) && crewById(j.crewId).eng && crewById(j.crewId).eng.name)).slice(0, 8); const mo = Math.max(1, ...offices.map((x) => x[1])), me = Math.max(1, ...engs.map((x) => x[1]));
+  return html`<section class="card dwork" aria-label="المعاملات في لمحة">
+    <div class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">المعاملات المفتوحة <span class="dw-n">${tot}</span></h2><p class="t-mut" style="margin:2px 0 0;font-size:13px">توزيعها على السلات — اضغط أي سلة لفتحها في لوحة المعاملات.</p></div>
+      <div class="row" style="gap:6px"><span class="dw-chip warn">${un} غير مُسندة</span><span class="dw-chip bad">${hi} أولوية مرتفعة</span><button class="btn sm" type="button" data-act="nav" data-v="flow">لوحة المعاملات</button></div></div>
+    <div class="dw-pipe" role="list" style="--n:${cnt.length}">${cnt.map(([s, n]) => html`<button type="button" role="listitem" class="dw-st" data-act="dw-stage" data-k="${s}" style="--sc:${FL_COLORS[s]};--w:${Math.max(4, Math.round((n / tot) * 100))}" title="${FL_STAGES[s][0]}: ${n}"><b>${n}</b><span>${FL_STAGES[s][0]}</span><i aria-hidden="true"></i></button>`)}</div>
+    <div class="dw-grid">
+      <div class="dw-box"><h3>الرخص</h3><ul class="dw-perm">${pb.map(([l, n, c]) => html`<li class="dw-${c}"><b>${n}</b><span>${l}</span></li>`)}</ul><button class="btn sm ghost" type="button" data-act="nav" data-v="permits">تقرير الرخص الحرجة</button></div>
+      <div class="dw-box"><h3>حسب المكتب</h3><ul class="dw-bars">${offices.map(([k, n]) => html`<li><span>${k}</span><i style="--w:${Math.round((n / mo) * 100)}" aria-hidden="true"></i><b>${n}</b></li>`)}</ul></div>
+      <div class="dw-box"><h3>حسب المهندس</h3><ul class="dw-bars">${engs.map(([k, n]) => html`<li><span>${k}</span><i style="--w:${Math.round((n / me) * 100)}" aria-hidden="true"></i><b>${n}</b></li>`)}</ul></div>
+    </div></section>`;
+}
+
+// ---------- profile export: choose sections, print/PDF, share by WhatsApp or e-mail (with files where the device allows) ----------
+function profileDoc(e, v) {
+  const l = empLink(e); const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const row = (k, x) => (x ? '<tr><th>' + esc(k) + '</th><td>' + esc(x) + '</td></tr>' : '');
+  let h = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(e.name) + '</title><style>body{font-family:Tajawal,Segoe UI,Arial,sans-serif;margin:28px;color:#0F172A}h1{margin:0;font-size:24px}h2{font-size:16px;margin:22px 0 8px;border-bottom:2px solid #0F172A;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #CBD5E1;padding:6px 8px;text-align:start}th{background:#F1F5F9;width:34%}.bad{color:#B91C1C;font-weight:700}.warn{color:#B45309;font-weight:700}.ok{color:#15803D}.head{display:flex;gap:16px;align-items:center}.ph{width:92px;height:92px;border-radius:16px;object-fit:cover;border:2px solid #0F172A}small{color:#64748B}@media print{body{margin:12mm}}</style></head><body>';
+  h += '<div class="head">' + (v.photoUrl ? '<img class="ph" src="' + v.photoUrl + '" alt="">' : '') + '<div><h1>' + esc(e.name) + '</h1><div>' + esc([e.job, DEPTS[deptOf(e)], COMPANY[e.company]].filter(Boolean).join(' · ')) + '</div><small>' + esc((cfg().brand && cfg().brand.company) || '') + ' — ' + esc(today()) + '</small></div></div>';
+  if (v.data) h += '<h2>البيانات الأساسية</h2><table>' + row('رقم الإقامة', v.iqFull ? e.iqama : maskIqama(e.iqama)) + row('الرقم الوظيفي', e.empNo) + row('الجنسية', e.nat) + row('الفرع', e.branch || (l && l.crew.branch)) + row('القسم', DEPTS[deptOf(e)]) + row('المهندس المسؤول', empEngineer(e)) + row('الفرقة', l ? l.crew.id + ' — ' + l.role : '') + row('الجوال', v.phone ? e.phone : '') + '</table>';
+  if (v.auth && e.auth) { const A = e.auth; h += '<h2>بطاقة التفويض — الكهرباء السعودية</h2><table>' + row('نوع التعميد', A.type) + row('المستوى', A.level) + row('الشبكة', A.net) + row('التصاريح', A.permits) + row('فرع البطاقة', A.cardBranch) + row('أرقام الأقفال', A.locks) + row('الاسم بالإنجليزية', A.en) + '</table>'; }
+  if (v.certs && (e.certs || []).length) h += '<h2>الشهادات والدورات</h2><table><tr><th>الدورة</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr>' + e.certs.slice().sort((a, b) => (a.exp || '').localeCompare(b.exp || '')).map((c) => { const s = certState(c); return '<tr><td>' + esc(certLabel(c.code)) + '</td><td>' + esc(c.exp || '—') + '</td><td class="' + s.lvl + '">' + esc(s.t) + '</td></tr>'; }).join('') + '</table>';
+  if (v.docs) { const D = FL_CARD_DOCS.map((t) => [t, empDocState(e, t)]).filter(([, x]) => x.lvl !== 'na'); if (D.length) h += '<h2>المستندات والكروت</h2><table><tr><th>المستند</th><th>الانتهاء</th><th>الحالة</th></tr>' + D.map(([t, x]) => '<tr><td>' + esc(t) + '</td><td>' + esc((x.d && x.d.exp) || '—') + '</td><td class="' + (x.lvl === 'miss' ? 'bad' : x.lvl) + '">' + (x.lvl === 'miss' ? 'غير مرفق' : x.lvl === 'bad' ? 'منتهي' : x.lvl === 'warn' ? 'قريب الانتهاء' : 'ساري') + '</td></tr>').join('') + '</table>'; }
+  return h + '</body></html>';
+}
+function profileText(e, v) {
+  const l = empLink(e); const L = ['ملف: ' + e.name, [e.job, DEPTS[deptOf(e)]].filter(Boolean).join(' · ')];
+  if (v.data) L.push('الإقامة: ' + (v.iqFull ? e.iqama : maskIqama(e.iqama)), e.empNo ? 'الرقم الوظيفي: ' + e.empNo : '', l ? 'الفرقة: ' + l.crew.id + ' (' + l.role + ')' : '', empEngineer(e) ? 'المهندس المسؤول: ' + empEngineer(e) : '');
+  if (v.auth && e.auth) L.push('التفويض: ' + e.auth.type + (e.auth.level ? ' · ' + e.auth.level : '') + (e.auth.locks ? ' · أقفال ' + e.auth.locks : ''));
+  if (v.certs && (e.certs || []).length) { L.push('الشهادات:'); e.certs.forEach((c) => L.push('• ' + certLabel(c.code) + ' — ' + (c.exp || '—') + ' (' + certState(c).t + ')')); }
+  if (v.docs) FL_CARD_DOCS.forEach((t) => { const x = empDocState(e, t); if (x.lvl !== 'na') L.push('• ' + t + ': ' + (x.lvl === 'miss' ? 'غير مرفق' : (x.d && x.d.exp) || 'مرفق')); });
+  return L.filter(Boolean).join('\n');
+}
+async function profileFiles(e, v) {
+  const out = []; const add = async (fid, name) => { if (!fid) return; try { const b = await fileGet(fid); if (b && b.size) out.push(new File([b], safeName(name), { type: b.type || 'application/octet-stream' })); } catch (err) { /* skip */ } };
+  if (v.files) { for (const [t, d] of Object.entries(e.docs || {})) if (d && d.fileId) await add(d.fileId, e.name + ' - ' + t + '.' + (/(pdf)/.test(d.fileName || '') ? 'pdf' : 'jpg')); for (const c of e.certs || []) if (c.fileId) await add(c.fileId, e.name + ' - ' + certLabel(c.code) + (c.fileName && /\.pdf$/i.test(c.fileName) ? '.pdf' : '.jpg')); }
+  return out;
+}
+function profileExport(id) {
+  const e = empById(id); if (!e) return; if (PF) profileClose();
+  const full = canSearch();
+  openForm('تصدير ومشاركة ملف ' + e.name, [
+    { k: 'data', type: 'check', label: 'البيانات الأساسية (الفرقة، القسم، المهندس)', val: true }, { k: 'certs', type: 'check', label: 'الشهادات والدورات', val: true },
+    { k: 'docs', type: 'check', label: 'المستندات والكروت (الحالة والانتهاء)', val: true }, { k: 'auth', type: 'check', label: 'بطاقة التفويض A5/C5', val: !!e.auth },
+    { k: 'files', type: 'check', label: 'إرفاق صور الكروت والشهادات المحفوظة (عند المشاركة)', val: false }, { k: 'photo', type: 'check', label: 'الصورة الشخصية في الملف', val: true },
+    { k: 'phone', type: 'check', label: 'رقم الجوال', val: false }].concat(full ? [{ k: 'iqFull', type: 'check', label: 'رقم الإقامة كاملاً (بدون إخفاء)', val: false }] : []).concat([
+    { k: 'how', label: 'الإرسال', type: 'select', val: 'share', opts: [['share', 'مشاركة (واتساب، البريد، Drive…) من الجهاز'], ['wa', 'واتساب — نص الملف'], ['mail', 'البريد الإلكتروني — نص الملف'], ['print', 'طباعة / حفظ PDF']] },
+    { k: 'to', label: 'جوال أو بريد المستلم (اختياري)', ltr: true, ph: '05xxxxxxxx أو name@mail.com' }]),
+  async (v) => {
+    if (!v.data && !v.certs && !v.docs && !v.auth) return 'اختر قسماً واحداً على الأقل.';
+    const ph = (e.docs || {})[PHOTO_DOC]; if (v.photo && ph && ph.fileId) { try { const b = await fileGet(ph.fileId); if (b) v.photoUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(b); }); } catch (err) { /* none */ } }
+    const txt = profileText(e, v); const to = String(v.to || '').trim(); audit(CUR.name, 'تصدير ملف موظف', e.name + ' · ' + v.how);
+    if (v.how === 'print') { const w = window.open('', '_blank'); if (!w) return 'اسمح بالنوافذ المنبثقة للطباعة.'; w.document.write(profileDoc(e, v)); w.document.close(); setTimeout(() => { try { w.print(); } catch (err) { /* manual */ } }, 400); return; }
+    if (v.how === 'wa') { const dg = to.replace(/\D/g, ''); const num = /^05\d{8}$/.test(dg) ? '966' + dg.slice(1) : /^9665\d{8}$/.test(dg) ? dg : ''; window.open(wa(num, txt), '_blank', 'noopener'); return; }
+    if (v.how === 'mail') { location.href = 'mailto:' + (/@/.test(to) ? encodeURIComponent(to) : '') + '?subject=' + encodeURIComponent('ملف ' + e.name) + '&body=' + encodeURIComponent(txt); return; }
+    const html = new File([profileDoc(e, v)], 'ملف ' + safeName(e.name) + '.html', { type: 'text/html' }); const files = [html].concat(await profileFiles(e, v));
+    if (navigator.canShare && navigator.share && navigator.canShare({ files })) { try { await navigator.share({ title: 'ملف ' + e.name, text: txt, files }); } catch (err) { /* cancelled */ } return; }
+    files.forEach((f, i) => setTimeout(() => download(f, f.name), i * 250)); toast('هذا المتصفح لا يدعم المشاركة المباشرة: نُزّلت الملفات لترفقها في واتساب أو البريد.');
+  }, { ok: 'تصدير' });
+}
+
+// ---------- staff moves: department / branch / engineer, one or many ----------
+function staffMove(ids) {
+  const E = ids.map(empById).filter(Boolean).filter(cardEditable); if (!E.length) return toast('لا تملك تعديل الموظفين المحددين.', 'err');
+  openForm('نقل ' + (E.length === 1 ? E[0].name : E.length + ' موظفين'), [
+    { k: 'dept', label: 'القسم', type: 'select', val: '', opts: [['', '— بدون تغيير']].concat(Object.keys(DEPTS).map((k) => [k, DEPTS[k]])) },
+    { k: 'branch', label: 'الفرع', type: 'select', val: '', opts: [['', '— بدون تغيير']].concat(DB.branches.map((b) => [b, b])) },
+    { k: 'engName', label: 'المهندس المسؤول', type: 'combo', opts: engineerNames(), val: '', ph: 'اتركه فارغاً بدون تغيير' },
+    { k: 'note', label: 'سبب النقل', type: 'textarea' }], (v) => {
+    if (!v.dept && !v.branch && !String(v.engName || '').trim()) return 'اختر قسماً أو فرعاً أو مهندساً.';
+    const tm = nowIso();
+    E.forEach((e) => { const from = [DEPTS[deptOf(e)], e.branch, empEngineer(e)].filter(Boolean).join(' / ');
+      if (DEPTS[v.dept]) e.dept = v.dept; if (v.branch) e.branch = v.branch; if (String(v.engName || '').trim()) e.engName = v.engName.trim().slice(0, 80);
+      e.moves = (e.moves || []).concat([{ tm, by: CUR.name, from, to: [DEPTS[deptOf(e)], e.branch, empEngineer(e)].filter(Boolean).join(' / '), note: String(v.note || '').trim().slice(0, 300) }]).slice(-20); });
+    audit(CUR.name, 'نقل موظفين', E.length + ' → ' + [DEPTS[v.dept], v.branch, v.engName].filter(Boolean).join(' / ')); UI.orgSel = []; toast('نُقل ' + E.length + ' موظف.');
+  }, { ok: 'نقل' });
+}
+function orgPeople() {
+  const df = UI.orgD || '', en = UI.orgE || ''; const q = UI.orgQ || '';
+  const E = (DB.employees || []).filter(empInScope).filter((e) => (!df || deptOf(e) === df) && (!en || (empEngineer(e) || '— بدون مهندس مسؤول') === en) && (!q || srchHit(q, [['n', e.name], ['i', e.iqama], ['j', e.job]])));
+  const sel = new Set(UI.orgSel || []); const page = E.slice(0, 80);
+  return html`<section class="card orgpeople"><div class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">الموظفون${en ? ' — ' + en : ''}${df ? ' — ' + DEPTS[df] : ''}</h2><p class="t-mut" style="margin:2px 0 0;font-size:13px">${E.length.toLocaleString('ar-SA')} موظف. حدّد ثم انقل بين الأقسام والفروع والمهندسين.</p></div>
+    <div class="row" style="gap:6px">${['admin', 'hr', 'pm'].includes(CUR.role) ? html`<button class="btn sm" type="button" data-act="emp-add">+ موظف</button>` : ''}<button class="btn sm pri" type="button" data-act="org-move" ${sel.size ? '' : 'disabled'}>نقل المحددين (${sel.size})</button>${en ? html`<button class="btn sm ghost" type="button" data-act="org-e" data-v="">كل المهندسين</button>` : ''}</div></div>
+    <div class="tblw"><table class="tbl"><thead><tr><th><input type="checkbox" data-change="org-all" aria-label="تحديد الكل" ${page.length && page.every((e) => sel.has(e.id)) ? 'checked' : ''}></th><th>الموظف</th><th>المهنة</th><th>القسم</th><th>الفرع</th><th>المهندس المسؤول</th><th></th></tr></thead><tbody>
+    ${page.map((e) => html`<tr><td><input type="checkbox" data-change="org-pick" data-id="${e.id}" aria-label="تحديد ${e.name}" ${sel.has(e.id) ? 'checked' : ''}></td><td><button type="button" class="lnk" data-act="pf-open" data-id="${e.id}">${e.name}</button></td><td>${e.job || '—'}</td><td>${DEPTS[deptOf(e)]}${e.dept ? '' : html` <small class="t-mut">(تلقائي)</small>`}</td><td>${e.branch || '—'}</td><td>${empEngineer(e) || '—'}</td><td><button class="btn sm" type="button" data-act="org-move1" data-id="${e.id}">نقل</button></td></tr>`)}</tbody></table></div>
+    ${E.length > 80 ? html`<p class="t-mut">يعرض أول 80 — ضيّق بالقسم أو المهندس أو البحث.</p>` : ''}</section>`;
+}
+
+// ---------- support requests: an engineer short of a permit issuer / receiver asks for one ----------
+const SUP_KIND = { issuer: 'مصدر تصاريح (Issuer)', receiver: 'مستلم تصاريح (Receiver)' };
+function authCandidates(kind) {
+  const re = kind === 'issuer' ? /issu|مصدر|PTW/i : /receiv|مستلم|LOA/i;
+  return (DB.employees || []).filter((e) => (e.auth && (re.test(e.auth.permits || '') || re.test(e.auth.type || ''))) || (e.authCat && re.test(e.authCat)) || (kind === 'issuer' ? e.authCat === 'issuer' : e.authCat === 'receiver'))
+    .map((e) => { const l = empLink(e); return [e.id, e.name + ' — ' + (e.auth ? e.auth.type + ' ' + (e.auth.level || '') : '') + (l ? ' · ' + l.crew.id : '') + (empEngineer(e) ? ' · م. ' + normName(empEngineer(e)) : '')]; });
+}
+function supportPanel() {
+  const R = (DB.supportReqs || []).slice().sort((a, b) => b.tm.localeCompare(a.tm)); const open = R.filter((r) => r.st === 'open');
+  return html`<section class="card orgsupport"><div class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">طلبات الدعم: مصدر / مستلم</h2><p class="t-mut" style="margin:2px 0 0;font-size:13px">المهندس الذي ينقصه مصدر أو مستلم تصاريح يطلب دعماً، ويختار مدير المشروع أو مهندس آخر شخصاً مؤهلاً.</p></div>
+    ${can('edit') || ['pm', 'admin'].includes(CUR.role) ? html`<button class="btn sm pri" type="button" data-act="sup-req-new">+ طلب دعم</button>` : ''}</div>
+    ${R.length ? html`<ul class="supl">${R.slice(0, 20).map((r) => html`<li class="${r.st}"><div><b>${SUP_KIND[r.kind]}</b> · ${r.by} <span class="t-mut">· ${fmtD(r.date)}${r.site ? ' · ' + r.site : ''}</span>${r.note ? html`<p>${r.note}</p>` : ''}${r.st === 'done' ? html`<p class="ok">أُسند: <b>${r.person}</b> — بواسطة ${r.doneBy}</p>` : r.st === 'no' ? html`<p class="t-mut">اعتُذر: ${r.reason || ''}</p>` : ''}</div>
+      ${r.st === 'open' && ['admin', 'pm', 'eng'].includes(CUR.role) ? html`<div class="row" style="gap:6px"><button class="btn sm pri" type="button" data-act="sup-req-fill" data-id="${r.id}">إسناد شخص</button><button class="btn sm ghost" type="button" data-act="sup-req-no" data-id="${r.id}">اعتذار</button></div>` : html`<span class="pill ${r.st === 'done' ? 'ok' : r.st === 'open' ? 'warn' : 'mutp'}">${r.st === 'done' ? 'مُسند' : r.st === 'open' ? 'مفتوح' : 'مغلق'}</span>`}</li>`)}</ul>` : html`<p class="t-mut">لا توجد طلبات${open.length ? '' : ' مفتوحة'}.</p>`}</section>`;
+}
+const WORK_ACT = {
+  'dw-stage': (d) => { UI.flPipe = FL_SHEET.includes(d.k) ? 'sheet' : 'field'; UI.view = 'flow'; render(); setTimeout(() => { const c = document.querySelector('.board .col[data-k="' + d.k + '"]'); if (c) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }, 60); },
+  'pf-export': (d) => profileExport(d.id),
+  'org-move': () => staffMove(UI.orgSel || []),
+  'org-move1': (d) => staffMove([d.id]),
+  'org-e': (d) => { UI.orgE = d.v || ''; UI.orgSel = []; render(); },
+  'sup-req-new': () => openForm('طلب دعم مصدر / مستلم', [{ k: 'kind', label: 'المطلوب', type: 'select', opts: Object.entries(SUP_KIND), val: 'issuer' }, { k: 'date', label: 'تاريخ الحاجة', type: 'date', val: today() }, { k: 'site', label: 'الموقع / المعاملة', ph: 'رقم المعاملة أو الحي' }, { k: 'note', label: 'تفاصيل', type: 'textarea' }], (v) => {
+    if (!validDate(v.date)) return 'اختر التاريخ.'; const r = { id: uid('sr'), kind: v.kind, date: v.date, site: String(v.site || '').trim().slice(0, 80), note: String(v.note || '').trim().slice(0, 400), by: CUR.name, byId: CUR.id, tm: nowIso(), st: 'open' };
+    DB.supportReqs = (DB.supportReqs || []).concat([r]); notifyPeople('support', DB.users.filter((u) => ['pm', 'admin', 'eng'].includes(u.role) && u.id !== CUR.id && u.active !== false).map((u) => ({ name: u.name, phone: u.phone, uid: u.id })), 'طلب دعم: ' + SUP_KIND[r.kind] + ' — ' + CUR.name, [r.date, r.site, r.note].filter(Boolean).join(' · '));
+    audit(CUR.name, 'طلب دعم', SUP_KIND[r.kind]); toast('أُرسل الطلب لمدير المشروع والمهندسين.');
+  }, { ok: 'إرسال' }),
+  'sup-req-fill': (d) => { const r = (DB.supportReqs || []).find((x) => x.id === d.id); if (!r) return; const C = authCandidates(r.kind);
+    openForm('إسناد ' + SUP_KIND[r.kind] + ' لـ ' + r.by, [C.length ? { k: 'emp', label: 'من المؤهلين في السجل (' + C.length + ')', type: 'select', opts: [['', '— اختر —']].concat(C), val: '', wide: true } : null, { k: 'name', label: 'أو اكتب الاسم', type: 'combo', opts: engineerNames(), val: '' }].filter(Boolean), (v) => {
+      const e = v.emp && empById(v.emp); const n = e ? e.name : String(v.name || '').trim(); if (!n) return 'اختر الشخص.'; Object.assign(r, { st: 'done', person: n, personId: e ? e.id : '', doneBy: CUR.name, doneTm: nowIso() });
+      const u = DB.users.find((x) => x.id === r.byId); if (u) notifyPeople('support', [{ name: u.name, phone: u.phone, uid: u.id }], 'تم إسناد ' + SUP_KIND[r.kind], n + ' — ' + r.date + (r.site ? ' · ' + r.site : ''));
+      audit(CUR.name, 'إسناد دعم', SUP_KIND[r.kind] + ' → ' + n); toast('أُسند ' + n + ' وأُبلغ ' + r.by + '.');
+    }, { ok: 'إسناد' }); },
+  'sup-req-no': (d) => { const r = (DB.supportReqs || []).find((x) => x.id === d.id); if (!r) return; openForm('اعتذار عن الطلب', [{ k: 'reason', label: 'السبب', type: 'textarea' }], (v) => { Object.assign(r, { st: 'no', reason: String(v.reason || '').trim().slice(0, 200), doneBy: CUR.name }); audit(CUR.name, 'اعتذار عن طلب دعم', r.by); }, { ok: 'حفظ' }); },
+};
+function workChange(k, el) {
+  if (k === 'org-pick') { const s = new Set(UI.orgSel || []); if (el.checked) s.add(el.dataset.id); else s.delete(el.dataset.id); UI.orgSel = [...s]; render(); return true; }
+  if (k === 'org-all') { const ids = [...document.querySelectorAll('[data-change="org-pick"]')].map((x) => x.dataset.id); UI.orgSel = el.checked ? ids : []; render(); return true; }
+  return false;
+}
 
 const freshDB = () => seedFlow(seedV3(migrate3(seed())));
 // real installs start empty: the fictional crews, people, projects and transactions exist only in the demo (#demo).
@@ -4097,9 +4262,10 @@ function viewAuth() {
       <p style="font-size:14px;text-align:center" class="t-mut">لا تملك حساباً؟ <button type="button" class="btn ghost sm" data-act="auth-to" data-step="request" style="color:var(--acc)">اطلب اعتماد حساب</button></p></form><div class="alert note" style="display:flex;flex-direction:column;gap:10px"><span><b>تجربة المنصة بدون حساب</b> — يفتح ميدان بحساب مشرف تجريبي وبيانات نموذجية. لا يُحفظ شيء، ولا تُمس بياناتك.</span><button class="btn dark" type="button" data-act="demo">فتح الوضع التجريبي</button></div>`;
   return html`<div class="auth">
     <section class="hero"${imgOk(cfg().brand.cover) ? new Safe(' style="background-image:linear-gradient(180deg,rgba(11,22,38,.82),rgba(11,22,38,.94)),url(&quot;' + cfg().brand.cover + '&quot;)"') : ''}><div class="row between" style="gap:8px"><div class="brand">${svgLogo(44)}<div><b style="font-size:26px">ميدان</b><div class="brand-sub">MAYDAN · Field Operations</div></div></div><div class="row" style="gap:6px"><button class="hh-btn" type="button" data-act="lang">${LANG === 'en' ? 'عربي' : 'EN'}</button><button class="hh-btn" type="button" data-act="theme" aria-label="الوضع المظلم">${THEME === 'dark' ? '☀' : '☾'}</button></div></div>
-      <div class="auth-mid"><p class="auth-kicker">${cfg().brand.company || 'شركة الأساس العريض'}</p><h1>منصة إدارة العمليات الميدانية</h1><p>الفرق والمعدات والمعاملات والرخص والتنسيق الجغرافي لمشاريع الشبكات والبنية التحتية.</p></div>
-      <div class="authlogos">${brandLogos(40)}</div>
-      <ul class="auth-facts"><li><b>دخول موثّق</b><span>رقم الإقامة ورمز تحقق لمرة واحدة</span></li><li><b>صلاحيات حسب الدور</b><span>كل مستخدم يرى فرقه فقط</span></li><li><b>سجل كامل</b><span>كل دخول وتعديل مسجّل</span></li></ul></section>
+      <div class="auth-mid"><p class="auth-kicker">${cfg().brand.company || 'شركة الأساس العريض للمقاولات'} · مقاول الشركة السعودية للكهرباء</p><h1>إدارة أعمال ومشاريع الشبكات من الكشفية حتى كشفية التكاليف</h1><p>أوامر العمل والتصاريح والفرق والمعدات والسلامة في منصة واحدة، مرتبطة بأرقام أودو والرقم الموحد.</p></div>
+      <ol class="auth-pipe" aria-label="مراحل المعاملة">${['الكشفية', 'التصاريح', 'حفر وتمديد', 'التنفيذ', 'التطفيات', 'المختبر', 'تسليم PAC', 'التكاليف'].map((t, k) => html`<li style="--i:${k}"><span>${k + 1}</span>${t}</li>`)}</ol>
+      <ul class="auth-mods">${[['flow', 'المعاملات وأوامر العمل', 'سلات أودو، الإسناد للفرق، الملاحظات'], ['permits', 'الرخص والتصاريح', 'مدد الصلاحية والتجديد والإغلاق'], ['crews', 'الفرق والمعدات', 'المهندسون والمراقبون والفنيون والسائقون'], ['hse', 'السلامة والتأهيل', 'الشهادات وبطاقات التفويض والتنبيهات']].map(([ic, t, d]) => html`<li>${navIcon(ic)}<div><b>${t}</b><span>${d}</span></div></li>`)}</ul>
+      <div class="auth-foot"><div class="authlogos">${brandLogos(36)}</div><p class="auth-sec">${navIcon('hse')}دخول برقم الإقامة ورمز تحقق · صلاحيات حسب الدور · كل تعديل مسجّل</p></div></section>
     <section class="pane"><div class="box">${box}</div></section></div>`;
 }
 
@@ -4448,6 +4614,7 @@ function viewDash() {
   const kpi = (label, val, sub, tone) => html`<div class="card" style="gap:6px;padding:16px"><span class="t-mut" style="font-size:13px">${label}</span><b style="font-size:30px;line-height:1.1;color:${tone || 'var(--tx)'}">${val}</b><span class="t-mut" style="font-size:12px">${sub}</span></div>`;
   return html`<div class="ph"><div><h1 style="font-size:28px">لوحة الأداء</h1><p>إنتاجية الفرق وحالتها وأسباب التوقف، والطلبات بين الأقسام، والتنبيهات الذكية لنقص الأوراق والترتيبات · ${today()}</p></div>
     <div class="row">${'Notification' in window && Notification.permission !== 'granted' ? html`<button class="btn" type="button" data-act="notif-enable">تفعيل إشعارات المتصفح</button>` : ''}${can('settings') ? html`<button class="btn" type="button" data-act="gauge-cfg">تخصيص المؤشرات</button>` : ''}<button class="btn pri" type="button" data-act="ai-review" ${UI.ai.busy ? new Safe('disabled') : ''}>مراجعة ذكية بالذكاء الاصطناعي</button></div></div>
+  ${dashWork()}
   ${gaugesPanel()}
   <div class="kpis">${kpi('مهام اليوم', todayT, 'غير منجزة بعد')}${kpi('منجز آخر 7 أيام', week, 'مهمة مغلقة')}${kpi('فرق متوقفة', stopped.length, Object.keys(reasons).join(' · ') || 'لا يوجد', stopped.length ? 'var(--bad-tx)' : '')}${kpi('طلبات مفتوحة للأقسام', openReqs.length, Object.keys(byDept).length + ' أقسام')}${kpi('تنبيهات عاجلة', bad, A.length + ' تنبيه إجمالاً', bad ? 'var(--bad-tx)' : '')}</div>
   ${UI.ai.review ? html`<div class="card"><div class="row between"><h2 style="font-size:17px">المراجعة الذكية</h2><button class="btn sm" type="button" data-act="ai-review-hide">إخفاء</button></div>${UI.ai.busy ? html`<p class="msg a">جارٍ التحليل…</p>` : html`<div class="msg a" style="max-width:100%">${UI.ai.a}</div><span class="t-mut" style="font-size:12px">عبر: ${UI.ai.via}</span>`}</div>` : ''}
@@ -5299,6 +5466,7 @@ document.addEventListener('change', (e) => {
     const fr = new FileReader(); fr.onload = () => { const url = String(fr.result); if (!/^data:image\/(png|jpeg|webp);base64,/.test(url)) return toast('صورة غير صالحة.', 'err'); const img = new Image(); img.onload = () => { const w = Math.min(1600, img.width), h = Math.round(img.height * (w / img.width)); const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.min(h, 700); cv.getContext('2d').drawImage(img, 0, 0, w, h); let src = cv.toDataURL('image/webp', 0.72); if (!/^data:image\/webp/.test(src)) src = cv.toDataURL('image/jpeg', 0.75); if (!imgOk(src)) return toast('تعذّر معالجة الصورة.', 'err'); cfg().brand.cover = src; audit(CUR.name, 'تغيير صورة الهيدر', file.name); save(); render(); }; img.onerror = () => toast('صورة غير صالحة.', 'err'); img.src = url; }; fr.readAsDataURL(file); return; }
   if (k === 'fl-dist') { UI.flDist = el.value; return render(); }
   if (k === 'demo-as') return ACT['demo-as']({ k: el.value });
+  if (workChange(k, el)) return;
   if (k === 'q-code') return QUALS_ACT['q-code']({}, el);
   if (k === 'hse-wt') { UI.hseWt = el.value; UI.hseAn = null; return render(); }
   if (k === 'inv-branch') { UI.invBranch = el.value; UI.invProj = ''; return render(); }
@@ -5318,7 +5486,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs

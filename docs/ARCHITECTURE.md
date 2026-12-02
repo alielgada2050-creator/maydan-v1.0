@@ -175,3 +175,10 @@ It feeds the following features:
 - **Google Drive (local mode)**: existing «Google Sheets + Drive» storage now finds the folder/sheet this app already made for the same Google account (`gwFind`) and offers to restore it on a new device instead of creating a duplicate.
 - **PWA**: `public/manifest.webmanifest`, `public/sw.js` (network-first, offline fallback), icons; CSP adds `manifest-src 'self'; worker-src 'self'`.
 - **Private build**: `build.py --preload=… --certs=… --sheet=private/transactions.csv --perm=private/permits.csv` (permits without PDFs; PDFs are imported in the app).
+
+## Phase 21 · Work-focused header, dashboard work panel, profile export, staff moves, issuer/receiver support (`src/modules/98-work.js`)
+- **Login header**: company + SEC contractor line, «من الكشفية حتى كشفية التكاليف», the 8 work stages, four module tiles (transactions, permits, crews & equipment, safety & qualifications), partner logos, security line. No data before sign-in.
+- **Dashboard `dashWork()`**: open transactions per basket (click → board column), unassigned and high-priority counts, permit expiry buckets, per office and per engineer bars.
+- **Profile export (`profileExport`)**: choose sections (data, certificates, documents & cards, SEC card, stored files, photo, phone, full iqama for pm/admin/hr) → share sheet with files (Web Share), WhatsApp text, e-mail text, or print/PDF. Buttons on each team card and in the profile card. Audited.
+- **Staff moves (`staffMove`, `orgPeople`)**: select one or many people in «هيكل الفروع والفرق» → move department / branch / responsible engineer with a reason; history kept on `e.moves` (last 20). Engineer names filter the list.
+- **Support requests (`DB.supportReqs`)**: an engineer short of a permit issuer or receiver asks; PM/admin/engineers are notified; filling it suggests qualified people (SEC authorization data) and notifies the requester; or decline with a reason.
