@@ -736,11 +736,17 @@ const PROVIDERS_DEFAULT = [
 ];
 const ensureProviders = () => { if (!Array.isArray(DB.settings.providers)) DB.settings.providers = []; PROVIDERS_DEFAULT.forEach((p) => { if (!DB.settings.providers.some((x) => x.id === p.id)) DB.settings.providers.push({ ...p }); }); };
 ensureProviders();
-function aiContext() {
-  return JSON.stringify({ radiusKm: cfg().radiusKm, crews: crewsV().map((c) => ({ id: c.id, type: TYPES[c.type][0], branch: c.branch, site: c.site, lat: c.lat, lng: c.lng, readiness: readiness(c).label,
-    supCar: { code: c.sup.car.code, st: ST[c.sup.car.st][0], oilKm: c.sup.car.oil, tested: c.sup.car.tested },
-    workers: c.workers.length, units: allUnits(c).map((e) => ({ kind: e.kind, code: e.code, hasDriver: !!e.driver, st: ST[e.st][0], oilKm: e.oil, tested: e.tested })) })),
-    jobs: DB.jobs.filter((j) => j.st !== 'done').map((j, i) => ({ order: i + 1, title: j.title, crew: j.crewId, dept: j.dept, date: j.date, permit: j.permit, permitExp: j.permitExp, st: JOB_ST[j.st][0], hold: j.hold ? j.hold.reason : '', openRequests: j.reqs.filter((r) => r.st === 'open').map((r) => r.dept + ': ' + r.type + ' (' + (r.due || '') + ')'), missingDocs: docStatus(j).filter((x) => x.need && !x.ok).map((x) => x.type), remaining: j.close && !j.close.finished ? j.close.remaining : [] })), crewStates: crewsV().map((c) => ({ id: c.id, state: crewState(c).label, reason: crewState(c).reason })) });
+// lean context: compact lines (≈3× fewer tokens than JSON), only the crews/jobs the question is about when it names any
+function aiContext(q) {
+  q = String(q || ''); const C = crewsV(); const hitC = C.filter((c) => q.includes(c.id) || (c.eng && c.eng.name && q.includes(c.eng.name)) || (c.sup && c.sup.name && q.includes(c.sup.name)) || (c.branch && q.includes(c.branch)) || (c.site && c.site.length > 3 && q.includes(c.site)));
+  const crews = hitC.length ? hitC : C; const ids = new Set(crews.map((c) => c.id));
+  const J = jobsV().filter((j) => j.st !== 'done' && (!hitC.length || ids.has(j.crewId)));
+  const L = ['نطاق التنسيق كم: ' + cfg().radiusKm, '# الفرق (المعرف|النوع|الفرع|الموقع|الجاهزية|الحالة|المهندس|المراقب|عدد العمال|المعدات)'];
+  crews.forEach((c) => { const st = crewState(c); L.push([c.id, TYPES[c.type][0], c.branch, c.site, readiness(c).label, st.label + (st.reason ? ' (' + st.reason + ')' : ''), c.eng ? c.eng.name : '', c.sup ? c.sup.name : '', c.workers.length, allUnits(c).map((e) => e.kind + ' ' + e.code + (e.driver ? '' : ' بلا سائق') + (e.st !== 'ok' ? ' ' + ST[e.st][0] : '')).join('، ')].join('|')); });
+  L.push('# الأعمال المفتوحة (العنوان|الفرقة|التاريخ|الرخصة|انتهاء الرخصة|الحالة|إيقاف|طلبات مفتوحة|مستندات ناقصة)');
+  J.slice(0, 120).forEach((j) => L.push([j.title, j.crewId, j.date, j.permit || '', j.permitExp || '', JOB_ST[j.st][0], j.hold ? j.hold.reason : '', j.reqs.filter((r) => r.st === 'open').map((r) => r.type).join('، '), docStatus(j).filter((x) => x.need && !x.ok).map((x) => x.type).join('، ')].join('|')));
+  if (/شهاد|دور|تأهيل|TUV|OHS|منته|انتهاء|تفويض/i.test(q)) { const E = (DB.employees || []).filter(empInScope).filter((e) => certSum(e).bad || certSum(e).warn).slice(0, 80); L.push('# شهادات تحتاج تجديد (الاسم|الفرقة|الدورة:الانتهاء)'); E.forEach((e) => { const l = empLink(e); L.push([e.name, l ? l.crew.id : '', (e.certs || []).filter((c) => certState(c).lvl !== 'ok').map((c) => certLabel(c.code) + ':' + c.exp).join('، ')].join('|')); }); }
+  return L.join('\n').replace(/\|+(\n|$)/g, '$1');
 }
 function localAnswer(q) {
   const lines = [];
@@ -824,13 +830,14 @@ async function cloudActivate(f) {
 async function cloudRequest(f) {
   try { await api('/requests', { method: 'POST', body: JSON.stringify({ name: f.name, iqama: f.iqama, phone: normPhone(f.phone), email: f.email, role: f.role, msg: f.msg }) }); Object.assign(AUTH, { step: 'creds', err: '', note: 'أُرسل طلبك. سيصلك رمز التفعيل من مشرف المنصة عبر واتساب أو تليجرام.' }); render(); } catch (e) { authErr(e.message); }
 }
-async function aiChat(messages) {
-  if (CLOUD) { try { const r = await api('/ai/chat', { method: 'POST', body: JSON.stringify({ messages }) }); return r && r.text ? { text: String(r.text), via: r.via || 'الخادم' } : null; } catch (e) { return null; } }
+async function aiChat(messages, opts) {
+  opts = opts || {};
+  if (CLOUD) { try { const r = await api('/ai/chat', { method: 'POST', body: JSON.stringify({ messages, tier: opts.tier || '', maxTokens: opts.maxTokens || 0 }) }); return r && r.text ? { text: String(r.text), via: r.via || 'الخادم' } : null; } catch (e) { return null; } }
   for (const p of cfg().providers.filter((x) => x.on && x.model)) {
     const ctl = new AbortController(); const tmo = setTimeout(() => ctl.abort(), 45000);
     try {
       const headers = { 'Content-Type': 'application/json' }; if (AI_KEYS[p.id]) headers.Authorization = 'Bearer ' + AI_KEYS[p.id]; if (p.id === 'openrouter') headers['X-Title'] = 'Maydan';
-      const r = await fetch(p.base.replace(/\/$/, '') + '/chat/completions', { method: 'POST', headers, signal: ctl.signal, body: JSON.stringify({ model: p.model, messages, temperature: 0.2 }) }); clearTimeout(tmo);
+      const r = await fetch(p.base.replace(/\/$/, '') + '/chat/completions', { method: 'POST', headers, signal: ctl.signal, body: JSON.stringify({ model: p.model, messages, temperature: 0.2, max_tokens: opts.maxTokens || 1200 }) }); clearTimeout(tmo);
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); const a = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (!a) throw new Error('empty');
       return { text: String(a), via: p.name + ' · ' + p.model };
     } catch (e) { clearTimeout(tmo); }
@@ -839,8 +846,8 @@ async function aiChat(messages) {
 }
 async function askAI(q, mode) {
   const rv = mode === 'review', pf = mode === 'perf'; UI.ai = { q, a: '', busy: true, via: '', review: rv, perf: pf }; render();
-  const sys = 'أنت محلل عمليات ميدانية لمنصة «ميدان» لإدارة فرق ومعدات البنية التحتية لمشاريع الشركة السعودية للكهرباء في الرياض. أجب بالعربية باختصار ودقة ومن البيانات المرفقة فقط، ولا تخترع أرقاماً أو أسماء. البيانات: ' + aiContext();
-  const a = await aiChat([{ role: 'system', content: sys.slice(0, 60000) }, { role: 'user', content: String(q).slice(0, 8000) }]);
+  const sys = 'أنت محلل عمليات ميدانية لمنصة «ميدان» لإدارة فرق ومعدات البنية التحتية لمشاريع الشركة السعودية للكهرباء في الرياض. أجب بالعربية باختصار ودقة ومن البيانات المرفقة فقط، ولا تخترع أرقاماً أو أسماء. البيانات: \n' + aiContext(q);
+  const a = await aiChat([{ role: 'system', content: sys.slice(0, 24000) }, { role: 'user', content: String(q).slice(0, 4000) }], { tier: rv || pf ? 'smart' : 'fast', maxTokens: rv || pf ? 1500 : 800 });
   if (a) { UI.ai = { q, a: a.text.slice(0, 8000), busy: false, via: a.via, review: rv, perf: pf }; audit(CUR ? CUR.name : '', 'استعلام ذكاء اصطناعي', a.via); return render(); }
   UI.ai = { q, a: rv ? localReview() : pf ? localPerfReview(UI.perf || 'week') : localAnswer(q), busy: false, via: 'تحليل محلي داخل المنصة (لا يوجد مزود ذكاء اصطناعي متاح أو مضبوط)', review: rv, perf: pf }; render();
 }
@@ -2126,7 +2133,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs

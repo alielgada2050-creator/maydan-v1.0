@@ -30,7 +30,7 @@ async function signIn(c, iqama, pass) {
 
 test('health reports setup needed and no AI/Odoo configured', async () => {
   const c = client(); const h = await c.call('GET', '/api/health');
-  assert.deepStrictEqual(h.j, { app: 'maydan', needsSetup: true, ai: [], odoo: false, otp: { sms: true, email: true }, store: 'file', files: 'local', erp: true, googleClientId: 'cid-test.apps.googleusercontent.com', mapsKey: 'test-maps-key' });
+  assert.deepStrictEqual(h.j, { app: 'maydan', needsSetup: true, ai: [], drive: false, odoo: false, otp: { sms: true, email: true }, store: 'file', files: 'local', erp: true, googleClientId: 'cid-test.apps.googleusercontent.com', mapsKey: 'test-maps-key' });
 });
 test('setup requires the SETUP_TOKEN and a strong password', async () => {
   const c = client();

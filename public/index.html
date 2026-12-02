@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6TABROoTQ48VOK4wiDFA1leMQl4qNZ+mWZj/2WXm5iQ=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YM/5PyGBGhBca8EydmT86xhNNzcT5GN7+1+rlsP7slI=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
 <meta name="maydan-server" content="0">
@@ -485,6 +485,10 @@ html[data-font="cairo"] :is(body,h1,h2,h3,h4,.hh-title b,.brand b,.flk b,button,
 .orgs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .orgs li{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;background:var(--card);min-width:0}
 .orgs-h{display:grid;gap:2px}.orgs-h span{font-size:12px;overflow-wrap:anywhere}.orgs-k{display:flex;flex-wrap:wrap;gap:4px}.orgs-j{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px}
+.qdrive{margin:12px 0;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.qfiles{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.qfiles li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--tx) 3%,transparent)}
+.qfiles .qn{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.qfiles .qa{display:flex;gap:6px}
+.qsug{margin-top:10px;display:grid;gap:8px}
 </style>
 </head>
 <body>
@@ -3036,6 +3040,7 @@ function qualDetail(e) {
     <div class="row">${e.folder && /^https:\/\/drive\.google\.com\//.test(e.folder) ? html`<a class="btn dark" href="${e.folder}" target="_blank" rel="noopener noreferrer">مجلد الشهادات على Drive ↗</a>` : ''}${E ? html`<button class="btn pri" type="button" data-act="q-add" data-id="${e.id}">+ شهادة / دورة</button>` : ''}<button class="btn ghost" type="button" data-act="q-sel" data-id="">إغلاق</button></div></div>
   ${A ? html`<div class="qauth"><b>بطاقة التفويض — الكهرباء السعودية</b><dl><div><dt>نوع التعميد</dt><dd>${A.type}</dd></div><div><dt>المستوى</dt><dd>${A.level || '—'}</dd></div><div><dt>الشبكة</dt><dd>${A.net || '—'}</dd></div><div><dt>التصاريح</dt><dd class="ltr">${A.permits || '—'}</dd></div><div><dt>فرع البطاقة</dt><dd>${A.cardBranch || '—'}</dd></div><div><dt>البطاقة</dt><dd>${A.card ? 'صادرة' : 'غير صادرة'}</dd></div><div><dt>أرقام الأقفال</dt><dd class="ltr">${A.locks || '—'}</dd></div><div><dt>الاسم بالإنجليزية</dt><dd class="ltr">${A.en || '—'}</dd></div></dl></div>` : ''}
   ${e.phoneForm ? html`<p class="t-mut" style="margin:8px 0">نموذج استلام الجوال: ${e.phoneForm.site || ''} ${e.phoneForm.link && /^https:\/\/drive\.google\.com\//.test(e.phoneForm.link) ? html`<a href="${e.phoneForm.link}" target="_blank" rel="noopener noreferrer">فتح ↗</a>` : ''}</p>` : ''}
+  ${drivePanel(e)}
   ${Object.keys(CERT_GROUPS).map((g) => { const C = certs.filter((c) => certGroup(c.code) === g); return C.length ? html`<h3 class="qh">${CERT_GROUPS[g]}</h3><ul class="qlist">${C.map((c) => { const s = certState(c);
     return html`<li class="${s.lvl}"><i class="pc-dot" aria-hidden="true"></i><span class="qn">${certLabel(c.code)}</span><span class="qd">${c.exp || '—'}</span><span class="qs">${s.t}</span><span class="qa">${c.fileId ? html`<button type="button" class="btn sm" data-act="q-file" data-id="${e.id}" data-k="${c.code}">الملف</button>` : html`<span class="t-mut" style="font-size:12px">غير مرفق</span>`}${E ? html`<button type="button" class="btn sm ${s.lvl === 'bad' || s.lvl === 'warn' ? 'pri' : ''}" data-act="q-up" data-id="${e.id}" data-k="${c.code}">${s.lvl === 'bad' || s.lvl === 'warn' ? 'تجديد' : 'تحديث'}</button>` : ''}</span></li>`; })}</ul>` : ''; })}
   ${certs.length ? '' : html`<p class="t-mut">لا شهادات مسجلة.</p>`}</section>`;
@@ -3113,6 +3118,97 @@ const ORG_ACT = {
       j.crewId = c.id; audit(CUR.name, 'إسناد عمل', (j.uid || j.id) + ' → ' + c.id); toast('أُسند العمل إلى ' + c.id + ' وسيُبلَّغ المهندس والمراقب.');
     }, { ok: 'إسناد' });
   },
+};
+
+// ---- module: 95-drive.js ----
+// ================= 95 · certificate files from Google Drive (server mode) + date reading with minimal tokens =================
+// The server lists/streams files of the employee's Drive folder (read-only, scoped). Reading a PDF:
+// 1) text is extracted in the browser (pdfText) — free; 2) local rules find course + expiry — free;
+// 3) only if nothing is found, a short excerpt (≤ 2,500 chars of the lines with dates/keywords) goes to the AI gateway
+//    (free models first, Claude only as the server's last resort). Suggestions are applied only after review.
+const CERT_KW = [
+  ['OHS', /\bOHS\b|occupational\s+health|الصحة\s+والسلامة\s+المهنية/i], ['DSR&SI', /DSR\s*&?\s*SI|safety\s+rules/i], ['HIRA', /\bHIRA\b|hazard\s+identification/i],
+  ['SWPE', /SWP\s*-?\s*E\b|work\s+permit.*(executor|engineer)/i], ['SWPM', /SWP\s*-?\s*M\b/i], ['COM', /competent/i], ['HC', /hazardous\s+chemical/i], ['LOTO', /\bLOTO\b|lock\s*-?\s*out/i],
+  ['BFF', /fire\s+fight/i], ['NG', /national\s+grid/i], ['OH', /over\s*head/i], ['METERS', /\bmeters?\b/i], ['CABLE 33KV', /33\s*kv/i], ['CABLE 13.8KV', /13\.8\s*kv/i], ['CABLE 1KV', /\b1\s*kv/i],
+  ['BHL-TUV', /back\s*hoe/i], ['CO-TUV', /crane/i], ['BT-TUV', /bucket\s+truck|boom\s+truck/i], ['TR-TUV', /trencher/i], ['FL-TUV', /fork\s*lift/i], ['WT-TUV', /water\s+truck/i], ['DT-TUV', /dump\s+truck/i],
+  ['RR-TUV', /road\s+roller/i], ['BOB-TUV', /bob\s*cat|skid\s+steer/i], ['CM-TUV', /concrete\s+mix/i], ['MO-TUV', /man\s*-?\s*lift/i], ['AC-TUV', /asphalt\s+cutter/i], ['FB-TUV', /flat\s*bed/i],
+];
+const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function dateScan(t) {
+  const out = []; const push = (y, m, d, i) => { y = +y; m = +m; d = +d; if (y < 100) y += 2000; if (y >= 2015 && y <= 2045 && m >= 1 && m <= 12 && d >= 1 && d <= 31) out.push({ v: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'), i }); };
+  let m; const A = /(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/g; while ((m = A.exec(t))) push(m[1], m[2], m[3], m.index);
+  const B = /\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b/g; while ((m = B.exec(t))) push(m[3], m[2], m[1], m.index);
+  const C = /\b(\d{1,2})[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,-]*(\d{4})/gi; while ((m = C.exec(t))) push(m[3], MON[m[2].toLowerCase().slice(0, 3)], m[1], m.index);
+  const D = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2}),?\s+(\d{4})/gi; while ((m = D.exec(t))) push(m[3], MON[m[1].toLowerCase().slice(0, 3)], m[2], m.index);
+  return out.sort((a, b) => a.i - b.i);
+}
+// local, zero-token extraction: for each course keyword take the expiry date that follows it (or the latest date in the window)
+function certExtract(text) {
+  const t = String(text || '').normalize('NFKC'); const res = {};
+  const D = dateScan(t); if (!D.length) return [];
+  const H = []; CERT_KW.forEach(([code, re]) => { const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'); let m; while ((m = g.exec(t))) H.push({ code, i: m.index }); });
+  H.sort((a, b) => a.i - b.i);
+  H.forEach((h, k) => {
+    const nx = H.slice(k + 1).find((x) => x.code !== h.code); const end = Math.min(nx ? nx.i : Infinity, h.i + 700);
+    const win = D.filter((d) => d.i > h.i && d.i < end); if (!win.length) return;
+    const before = (d) => t.slice(Math.max(0, d.i - 40), d.i).split(/\n/).pop().split(/\d{4}/).pop();
+    const exp = win.filter((d) => /expir|valid\s*(until|till|to|thru)|انتهاء|صالح/i.test(before(d)));
+    const pick = exp.length ? exp[exp.length - 1] : win.filter((d) => !/issu|إصدار|date\s+of\s+(birth|training)|from/i.test(before(d))).reduce((a, b) => (!a || b.v > a.v ? b : a), null);
+    if (pick && (!res[h.code] || pick.v > res[h.code].exp)) res[h.code] = { code: h.code, exp: pick.v, via: 'قراءة محلية' };
+  });
+  return Object.values(res);
+}
+function certExcerpt(text) {
+  const keep = String(text || '').split(/\n+/).filter((l) => /\d{1,4}[-/.]\d{1,2}[-/.]\d{2,4}|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|expir|valid|course|certif|training|tuv|operator|انتهاء|دورة|شهادة/i.test(l));
+  return keep.join('\n').replace(/[ \t]+/g, ' ').slice(0, 2500);
+}
+async function certAiExtract(text) {
+  const ex = certExcerpt(text); if (ex.length < 20) return [];
+  const sys = 'Extract training certificates from the text. Reply ONLY with JSON array: [{"code":"…","exp":"YYYY-MM-DD"}]. Allowed codes: ' + Object.keys(CERT_LABEL).join(', ') + '. Use the expiry/valid-until date. No prose.';
+  const a = await aiChat([{ role: 'system', content: sys }, { role: 'user', content: ex }], { tier: 'fast', maxTokens: 300 }); if (!a) return [];
+  try { const m = a.text.match(/\[[\s\S]*\]/); const arr = JSON.parse(m ? m[0] : '[]'); return arr.filter((x) => CERT_LABEL[x.code] && /^\d{4}-\d{2}-\d{2}$/.test(x.exp)).slice(0, 20).map((x) => ({ code: x.code, exp: x.exp, via: a.via })); } catch (e) { return []; }
+}
+function driveFolderId(e) { const m = /folders\/([A-Za-z0-9_-]{10,80})/.exec(e.folder || ''); return m ? m[1] : ''; }
+async function driveBlob(fid, id) {
+  const r = await fetch('/api/drive/file?folder=' + encodeURIComponent(fid) + '&id=' + encodeURIComponent(id), { credentials: 'same-origin', headers: { 'X-Requested-With': 'maydan' } });
+  if (!r.ok) { let j = null; try { j = await r.json(); } catch (e) { /* none */ } throw new Error((j && j.error) || 'HTTP ' + r.status); } return r.blob();
+}
+function drivePanel(e) {
+  const fid = driveFolderId(e); if (!fid) return '';
+  if (!CLOUD || !CLOUD.drive) return html`<p class="t-mut" style="font-size:12.5px;margin:8px 0">عرض ملفات المجلد وقراءة التواريخ منها يعمل في وضع الخادم بعد ربط Google Drive (القراءة فقط). حالياً افتح المجلد من الزر.</p>`;
+  const D = UI.qDrive && UI.qDrive.emp === e.id ? UI.qDrive : null; const E = cardEditable(e);
+  return html`<div class="qdrive"><div class="row between"><b>ملفات المجلد على Google Drive</b>${D && D.busy ? html`<span class="t-mut">جارٍ التحميل…</span>` : html`<button class="btn sm" type="button" data-act="q-drive" data-id="${e.id}">${D ? 'تحديث' : 'عرض الملفات'}</button>`}</div>
+    ${D && D.err ? html`<p class="alert err" style="margin:8px 0">${D.err}</p>` : ''}
+    ${D && D.files ? html`<ul class="qfiles">${D.files.map((f) => html`<li><span class="qn">${f.name}</span><span class="t-mut">${f.size ? Math.round(f.size / 1024).toLocaleString('ar-SA') + ' ك.ب' : ''}</span><span class="qa"><button class="btn sm" type="button" data-act="q-dfile" data-id="${e.id}" data-k="${f.id}">تنزيل</button>${E && /pdf/.test(f.type) ? html`<button class="btn sm pri" type="button" data-act="q-dread" data-id="${e.id}" data-k="${f.id}">قراءة التواريخ</button>` : ''}</span></li>`)}${D.files.length ? '' : html`<li class="t-mut">المجلد فارغ.</li>`}</ul>` : ''}
+    ${D && D.sug ? html`<div class="qsug"><b>تواريخ مقترحة من «${D.sug.name}»</b> <span class="t-mut">(${D.sug.via})</span>${D.sug.list.length ? html`<ul class="qlist">${D.sug.list.map((x, k) => { const cur = (e.certs || []).find((c) => c.code === x.code); const st = certState(x);
+      return html`<li class="${st.lvl}"><i class="pc-dot" aria-hidden="true"></i><span class="qn">${certLabel(x.code)}</span><span class="qd">${x.exp}</span><span class="qs">${cur ? 'الحالي: ' + (cur.exp || '—') : 'غير مسجلة'}</span><span class="qa"><button class="btn sm pri" type="button" data-act="q-sugok" data-id="${e.id}" data-k="${k}">اعتماد وإرفاق</button></span></li>`; })}</ul><button class="btn sm" type="button" data-act="q-sugall" data-id="${e.id}">اعتماد الكل</button>` : html`<p class="t-mut">لم يُعثر على تواريخ واضحة. الملف قد يكون صوراً ممسوحة — راجع الشهادة وحدّث التاريخ يدوياً.</p>`}</div>` : ''}</div>`;
+}
+async function certApply(e, x, blob, name) {
+  const cur = (e.certs || []).find((c) => c.code === x.code) || {};
+  const it = Object.assign({}, cur, { code: x.code, exp: x.exp, src: 'Drive', tm: nowIso(), by: CUR.name });
+  if (blob) { const old = cur.fileId; it.fileId = uid('f'); it.fileName = safeName(name || 'certificate.pdf'); it.type = blob.type || 'application/pdf'; it.size = blob.size; await filePut(it.fileId, blob); if (old) fileDel(old); }
+  e.certs = (e.certs || []).filter((c) => c.code !== x.code).concat([it]); audit(CUR.name, 'تحديث شهادة من Drive ' + certLabel(x.code), e.name);
+}
+const DRIVE_ACT = {
+  'q-drive': async (d) => {
+    const e = empById(d.id); if (!e) return; const fid = driveFolderId(e); UI.qDrive = { emp: e.id, busy: true }; render();
+    try { const r = await api('/drive/folder?id=' + encodeURIComponent(fid)); UI.qDrive = { emp: e.id, files: r.files || [] }; } catch (err) { UI.qDrive = { emp: e.id, err: err.message || 'تعذّر الوصول إلى Drive.' }; }
+    render();
+  },
+  'q-dfile': async (d) => { const e = empById(d.id); const f = UI.qDrive && (UI.qDrive.files || []).find((x) => x.id === d.k); if (!e || !f) return; try { download(await driveBlob(driveFolderId(e), f.id), e.name + ' - ' + f.name); } catch (err) { toast(err.message, 'err'); } },
+  'q-dread': async (d) => {
+    const e = empById(d.id); const f = UI.qDrive && (UI.qDrive.files || []).find((x) => x.id === d.k); if (!e || !f || !cardEditable(e)) return;
+    const D = UI.qDrive; D.busy = true; render();
+    try {
+      const blob = await driveBlob(driveFolderId(e), f.id); let text = ''; try { text = await pdfText(await blob.arrayBuffer()); } catch (err) { text = ''; }
+      let list = certExtract(text); let via = 'قراءة محلية — بدون استهلاك توكنز';
+      if (!list.length && text) { list = await certAiExtract(text); via = list.length ? 'الذكاء الاصطناعي على مقتطف مختصر · ' + (list[0].via || '') : 'لا نتائج'; }
+      D.sug = { name: f.name, via, list, blob, file: f.name };
+    } catch (err) { D.err = err.message; }
+    D.busy = false; render();
+  },
+  'q-sugok': async (d) => { const e = empById(d.id); const S = UI.qDrive && UI.qDrive.sug; const x = S && S.list[+d.k]; if (!e || !x || !cardEditable(e)) return; try { await certApply(e, x, S.blob, S.file); S.list.splice(+d.k, 1); save(); toast('اعتُمدت «' + certLabel(x.code) + '» حتى ' + x.exp + ' وأُرفق الملف.'); } catch (err) { toast('تعذّر الحفظ.', 'err'); } render(); },
+  'q-sugall': async (d) => { const e = empById(d.id); const S = UI.qDrive && UI.qDrive.sug; if (!e || !S || !cardEditable(e)) return; try { for (const x of S.list) await certApply(e, x, S.blob, S.file); toast('اعتُمدت ' + S.list.length + ' شهادات.'); S.list = []; save(); } catch (err) { toast('تعذّر الحفظ.', 'err'); } render(); },
 };
 
 const freshDB = () => seedFlow(seedV3(migrate3(seed())));
@@ -3418,11 +3514,17 @@ const PROVIDERS_DEFAULT = [
 ];
 const ensureProviders = () => { if (!Array.isArray(DB.settings.providers)) DB.settings.providers = []; PROVIDERS_DEFAULT.forEach((p) => { if (!DB.settings.providers.some((x) => x.id === p.id)) DB.settings.providers.push({ ...p }); }); };
 ensureProviders();
-function aiContext() {
-  return JSON.stringify({ radiusKm: cfg().radiusKm, crews: crewsV().map((c) => ({ id: c.id, type: TYPES[c.type][0], branch: c.branch, site: c.site, lat: c.lat, lng: c.lng, readiness: readiness(c).label,
-    supCar: { code: c.sup.car.code, st: ST[c.sup.car.st][0], oilKm: c.sup.car.oil, tested: c.sup.car.tested },
-    workers: c.workers.length, units: allUnits(c).map((e) => ({ kind: e.kind, code: e.code, hasDriver: !!e.driver, st: ST[e.st][0], oilKm: e.oil, tested: e.tested })) })),
-    jobs: DB.jobs.filter((j) => j.st !== 'done').map((j, i) => ({ order: i + 1, title: j.title, crew: j.crewId, dept: j.dept, date: j.date, permit: j.permit, permitExp: j.permitExp, st: JOB_ST[j.st][0], hold: j.hold ? j.hold.reason : '', openRequests: j.reqs.filter((r) => r.st === 'open').map((r) => r.dept + ': ' + r.type + ' (' + (r.due || '') + ')'), missingDocs: docStatus(j).filter((x) => x.need && !x.ok).map((x) => x.type), remaining: j.close && !j.close.finished ? j.close.remaining : [] })), crewStates: crewsV().map((c) => ({ id: c.id, state: crewState(c).label, reason: crewState(c).reason })) });
+// lean context: compact lines (≈3× fewer tokens than JSON), only the crews/jobs the question is about when it names any
+function aiContext(q) {
+  q = String(q || ''); const C = crewsV(); const hitC = C.filter((c) => q.includes(c.id) || (c.eng && c.eng.name && q.includes(c.eng.name)) || (c.sup && c.sup.name && q.includes(c.sup.name)) || (c.branch && q.includes(c.branch)) || (c.site && c.site.length > 3 && q.includes(c.site)));
+  const crews = hitC.length ? hitC : C; const ids = new Set(crews.map((c) => c.id));
+  const J = jobsV().filter((j) => j.st !== 'done' && (!hitC.length || ids.has(j.crewId)));
+  const L = ['نطاق التنسيق كم: ' + cfg().radiusKm, '# الفرق (المعرف|النوع|الفرع|الموقع|الجاهزية|الحالة|المهندس|المراقب|عدد العمال|المعدات)'];
+  crews.forEach((c) => { const st = crewState(c); L.push([c.id, TYPES[c.type][0], c.branch, c.site, readiness(c).label, st.label + (st.reason ? ' (' + st.reason + ')' : ''), c.eng ? c.eng.name : '', c.sup ? c.sup.name : '', c.workers.length, allUnits(c).map((e) => e.kind + ' ' + e.code + (e.driver ? '' : ' بلا سائق') + (e.st !== 'ok' ? ' ' + ST[e.st][0] : '')).join('، ')].join('|')); });
+  L.push('# الأعمال المفتوحة (العنوان|الفرقة|التاريخ|الرخصة|انتهاء الرخصة|الحالة|إيقاف|طلبات مفتوحة|مستندات ناقصة)');
+  J.slice(0, 120).forEach((j) => L.push([j.title, j.crewId, j.date, j.permit || '', j.permitExp || '', JOB_ST[j.st][0], j.hold ? j.hold.reason : '', j.reqs.filter((r) => r.st === 'open').map((r) => r.type).join('، '), docStatus(j).filter((x) => x.need && !x.ok).map((x) => x.type).join('، ')].join('|')));
+  if (/شهاد|دور|تأهيل|TUV|OHS|منته|انتهاء|تفويض/i.test(q)) { const E = (DB.employees || []).filter(empInScope).filter((e) => certSum(e).bad || certSum(e).warn).slice(0, 80); L.push('# شهادات تحتاج تجديد (الاسم|الفرقة|الدورة:الانتهاء)'); E.forEach((e) => { const l = empLink(e); L.push([e.name, l ? l.crew.id : '', (e.certs || []).filter((c) => certState(c).lvl !== 'ok').map((c) => certLabel(c.code) + ':' + c.exp).join('، ')].join('|')); }); }
+  return L.join('\n').replace(/\|+(\n|$)/g, '$1');
 }
 function localAnswer(q) {
   const lines = [];
@@ -3506,13 +3608,14 @@ async function cloudActivate(f) {
 async function cloudRequest(f) {
   try { await api('/requests', { method: 'POST', body: JSON.stringify({ name: f.name, iqama: f.iqama, phone: normPhone(f.phone), email: f.email, role: f.role, msg: f.msg }) }); Object.assign(AUTH, { step: 'creds', err: '', note: 'أُرسل طلبك. سيصلك رمز التفعيل من مشرف المنصة عبر واتساب أو تليجرام.' }); render(); } catch (e) { authErr(e.message); }
 }
-async function aiChat(messages) {
-  if (CLOUD) { try { const r = await api('/ai/chat', { method: 'POST', body: JSON.stringify({ messages }) }); return r && r.text ? { text: String(r.text), via: r.via || 'الخادم' } : null; } catch (e) { return null; } }
+async function aiChat(messages, opts) {
+  opts = opts || {};
+  if (CLOUD) { try { const r = await api('/ai/chat', { method: 'POST', body: JSON.stringify({ messages, tier: opts.tier || '', maxTokens: opts.maxTokens || 0 }) }); return r && r.text ? { text: String(r.text), via: r.via || 'الخادم' } : null; } catch (e) { return null; } }
   for (const p of cfg().providers.filter((x) => x.on && x.model)) {
     const ctl = new AbortController(); const tmo = setTimeout(() => ctl.abort(), 45000);
     try {
       const headers = { 'Content-Type': 'application/json' }; if (AI_KEYS[p.id]) headers.Authorization = 'Bearer ' + AI_KEYS[p.id]; if (p.id === 'openrouter') headers['X-Title'] = 'Maydan';
-      const r = await fetch(p.base.replace(/\/$/, '') + '/chat/completions', { method: 'POST', headers, signal: ctl.signal, body: JSON.stringify({ model: p.model, messages, temperature: 0.2 }) }); clearTimeout(tmo);
+      const r = await fetch(p.base.replace(/\/$/, '') + '/chat/completions', { method: 'POST', headers, signal: ctl.signal, body: JSON.stringify({ model: p.model, messages, temperature: 0.2, max_tokens: opts.maxTokens || 1200 }) }); clearTimeout(tmo);
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); const a = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; if (!a) throw new Error('empty');
       return { text: String(a), via: p.name + ' · ' + p.model };
     } catch (e) { clearTimeout(tmo); }
@@ -3521,8 +3624,8 @@ async function aiChat(messages) {
 }
 async function askAI(q, mode) {
   const rv = mode === 'review', pf = mode === 'perf'; UI.ai = { q, a: '', busy: true, via: '', review: rv, perf: pf }; render();
-  const sys = 'أنت محلل عمليات ميدانية لمنصة «ميدان» لإدارة فرق ومعدات البنية التحتية لمشاريع الشركة السعودية للكهرباء في الرياض. أجب بالعربية باختصار ودقة ومن البيانات المرفقة فقط، ولا تخترع أرقاماً أو أسماء. البيانات: ' + aiContext();
-  const a = await aiChat([{ role: 'system', content: sys.slice(0, 60000) }, { role: 'user', content: String(q).slice(0, 8000) }]);
+  const sys = 'أنت محلل عمليات ميدانية لمنصة «ميدان» لإدارة فرق ومعدات البنية التحتية لمشاريع الشركة السعودية للكهرباء في الرياض. أجب بالعربية باختصار ودقة ومن البيانات المرفقة فقط، ولا تخترع أرقاماً أو أسماء. البيانات: \n' + aiContext(q);
+  const a = await aiChat([{ role: 'system', content: sys.slice(0, 24000) }, { role: 'user', content: String(q).slice(0, 4000) }], { tier: rv || pf ? 'smart' : 'fast', maxTokens: rv || pf ? 1500 : 800 });
   if (a) { UI.ai = { q, a: a.text.slice(0, 8000), busy: false, via: a.via, review: rv, perf: pf }; audit(CUR ? CUR.name : '', 'استعلام ذكاء اصطناعي', a.via); return render(); }
   UI.ai = { q, a: rv ? localReview() : pf ? localPerfReview(UI.perf || 'week') : localAnswer(q), busy: false, via: 'تحليل محلي داخل المنصة (لا يوجد مزود ذكاء اصطناعي متاح أو مضبوط)', review: rv, perf: pf }; render();
 }
@@ -4808,7 +4911,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs

@@ -152,7 +152,7 @@ const findByIqama = async (iq) => (await store.list('users', (u) => u.iqama === 
 // ---------- routes ----------
 const R = {};
 const route = (m, p, fn) => { R[m + ' ' + p] = fn; };
-route('GET', '/api/health', async () => ({ app: 'maydan', needsSetup: (await store.count('users')) === 0, ai: X.aiProviders().map((p) => p.name), odoo: X.odooOn(), otp: X.otpChannels(), store: process.env.STORE === 'firestore' ? 'firestore' : 'file', files: process.env.FILES_BUCKET ? 'gcs' : 'local', erp: !!process.env.ERP_WEBHOOK_URL, googleClientId: process.env.GOOGLE_CLIENT_ID || '', mapsKey: process.env.GOOGLE_MAPS_KEY || '' }));
+route('GET', '/api/health', async () => ({ app: 'maydan', needsSetup: (await store.count('users')) === 0, ai: X.aiProviders().map((p) => p.name), drive: X.driveOn(), odoo: X.odooOn(), otp: X.otpChannels(), store: process.env.STORE === 'firestore' ? 'firestore' : 'file', files: process.env.FILES_BUCKET ? 'gcs' : 'local', erp: !!process.env.ERP_WEBHOOK_URL, googleClientId: process.env.GOOGLE_CLIENT_ID || '', mapsKey: process.env.GOOGLE_MAPS_KEY || '' }));
 
 // ---------- Sign in with Google (Google Identity Services ID token) → same OTP step as the password login ----------
 let GCLIENT = null;
@@ -274,8 +274,22 @@ route('POST', '/api/audit', async (req, res, b, ip) => { const me = await requir
 route('POST', '/api/ai/chat', async (req, res, b) => {
   const me = await requireUser(req); limit('ai:' + me.id, 20, 60e3);
   const msgs = Array.isArray(b.messages) ? b.messages.slice(0, 8).filter((m) => m && ['system', 'user', 'assistant'].includes(m.role)).map((m) => ({ role: m.role, content: String(m.content || '').slice(0, 60000) })) : []; if (!msgs.length) E(400, 'رسالة فارغة.');
-  const r = await X.aiChat(msgs); if (!r) E(503, 'لا يوجد مزود ذكاء اصطناعي متاح.'); return r;
+  const tier = ['fast', 'smart'].includes(b.tier) ? b.tier : ''; const maxTokens = Math.min(+b.maxTokens || 0, 2000) || undefined;
+  const r = await X.aiChat(msgs, { tier, maxTokens }); if (!r) E(503, 'لا يوجد مزود ذكاء اصطناعي متاح.'); return { text: r.text, via: r.via, cached: !!r.cached };
 });
+route('GET', '/api/ai/stats', async (req) => { await requireUser(req, 'audit'); return X.aiStats(); });
+// ---------- Google Drive certificate folders (read-only) ----------
+const DRIVE_ROLES = ['admin', 'ops', 'pm', 'hr', 'eng'];
+async function driveAllowed(me, folderId) {
+  if (!DRIVE_ROLES.includes(me.role)) E(403, 'ملفات الشهادات لمدير المنصة ومدير المشروع والموارد البشرية والمهندس المسؤول.');
+  if (!X.driveOn()) E(503, 'ربط Google Drive غير مضبوط على الخادم.');
+  const s = await store.get('state', 'main'); const st = s ? viewState(JSON.parse(s.json), me) : null;
+  const ok = st && (st.employees || []).some((e) => typeof e.folder === 'string' && e.folder.includes(folderId));
+  if (!ok) E(403, 'هذا المجلد غير مرتبط بموظف ضمن نطاقك.');
+}
+route('GET', '/api/drive/folder', async (req) => { const me = await requireUser(req); limit('drive:' + me.id, 60, 60e3); const fid = new URL(req.url, 'http://x').searchParams.get('id') || ''; await driveAllowed(me, fid);
+  try { return { files: await X.driveList(fid) }; } catch (e) { E(502, 'تعذّر قراءة المجلد من Google Drive.'); } });
+
 route('POST', '/api/odoo/employees', async (req, res, b, ip) => { const me = await requireUser(req, 'data'); limit('odoo:' + me.id, 6, 60e3); try { const rows = await X.odooEmployees(); await audit(me.name, 'سحب الموظفين من Odoo', rows.length + ' سجل', ip); return { rows }; } catch (e) { E(502, e.message); } });
 
 // ---------- attachments ----------
@@ -327,6 +341,10 @@ const server = http.createServer(async (req, res) => {
       if (req.method !== 'GET') { if (req.headers['x-requested-with'] !== 'maydan') E(403, 'طلب مرفوض.'); const o = req.headers.origin; if (o && o !== 'https://' + req.headers.host && o !== 'http://' + req.headers.host) E(403, 'مصدر غير مسموح.'); }
       limit('ip:' + ip, 600, 60e3);
       if (url.pathname.startsWith('/api/files') && await fileRoutes(req, res, url, ip)) return;
+      if (req.method === 'GET' && url.pathname === '/api/drive/file') { const me = await requireUser(req); limit('drivef:' + me.id, 30, 60e3); const fid = url.searchParams.get('folder') || ''; await driveAllowed(me, fid);
+        let f; try { f = await X.driveFile(url.searchParams.get('id') || '', fid, 25 * 1024 * 1024); } catch (e) { E(e.message === 'too large' ? 413 : e.message === 'not in folder' ? 403 : 502, 'تعذّر جلب الملف من Google Drive.'); }
+        const type = /^(application\/pdf|image\/(png|jpeg|webp))$/.test(f.type) ? f.type : 'application/octet-stream'; await audit(me.name, 'فتح ملف شهادة من Drive', f.name, ip);
+        res.writeHead(200, { 'Content-Type': type, 'Content-Length': f.buf.length, 'Content-Disposition': "attachment; filename*=UTF-8''" + encodeURIComponent(f.name), 'Content-Security-Policy': "default-src 'none'; sandbox", 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, no-store' }); res.end(f.buf); return; }
       const [fn, prm] = match(req.method, url.pathname); if (!fn) E(404, 'غير موجود.');
       const body = req.method === 'GET' ? {} : await readBody(req);
       const out = await fn(req, res, body, ip, prm); res.writeHead(200); return res.end(JSON.stringify(out));
