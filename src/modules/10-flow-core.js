@@ -16,8 +16,20 @@ const FL_STAGES = {
   lab: ['مختبر URS', 'فحص الدمك والأسفلت'],
   pdc: ['الاستشاري PDC', 'مهلة 60 يوماً'],
   ripc: ['مركز المشاريع RIPC', 'القبول النهائي'],
+  // company Odoo pipeline («سلات» شيت المعاملات)
+  survey: ['الكشفية (المسح الميداني)', 'زيارة الموقع ورفع الملاحظات'],
+  svnote: ['ملحوظات كشفية المسح', 'معالجة ملاحظات المسح'],
+  permit: ['التصاريح (رخص حفر)', 'استخراج الرخصة وسداد الفاتورة'],
+  digx: ['حفر وتمديد', 'الأعمال المدنية وتمديد الكابل'],
+  exec: ['التنفيذ', 'الأعمال الكهربائية والتوصيل'],
+  offlv: ['التطفيات LV', 'برنامج تطفئة الجهد المنخفض'],
+  offmv: ['التطفيات MV', 'برنامج تطفئة الجهد المتوسط'],
+  labr: ['تقرير المختبر', 'نتائج الدمك والأسفلت'],
+  pac: ['تسليم (PAC) للاستشاري', 'شهادة الإنجاز المبدئية'],
+  cost: ['كشفية تكاليف فعلية', 'الحصر والفوترة'],
   closed: ['مغلقة نهائياً', '']
 };
+const FL_SHEET = ['survey', 'svnote', 'permit', 'digx', 'exec', 'offlv', 'offmv', 'labr', 'pac', 'cost', 'closed'];
 const FL_FULL = ['plan', 'gate', 'safety', 'dig', 'elec', 'asphalt', 'lab', 'pdc', 'ripc', 'closed'];
 const FL_KINDS = {
   'حفر مفتوح لتركيب ميني بيلر': FL_FULL,
@@ -63,7 +75,7 @@ function migrateFlow(d) {
 
 // ---------- helpers ----------
 const flJobs = () => DB.jobs.filter((j) => j.flow);
-const flPath = (j) => FL_KINDS[j.kind] || FL_FULL;
+const flPath = (j) => (j.pipe === 'sheet' ? FL_SHEET : FL_KINDS[j.kind] || FL_FULL);
 const flIdx = (j) => flPath(j).indexOf(j.stage);
 const flNext = (j) => flPath(j)[flIdx(j) + 1] || '';
 const flActive = (j) => j.flow && j.stage !== 'closed';

@@ -42,6 +42,8 @@ function certsMigrate(d) {
     ['nat', 'company', 'folder'].forEach((k) => { if (p[k]) e[k] = p[k]; });
     if (!e.job && p.job) e.job = p.job; if (!e.empNo && p.empNo) e.empNo = p.empNo;
     if (p.auth) e.auth = p.auth; if (p.phoneForm) e.phoneForm = p.phoneForm;
+    if (!e.branch || /^فرع\s*\S?$/.test(e.branch)) { const site = (p.auth && p.auth.site) || (p.phoneForm && p.phoneForm.site) || ''; e.branch = /خرج/.test(site) ? 'فرع الخرج' : /وادي|وادى|دواسر/.test(site) ? 'فرع وادي الدواسر' : /رياض/.test(site) ? 'فرع الرياض' : e.branch || ''; }
+    if (e.branch) e.branch = e.branch.replace('وادى', 'وادي');
   });
   d.certsGen = P.generated; d.certsImport = { tm: new Date().toISOString(), add, upd, total: P.people.length };
   return d;
@@ -113,7 +115,7 @@ function viewQuals() {
   <p class="muted" role="status" style="margin:8px 2px">${L.length.toLocaleString('ar-SA')} موظف مطابق</p>
   <div class="tblw"><table class="tbl q-tbl"><thead><tr><th>الموظف</th><th>الإقامة</th><th>المهنة</th><th>الفرقة</th><th>الشهادات</th><th>أقرب انتهاء</th><th>التفويض</th><th></th></tr></thead><tbody>
   ${rows.map((e) => { const l = empLink(e); const nx = (e.certs || []).filter((c) => c.exp).sort((a, b) => a.exp.localeCompare(b.exp)).find((c) => certState(c).lvl !== 'ok') || (e.certs || []).filter((c) => c.exp).sort((a, b) => a.exp.localeCompare(b.exp))[0]; const ns = nx ? certState(nx) : null;
-    return html`<tr class="${UI.qSel === e.id ? 'sel' : ''}"><td><b>${e.name}</b><div class="t-mut" style="font-size:12px">${COMPANY[e.company] || ''}${e.empNo ? ' · ' + e.empNo : ''}</div></td><td class="ltr">${canSearch() ? e.iqama : maskIqama(e.iqama)}</td><td>${e.job || '—'}</td><td>${l ? html`<button type="button" class="lnk" data-act="srch-crew" data-id="${l.crew.id}">${l.crew.id}</button> · ${l.role}` : '—'}</td>
+    return html`<tr class="${UI.qSel === e.id ? 'sel' : ''}"><td><button type="button" class="lnk" data-act="pf-open" data-id="${e.id}">${e.name}</button><div class="t-mut" style="font-size:12px">${COMPANY[e.company] || ''}${e.empNo ? ' · ' + e.empNo : ''}</div></td><td class="ltr">${canSearch() ? e.iqama : maskIqama(e.iqama)}</td><td>${e.job || '—'}</td><td>${l ? html`<button type="button" class="lnk" data-act="srch-crew" data-id="${l.crew.id}">${l.crew.id}</button> · ${l.role}` : '—'}</td>
       <td>${certPill(e)}</td><td>${nx ? html`<span class="q-exp ${ns.lvl}">${certLabel(nx.code)}<br><small>${nx.exp} · ${ns.t}</small></span>` : '—'}</td><td>${e.auth ? html`<span class="pill">${e.auth.type} · ${e.auth.level || ''}</span>` : '—'}</td>
       <td><button class="btn sm" type="button" data-act="q-sel" data-id="${e.id}">التفاصيل</button></td></tr>`; })}
   </tbody></table></div>
@@ -180,6 +182,7 @@ function viewOrg() {
   return html`<div class="ph"><div><h1 style="font-size:28px">هيكل الفروع والفرق</h1><p>الفرع ← مدير المشروع ← المهندس ← المراقب ← الفنيون والمعدات، مع الأعمال المفتوحة وحالة الشهادات — والإسناد مباشرة باسم المهندس أو المراقب.</p></div></div>
   <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="chips" role="group" aria-label="الفرع"><button type="button" class="chip" aria-pressed="${bf === 'all'}" data-act="org-b" data-v="all">كل الفروع</button>${branches.map((b) => html`<button type="button" class="chip" aria-pressed="${bf === b}" data-act="org-b" data-v="${b}">${b} <span class="t-mut">${T[b].crews}</span></button>`)}</div>
     <input class="in" type="search" data-input="org-q" value="${q}" placeholder="اسم مهندس أو مراقب أو فني أو رقم فرقة…" aria-label="بحث في الهيكل" style="max-width:320px"></div></div>
+  ${orgDeptPanel()}
   ${branches.filter((b) => bf === 'all' || b === bf).map((b) => { const B = T[b]; const engs = Object.values(B.engs).map((E) => Object.assign({}, E, { crews: E.crews.filter(hit) })).filter((E) => E.crews.length); if (!engs.length) return '';
     return html`<section class="orgb card"><header class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">${b}</h2><p class="t-mut" style="margin:2px 0 0">مدير المشروع: ${pmOf(b).join('، ') || 'غير محدد'}</p></div>
       <div class="orgk"><span><b>${Object.keys(B.engs).length}</b> مهندس</span><span><b>${B.crews}</b> فرقة</span><span><b>${B.people}</b> فرد</span><span><b>${B.jobs}</b> عمل مفتوح</span>${B.cb ? html`<span class="bad"><b>${B.cb}</b> فرد بشهادات منتهية</span>` : ''}</div></header>
@@ -207,3 +210,49 @@ const ORG_ACT = {
     }, { ok: 'إسناد' });
   },
 };
+
+// ---------- departments + responsible engineer (HQ → branch → engineer → department → crew → people) ----------
+const DEPTS = { civil: 'القسم المدني', elec: 'القسم الكهربائي', equip: 'قسم المعدات', om: 'التشغيل والصيانة' };
+const DEPT_RULES = [['equip', /سائق|مشغل|ميكانيك|كرين|قلاب|سطحة|بوبكات|بويكات|جي سي بي|ونش|حفار|لودر|مدحلة|ديانة|operator|driver/i], ['elec', /كهرب|كابل|عداد|محول|موصل|خطوط هوائية|electric|cable/i], ['civil', /مدني|عامل|بناء|نجار|حداد|مساح|أسفلت|اسفلت|خرسان|مبلط|سباك|civil|labou?r/i]];
+function autoDept(job) { const j = String(job || ''); const r = DEPT_RULES.find((x) => x[1].test(j)); return r ? r[0] : 'om'; }
+const deptOf = (e) => (e && DEPTS[e.dept] ? e.dept : autoDept(e && e.job));
+// the engineer a person reports to: set on the card, else the engineer of the crew they work in
+function empEngineer(e) { if (e.engName) return e.engName; const l = empLink(e); return l && l.crew.eng ? l.crew.eng.name : ''; }
+function engineerNames() {
+  const S = new Map(); const add = (n, why) => { n = String(n || '').trim(); if (n && !S.has(normName(n))) S.set(normName(n), [n, why]); };
+  DB.crews.forEach((c) => c.eng && add(c.eng.name, 'مهندس الفرقة ' + c.id));
+  DB.users.filter((u) => u.role === 'eng' && u.active !== false).forEach((u) => add(u.name, 'مستخدم مهندس'));
+  (DB.employees || []).filter((e) => /مهندس/.test(e.job || '')).forEach((e) => add(e.name, e.job));
+  DB.jobs.forEach((j) => j.assignEng && add(j.assignEng, 'مهندس معاملات أودو'));
+  return [...S.values()].sort((a, b) => normName(a[0]).localeCompare(normName(b[0]), 'ar'));
+}
+// a technician/worker belongs to one crew only (engineers and supervisors may lead several)
+function workerCrew(p, exceptId) {
+  return DB.crews.find((c) => c.id !== exceptId && (c.workers || []).some((w) => (p.empId && w.empId === p.empId) || (p.iqama && w.iqama === p.iqama) || (!p.iqama && !p.empId && p.name && normName(w.name) === normName(p.name))));
+}
+function deptSummary(list) {
+  const T = {}; list.forEach((e) => { const b = e.branch || (empLink(e) && empLink(e).crew.branch) || 'بدون فرع'; const k = deptOf(e); T[b] = T[b] || { civil: 0, elec: 0, equip: 0, om: 0, n: 0 }; T[b][k]++; T[b].n++; });
+  return T;
+}
+function orgDeptPanel() {
+  const E = (DB.employees || []).filter(empInScope); if (!E.length) return '';
+  const T = deptSummary(E); const B = Object.keys(T).sort((a, b) => T[b].n - T[a].n); const df = UI.orgD || '';
+  const engs = {}; E.filter((e) => !df || deptOf(e) === df).forEach((e) => { const n = empEngineer(e) || '— بدون مهندس مسؤول'; engs[n] = (engs[n] || 0) + 1; });
+  const EL = Object.entries(engs).sort((a, b) => b[1] - a[1]);
+  return html`<section class="card orgdept"><div class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">الأقسام حسب الفرع</h2><p class="t-mut" style="margin:2px 0 0">${E.length.toLocaleString('ar-SA')} موظفاً. القسم يُحدَّد تلقائياً من المهنة ويمكن تعديله من ملف الموظف.</p></div>
+    <div class="row" style="gap:6px"><button class="btn sm" type="button" data-act="org-csv">تقرير CSV</button></div></div>
+    <div class="chips" role="group" aria-label="القسم"><button type="button" class="chip" data-act="org-d" data-v="" aria-pressed="${!df}">كل الأقسام</button>${Object.keys(DEPTS).map((k) => html`<button type="button" class="chip" data-act="org-d" data-v="${k}" aria-pressed="${df === k}">${DEPTS[k]}</button>`)}</div>
+    <div class="tblw"><table class="tbl"><thead><tr><th>الفرع</th>${Object.keys(DEPTS).map((k) => html`<th>${DEPTS[k]}</th>`)}<th>الإجمالي</th></tr></thead><tbody>${B.map((b) => html`<tr><td><b>${b}</b></td>${Object.keys(DEPTS).map((k) => html`<td class="${df === k ? 'hl' : ''}">${T[b][k] || '—'}</td>`)}<td><b>${T[b].n}</b></td></tr>`)}</tbody></table></div>
+    <h3 style="font-size:15px;margin:14px 0 6px">الموظفون حسب المهندس المسؤول${df ? ' — ' + DEPTS[df] : ''}</h3>
+    <ul class="orgengs">${EL.slice(0, 40).map(([n, c]) => html`<li><span>${n}</span><b>${c}</b></li>`)}</ul>${EL.length > 40 ? html`<p class="t-mut">+${EL.length - 40} مهندساً آخر في تقرير CSV.</p>` : ''}</section>`;
+}
+function orgCsv() {
+  const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['الاسم', 'الإقامة', 'الرقم الوظيفي', 'المهنة', 'القسم', 'الفرع', 'المهندس المسؤول', 'الفرقة', 'الدور في الفرقة', 'الشركة']];
+  (DB.employees || []).filter(empInScope).forEach((e) => { const l = empLink(e); rows.push([e.name, canSearch() ? e.iqama : maskIqama(e.iqama), e.empNo, e.job, DEPTS[deptOf(e)], e.branch || (l ? l.crew.branch : ''), empEngineer(e), l ? l.crew.id : '', l ? l.role : '', COMPANY[e.company] || '']); });
+  return new Blob(['﻿' + rows.map((r) => r.map(esc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+}
+Object.assign(ORG_ACT, {
+  'org-d': (d) => { UI.orgD = d.v || ''; render(); },
+  'org-csv': () => download(orgCsv(), 'الهيكل-' + today() + '.csv'),
+});

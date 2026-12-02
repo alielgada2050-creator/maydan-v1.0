@@ -18,7 +18,7 @@ function srchHit(q, fields) {
   for (const f of fields) { if (!f || f[1] == null || f[1] === '') continue; const v = String(f[1]); if (srchNorm(v).includes(a) || (b.length > 1 && srchPlate(v).includes(b))) return f[0]; }
   return '';
 }
-const SRCH_KIND = { emp: 'موظف', person: 'فرد بالفرقة', unit: 'معدة / سيارة' };
+const SRCH_KIND = { emp: 'موظف', person: 'فرد بالفرقة', unit: 'معدة / سيارة', job: 'معاملة' };
 function searchIndex() {
   const out = []; const seenIq = new Set(); const byKey = {};
   const crews = (typeof crewsV === 'function' ? crewsV() : DB.crews) || [];
@@ -39,6 +39,10 @@ function searchIndex() {
         f: [['رقم اللوحة / المعدة', u.code], ['رقم الاستمارة', u.regNo], ['رقم الهيكل', u.vin], ['إقامة السائق', x.drv && x.drv.iqama], ['السائق', x.drv && x.drv.name], ['الطراز', u.model]] });
     });
   });
+  DB.jobs.filter((j) => j.flow && (typeof jobVisible !== 'function' || jobVisible(j))).forEach((j) => {
+    out.push({ kind: 'job', title: (j.uid || j.txNo || j.id) + ' — ' + (j.kind || ''), sub: [j.district, j.office, FL_STAGES[j.stage] ? FL_STAGES[j.stage][0] : '', j.crewId ? 'الفرقة ' + j.crewId : 'غير مُسندة'].filter(Boolean).join(' · '), job: j.id, crew: j.crewId || '',
+      f: [['الرقم الموحد', j.uid], ['رقم المعاملة', j.txNo], ['رقم الأساس', j.baseNo], ['أمر العمل', j.cert || j.woNo], ['رقم الرخصة', [j.permit].concat((j.permits || []).map((p) => p.no)).filter(Boolean).join(' ')], ['رقم سداد', (j.permits || []).map((p) => p.sadad).join(' ')], ['SAP', j.sapNo], ['المهندس', j.assignEng], ['الحي', j.district]] });
+  });
   (DB.employees || []).filter((e) => typeof empInScope !== 'function' || empInScope(e)).forEach((e) => {
     if (e.iqama && seenIq.has(e.iqama)) return; // already listed with their crew
     const l = typeof empLink === 'function' ? empLink(e) : null;
@@ -53,8 +57,10 @@ function searchRun(q, max) {
 }
 function searchRow(it) {
   const go = [];
+  if (it.kind === 'job') { go.push(html`<button class="btn sm dark" type="button" data-act="srch-job" data-id="${it.job}">فتح المعاملة</button>`); const jj = DB.jobs.find((x) => x.id === it.job); if (jj && jobCanEdit(jj)) go.push(html`<button class="btn sm pri" type="button" data-act="srch-assign" data-id="${it.job}">${it.crew ? 'تغيير الفرقة' : 'إسناد فرقة'}</button>`); return html`<li class="srch-r"><span class="srch-k k-${it.kind}">${SRCH_KIND[it.kind]}</span><div class="srch-t"><b>${it.title}</b><small>${it.sub}</small><small class="srch-hit">طابق: ${it.hit}</small></div><div class="row">${go}</div></li>`; }
   if (it.kind === 'unit') go.push(html`<button class="btn sm dark" type="button" data-act="srch-eq" data-id="${it.code}">في سجل المعدات</button>`);
   (it.crews || (it.crew ? [it.crew] : [])).slice(0, 4).forEach((id, i, all) => go.push(html`<button class="btn sm" type="button" data-act="srch-crew" data-id="${id}">${all.length > 1 ? 'الفرقة ' + id : 'فتح الفرقة'}</button>`));
+  if (it.kind !== 'unit' && it.empId && empById(it.empId)) go.push(html`<button class="btn sm" type="button" data-act="pf-open" data-id="${it.empId}">الملف التعريفي</button>`);
   if (it.kind !== 'unit' && (it.iq || it.empId) && canSeeCards()) go.push(html`<button class="btn sm" type="button" data-act="srch-card" data-id="${it.iq || it.title}">البطاقة</button>`);
   return html`<li class="srch-r"><span class="srch-k k-${it.kind}">${SRCH_KIND[it.kind]}</span><div class="srch-t"><b>${it.title}</b><small>${it.sub}</small><small class="srch-hit">طابق: ${it.hit}</small></div><div class="row">${go}</div></li>`;
 }
@@ -63,7 +69,7 @@ function searchBox(compact) {
   if (!canSearch()) return '';
   const q = UI.gQ || ''; const res = searchRun(q, compact ? 8 : 200);
   return html`<div class="srch ${compact ? 'srch-c' : ''}" role="search"><label class="sr" for="gq">بحث برقم الإقامة أو اللوحة أو الاستمارة</label>
-    <div class="srch-in">${new Safe('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')}<input class="in" id="gq" type="search" autocomplete="off" inputmode="search" placeholder="رقم إقامة، رقم لوحة، رقم استمارة، أو رقم معدة…" value="${q}" data-input="g-q">${q ? html`<button class="btn ghost sm" type="button" data-act="srch-clr" aria-label="مسح البحث">مسح</button>` : ''}</div>
+    <div class="srch-in">${new Safe('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')}<input class="in" id="gq" type="search" autocomplete="off" inputmode="search" placeholder="رقم إقامة، لوحة، استمارة، معدة، أمر عمل، أساس، رخصة، أو الرقم الموحد…" value="${q}" data-input="g-q">${q ? html`<button class="btn ghost sm" type="button" data-act="srch-clr" aria-label="مسح البحث">مسح</button>` : ''}</div>
     ${srchNorm(q).length >= 2 ? html`<p class="muted srch-n" role="status">${res.length ? res.length + (compact && res.length >= 8 ? '+ نتيجة — افتح البحث الشامل للمزيد' : ' نتيجة') : 'لا نتائج مطابقة.'}${compact && res.length >= 8 ? html` <button class="btn ghost sm" type="button" data-act="nav" data-v="search">البحث الشامل</button>` : ''}</p><ul class="srch-l">${res.map(searchRow)}</ul>` : ''}</div>`;
 }
 function viewSearch() {
@@ -75,6 +81,13 @@ const SEARCH_ACT = {
   'srch-clr': () => { UI.gQ = ''; render(); const n = $('#gq'); if (n) n.focus(); },
   'srch-crew': (d) => { UI.sel = d.id; UI.view = 'crews'; UI.move = null; render(); window.scrollTo(0, 0); },
   'srch-eq': (d) => { UI.eqFilter = 'all'; UI.eqQ = d.id || ''; UI.view = 'equip'; render(); window.scrollTo(0, 0); },
+  'srch-job': (d) => { const j = DB.jobs.find((x) => x.id === d.id); if (!j) return; UI.flSel = j.id; UI.flPipe = j.pipe === 'sheet' ? 'sheet' : 'field'; UI.view = 'flow'; render(); window.scrollTo(0, 0); },
+  'srch-assign': (d) => {
+    const j = DB.jobs.find((x) => x.id === d.id); if (!j || !jobCanEdit(j)) return toast('لا تملك تعديل هذه المعاملة.', 'err');
+    openForm('إسناد ' + (j.uid || j.txNo) + ' إلى فرقة', [{ k: 'crewId', label: 'الفرقة المنفذة (المهندس ← المراقب)', type: 'select', opts: crewAssignOpts('— بدون إسناد'), val: j.crewId || '', wide: true }, { k: 'note', label: 'ملاحظة للفرقة (اختياري)', type: 'textarea' }], (v) => {
+      j.crewId = v.crewId || ''; if (v.note && v.note.trim()) j.log.push({ tm: nowIso(), stage: j.stage, by: CUR.name, note: v.note.trim().slice(0, 600) }); jobTouch(j); audit(CUR.name, 'إسناد معاملة', (j.uid || j.id) + ' → ' + (j.crewId || 'بدون')); toast(j.crewId ? 'أُسندت إلى ' + j.crewId + ' وسيُبلَّغ المهندس والمراقب.' : 'أُلغي الإسناد.');
+    }, { ok: 'إسناد' });
+  },
   'srch-card': (d) => { UI.cardQ = d.id || ''; UI.view = 'cards'; render(); window.scrollTo(0, 0); },
 };
 const SEARCH_ICON = 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-3.5-3.5';

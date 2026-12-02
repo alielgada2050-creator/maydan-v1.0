@@ -16,6 +16,18 @@ if pre:
     payload = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     assert 'const PRELOAD_EMP = null;' in js
     js = js.replace('const PRELOAD_EMP = null;', 'const PRELOAD_EMP = ' + payload + ';')
+sh = [a for a in sys.argv[1:] if a.startswith('--sheet=')]
+if sh:
+    import json
+    txt = open(sh[0].split('=', 1)[1], encoding='utf-8-sig').read()
+    assert 'const PRELOAD_SHEET = null;' in js
+    js = js.replace('const PRELOAD_SHEET = null;', 'const PRELOAD_SHEET = ' + json.dumps(txt, ensure_ascii=False).replace('</', '<\\/') + ';')
+pm = [a for a in sys.argv[1:] if a.startswith('--perm=')]
+if pm:
+    import json
+    txt = open(pm[0].split('=', 1)[1], encoding='utf-8-sig').read()
+    assert 'const PRELOAD_PERM = null;' in js
+    js = js.replace('const PRELOAD_PERM = null;', 'const PRELOAD_PERM = ' + json.dumps(txt, ensure_ascii=False).replace('</', '<\\/') + ';')
 cer = [a for a in sys.argv[1:] if a.startswith('--certs=')]
 if cer:
     import json

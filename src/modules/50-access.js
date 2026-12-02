@@ -58,6 +58,7 @@ function jobCanEdit(j, u) {
   if (scopeAll(u)) return true;
   if (jobGrant(j, u)) return true;
   if (u.role === 'eng' && userSpec(u) === 'elec' && j.elecEng && personIs(j.elecEng, u)) return true;
+  if (u.role === 'eng' && j.assignEng && personIs({ name: j.assignEng }, u)) return true; // engineer assigned in Odoo
   if (j.crewId) { const c = crewById(j.crewId); if (c) return crewInScope(c, u); }
   return (u.role === 'pm' || (u.role === 'eng' && userSpec(u) !== 'elec')) && !!j.office && myOffices(u).includes(j.office);
 }

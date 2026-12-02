@@ -434,9 +434,35 @@ function rowsToTasks(rows) {
 
 /*MODULES*/
 const freshDB = () => seedFlow(seedV3(migrate3(seed())));
+// real installs start empty: the fictional crews, people, projects and transactions exist only in the demo (#demo).
+// Automated tests opt back in with localStorage maydan_seed=1.
+const SEED_ON = (() => { try { return localStorage.getItem('maydan_seed') === '1'; } catch (e) { return false; } })();
+const DEMO_LISTS = ['crews', 'jobs', 'projects', 'employees', 'docs', 'reqs', 'tasks', 'notifs', 'inbox', 'reports', 'cover', 'suppliers', 'receipts', 'supply'];
+function realDB() {
+  const d = freshDB(); if (SEED_ON) return d;
+  DEMO_LISTS.forEach((k) => { if (Array.isArray(d[k])) d[k] = []; });
+  d.branches = ['فرع الرياض', 'فرع الخرج', 'فرع وادي الدواسر']; d.demoPurged = 1; return d;
+}
+// one-time clean-up of demo records in an existing install (a copy is kept in this browser first)
+function demoPurge(d) {
+  if (!d || d.demoPurged || SEED_ON) return d;
+  const demoCrew = (c) => /^9665000/.test(String((c.sup && c.sup.phone) || (c.eng && c.eng.phone) || '')) || (c.workers || []).some((w) => /^9665000/.test(String(w.phone || '')));
+  const crewIds = new Set((d.crews || []).filter(demoCrew).map((c) => c.id));
+  const demoJob = (j) => (j.log || []).some((l) => l.by === 'بيانات تجريبية') || (!j.pipe && crewIds.has(j.crewId) && !j.odooId);
+  const before = { crews: (d.crews || []).length, jobs: (d.jobs || []).length, employees: (d.employees || []).length };
+  const jobsOut = new Set((d.jobs || []).filter(demoJob).map((j) => j.id));
+  const n = crewIds.size + jobsOut.size + (d.employees || []).filter((e) => /^DEMO\//.test(e.empNo || '')).length;
+  if (n) { try { localStorage.setItem('maydan_backup_before_demo_purge', JSON.stringify(d)); } catch (e) { /* too big: the server/Drive backup still holds it */ } }
+  d.crews = (d.crews || []).filter((c) => !crewIds.has(c.id)); d.jobs = (d.jobs || []).filter((j) => !jobsOut.has(j.id));
+  d.employees = (d.employees || []).filter((e) => !/^DEMO\//.test(e.empNo || '')); d.projects = (d.projects || []).filter((p) => !/^SEC-RYD-/.test(p.code || ''));
+  d.docs = (d.docs || []).filter((x) => !(x.taskId && jobsOut.has(x.taskId)) && !(x.crewId && crewIds.has(x.crewId)));
+  ['reqs', 'tasks'].forEach((k) => { if (Array.isArray(d[k])) d[k] = d[k].filter((x) => !crewIds.has(x.crewId)); });
+  d.demoPurged = 1; if (n) d.demoPurgeLog = { tm: new Date().toISOString(), crews: crewIds.size, jobs: jobsOut.size, before };
+  return d;
+}
 const PRELOAD_EMP = null; /* private builds only: employees injected by scripts/build.py --preload */
 const withPreload = (d) => { if (Array.isArray(PRELOAD_EMP) && PRELOAD_EMP.length) { d.employees = PRELOAD_EMP.map((e) => Object.assign({}, e)); PRELOAD_EMP.forEach((e) => { if (e.branch && /^فرع/.test(e.branch) && !d.branches.includes(e.branch)) d.branches.push(e.branch); }); } return d; };
-let DB = certsMigrate(migrate3(loadDB() || withPreload(freshDB())));
+let DB = permMigrate(sheetMigrate(certsMigrate(demoPurge(migrate3(loadDB() || withPreload(realDB()))))));
 let DEMO = false;
 let CLOUD = null; const GW = { token: '', exp: 0, busy: false, timer: 0, status: '', err: '' };
 const SERVER_PAGE = (document.querySelector('meta[name="maydan-server"]') || {}).content === '1';
@@ -474,7 +500,7 @@ function touch() { if (!CUR || DEMO || CLOUD) return; sessionStorage.setItem('ma
 function restore() { try { const s = JSON.parse(sessionStorage.getItem('maydan_sess')); if (s && s.exp > Date.now()) { const u = DB.users.find((x) => x.id === s.uid && x.active && !x.activation); if (u) CUR = u; } } catch (e) { /* ignore */ } }
 function logout(reason) {
   if (CLOUD && !DEMO && CUR) api('/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
-  if (DEMO) { stopLive(); DEMO = false; CUR = null; DB = CLOUD ? freshDB() : certsMigrate(migrate3(loadDB() || withPreload(freshDB()))); ensureProviders(); UI.move = null; UI.lastReq = null; UI.lastCode = null; UI.mapView = null; Object.assign(AUTH, { step: DB.users.length ? 'creds' : 'setup', err: '', note: 'انتهى الوضع التجريبي. لم يُحفظ أي شيء منه.' }); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); return render(); }
+  if (DEMO) { stopLive(); DEMO = false; CUR = null; DB = CLOUD ? realDB() : permMigrate(sheetMigrate(certsMigrate(demoPurge(migrate3(loadDB() || withPreload(realDB())))))); ensureProviders(); UI.move = null; UI.lastReq = null; UI.lastCode = null; UI.mapView = null; Object.assign(AUTH, { step: DB.users.length ? 'creds' : 'setup', err: '', note: 'انتهى الوضع التجريبي. لم يُحفظ أي شيء منه.' }); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); return render(); }
   if (CUR) audit(CUR.name, reason || 'خروج'); stopLive(); CUR = null; sessionStorage.removeItem('maydan_sess'); Object.assign(AUTH, { step: 'creds', err: '', note: reason === 'انتهاء الجلسة' ? 'انتهت الجلسة بعد 30 دقيقة دون نشاط. سجّل الدخول مجدداً.' : '' }); render(); }
 setInterval(() => { if (!CUR || DEMO || CLOUD) return; try { const s = JSON.parse(sessionStorage.getItem('maydan_sess')); if (!s || s.exp < Date.now()) logout('انتهاء الجلسة'); } catch (e) { logout('انتهاء الجلسة'); } }, 20000);
 ['click', 'keydown'].forEach((e) => document.addEventListener(e, touch, { passive: true }));
@@ -1630,11 +1656,16 @@ async function gfetch(url, opts) {
 const gjson = async (url, method, body) => (await gfetch(url, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })).json();
 async function gwCreate(name, mimeType, parent) { return gjson(GAPI + '/drive/v3/files?fields=id', 'POST', { name, mimeType, parents: parent ? [parent] : undefined }); }
 async function gwExists(id) { try { const f = await gjson(GAPI + '/drive/v3/files/' + encodeURIComponent(id) + '?fields=id,trashed'); return f && !f.trashed; } catch (e) { if (e.auth) throw e; return false; } }
+// files this app made earlier for the same Google account (another phone or laptop) — reused instead of duplicated
+async function gwFind(name, mimeType, parent) {
+  const q = "name = '" + name.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "' and mimeType = '" + mimeType + "' and trashed = false" + (parent ? " and '" + parent + "' in parents" : '');
+  try { const r = await gjson(GAPI + '/drive/v3/files?pageSize=5&orderBy=modifiedTime desc&fields=files(id,modifiedTime)&q=' + encodeURIComponent(q)); return r.files && r.files[0] ? r.files[0].id : ''; } catch (e) { if (e.auth) throw e; return ''; }
+}
 async function gwEnsure() {
-  const g = gcfg(); const b = cfg().brand || {};
-  if (!g.folderId || !(await gwExists(g.folderId))) { g.folderId = (await gwCreate('ميدان — ' + (b.company || 'Maydan'), 'application/vnd.google-apps.folder')).id; g.sheetId = ''; g.filesFolderId = ''; }
-  if (!g.filesFolderId || !(await gwExists(g.filesFolderId))) g.filesFolderId = (await gwCreate('المرفقات والصور', 'application/vnd.google-apps.folder', g.folderId)).id;
-  if (!g.sheetId || !(await gwExists(g.sheetId))) g.sheetId = (await gwCreate('ميدان — البيانات', 'application/vnd.google-apps.spreadsheet', g.folderId)).id;
+  const g = gcfg(); const b = cfg().brand || {}; const FOLDER = 'application/vnd.google-apps.folder', SHEET = 'application/vnd.google-apps.spreadsheet'; GW.found = false;
+  if (!g.folderId || !(await gwExists(g.folderId))) { const name = 'ميدان — ' + (b.company || 'Maydan'); const old = await gwFind(name, FOLDER); g.folderId = old || (await gwCreate(name, FOLDER)).id; g.sheetId = ''; g.filesFolderId = ''; }
+  if (!g.filesFolderId || !(await gwExists(g.filesFolderId))) g.filesFolderId = (await gwFind('المرفقات والصور', FOLDER, g.folderId)) || (await gwCreate('المرفقات والصور', FOLDER, g.folderId)).id;
+  if (!g.sheetId || !(await gwExists(g.sheetId))) { const old = await gwFind('ميدان — البيانات', SHEET, g.folderId); if (old) { g.sheetId = old; GW.found = true; } else g.sheetId = (await gwCreate('ميدان — البيانات', SHEET, g.folderId)).id; }
   persistLocal();
 }
 const persistLocal = () => { if (DEMO || CLOUD || SERVER_PAGE) return; try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { /* full */ } };
@@ -1675,7 +1706,7 @@ async function gwRestore() {
   if (!json) throw new Error('لا توجد بيانات محفوظة في ملف Google Sheets بعد.');
   const st = JSON.parse(json); if (!st || !Array.isArray(st.crews)) throw new Error('بيانات Google Sheets غير صالحة.');
   const keep = { users: DB.users, audit: DB.audit, locks: DB.locks, settings: Object.assign({}, st.settings || {}, { google: gcfg() }) };
-  DB = certsMigrate(migrate3(migrate(Object.assign(st, keep)))); persistLocal(); audit(CUR.name, 'استرجاع البيانات من Google Sheets'); toast('تم استرجاع البيانات من Google Sheets.'); render();
+  DB = permMigrate(sheetMigrate(certsMigrate(demoPurge(migrate3(migrate(Object.assign(st, keep))))))); persistLocal(); audit(CUR.name, 'استرجاع البيانات من Google Sheets'); toast('تم استرجاع البيانات من Google Sheets.'); render();
 }
 async function gwJobFolder(j) {
   const g = gcfg(); g.jobFolders = g.jobFolders || {}; const name = flFolderName(j); const cur = g.jobFolders[j.id];
@@ -1798,7 +1829,7 @@ const api = async (path, opts) => { const r = await fetch('/api' + path, Object.
 async function cloudDetect() { const m = document.querySelector('meta[name="maydan-server"]'); if (!m || m.content !== '1') return null; try { const h = await api('/health'); return h && h.app === 'maydan' ? h : null; } catch (e) { return null; } }
 let SAVE_T = null, CLOUD_VER = 0;
 function cloudSave() { if (!CLOUD || !CUR || DEMO) return; clearTimeout(SAVE_T); SAVE_T = setTimeout(async () => { const body = Object.assign({}, DB, { users: [], locks: {}, audit: [] }); try { const r = await api('/state', { method: 'PUT', body: JSON.stringify({ version: CLOUD_VER, state: body }) }); CLOUD_VER = r.version; } catch (e) { if (e.status === 409) { toast('عدّل مستخدم آخر البيانات؛ أُعيد تحميل أحدث نسخة.', 'err'); await cloudLoad(); render(); } else if (e.status === 401) logout('انتهاء الجلسة'); else toast('تعذّر الحفظ على الخادم.', 'err'); } }, 700); }
-async function cloudLoad() { const r = await api('/state'); if (r.state && r.state.crews) { DB = certsMigrate(migrate3(migrate(r.state))); } CLOUD_VER = r.version || 0; try { const u = await api('/users'); DB.users = u.users || []; } catch (e) { DB.users = [CUR]; } try { const a = await api('/audit'); DB.audit = a.audit || []; } catch (e) { /* not allowed */ } try { const q = await api('/requests'); DB.reqs = q.requests || []; } catch (e) { DB.reqs = []; } ensureProviders(); }
+async function cloudLoad() { const r = await api('/state'); if (r.state && r.state.crews) { DB = permMigrate(sheetMigrate(certsMigrate(demoPurge(migrate3(migrate(r.state)))))); } CLOUD_VER = r.version || 0; try { const u = await api('/users'); DB.users = u.users || []; } catch (e) { DB.users = [CUR]; } try { const a = await api('/audit'); DB.audit = a.audit || []; } catch (e) { /* not allowed */ } try { const q = await api('/requests'); DB.reqs = q.requests || []; } catch (e) { DB.reqs = []; } ensureProviders(); }
 
 // ---------- render ----------
 function render() {
@@ -1816,7 +1847,7 @@ function render() {
   if (entering) { const m = $('#main'); if (m) m.classList.add('enter'); }
   if (UI.view === 'ops') mountMap();
   translateUI(app);
-  flAfterRender();
+  flAfterRender(); if (PF) profileMount();
   document.querySelectorAll('a.wa:not(.txt),a.tg:not(.txt),a.lnk.w,a.lnk.t').forEach((x) => { const t = (x.getAttribute('aria-label') || x.textContent).trim(); x.title = t; if (!x.getAttribute('aria-label')) x.setAttribute('aria-label', t); });
   pushBrowserAlerts();
 }
@@ -1882,7 +1913,7 @@ const ACT = {
     (v) => { const S = personFrom(v, 'name', 'phone', 'supEmp', 'iqama', c.sup.name === v.name ? c.sup : null); if (S.err) return S.err; if (!S.p) return 'الربط إلزامي: حدد المراقب.'; if (!S.p.phone) return 'أدخل جوال المراقب.'; if (v.regExp && !validDate(v.regExp)) return 'تاريخ غير صالح.';
       c.sup = Object.assign(S.p, { car }); Object.assign(car, { model: v.model.trim().slice(0, 40), code: v.code.trim().slice(0, 20), st: ST[v.st] ? v.st : 'ok', regExp: v.regExp, regNo: String(v.regNo || '').trim().slice(0, 30), tested: !!v.tested }); audit(CUR.name, 'تعديل مراقب', c.id); }); },
   'w-add': () => { if (!need('edit')) return; const c = curCrew(); openForm('إضافة عامل / فني إلى ' + c.id, [{ k: 'emp', label: 'من سجل الموظفين', type: 'select', val: '', opts: empOpts(), wide: true }, { k: 'name', label: 'أو الاسم يدوياً' }, { k: 'iqama', label: 'رقم الإقامة', ltr: true }, { k: 'role', label: 'الدور في الفرقة', type: 'select', val: 'عامل حفر', list: 'workerRoles' }, { k: 'phone', label: 'الجوال', ltr: true, ph: '05xxxxxxxx' }],
-    (v) => { const r = personFrom(v, 'name', 'phone', 'emp', 'iqama'); if (r.err) return r.err; if (!r.p) return 'اختر الموظف أو اكتب الاسم.'; c.workers.push(Object.assign({ id: uid('w'), role: v.role.trim().slice(0, 40), dyna: null }, r.p)); audit(CUR.name, 'إضافة عامل', c.id + ': ' + r.p.name); }); },
+    (v) => { const r = personFrom(v, 'name', 'phone', 'emp', 'iqama'); if (r.err) return r.err; if (!r.p) return 'اختر الموظف أو اكتب الاسم.'; { const dup = workerCrew(r.p, c.id); if (dup) return r.p.name + ' مسجل في الفرقة ' + dup.id + '. انقله من هناك بدل إضافته مرتين.'; } c.workers.push(Object.assign({ id: uid('w'), role: v.role.trim().slice(0, 40), dyna: null }, r.p)); audit(CUR.name, 'إضافة عامل', c.id + ': ' + r.p.name); }); },
   'w-edit': (d) => { if (!need('edit')) return; const c = curCrew(); const w = c.workers.find((x) => x.id === d.id); if (!w) return; openForm('تعديل ' + w.name, [{ k: 'emp', label: 'ربط بسجل الموظفين', type: 'select', val: w.empId || '', opts: empOpts(), wide: true }, { k: 'name', label: 'الاسم', val: w.name }, { k: 'iqama', label: 'رقم الإقامة', ltr: true, val: w.iqama || '' }, { k: 'role', label: 'الدور', type: 'select', val: w.role, list: 'workerRoles' }, { k: 'phone', label: 'الجوال', ltr: true, val: w.phone }, { k: 'del', label: 'حذف هذا العامل من الفرقة', type: 'check', val: false }],
     (v) => { if (v.del) { c.workers = c.workers.filter((x) => x.id !== w.id); audit(CUR.name, 'حذف عامل', w.name); return; } const r = personFrom(v, 'name', 'phone', 'emp', 'iqama', w.name === v.name ? w : null); if (r.err) return r.err; if (!r.p) return 'الاسم مطلوب.'; Object.assign(w, r.p, { role: v.role.trim().slice(0, 40) }); }); },
   'dy-add': (d) => { if (!need('edit')) return; const c = curCrew(); const w = c.workers.find((x) => x.id === d.id); if (!w) return; const u = { id: uid('dy'), kind: 'ديانة', code: '', driver: null, st: 'ok', oil: OIL_INTERVAL, tested: false, odo: 0, maint: {}, regExp: '' };
@@ -1959,6 +1990,7 @@ const ACT = {
   'emp-edit': (d) => { if (!need('cards')) return; { const e0 = empById(d.id); if (e0 && !cardEditable(e0)) return toast('تعديل هذه البطاقة لمسؤولها: المهندس المسؤول عن فرقته، أو الموارد البشرية، أو مدير المشروع.', 'err'); if (!e0 && !['admin', 'hr', 'pm'].includes(CUR.role)) return toast('إضافة الموظفين للموارد البشرية أو مدير المشروع.', 'err'); } const e = d.id ? empById(d.id) : { name: '', iqama: '', job: '', branch: '', phone: '', email: '', empNo: '', notes: '', docs: {} }; if (!e) return;
     const types = DB.lists.empDocs; const docFields = []; types.forEach((t, i) => { const x = (e.docs || {})[t] || {}; docFields.push({ k: 'dx' + i, label: t + ' — تاريخ الانتهاء', type: 'date', val: x.exp || '', ltr: true }, { k: 'df' + i, label: t + (x.fileName ? ' — مرفق: ' + x.fileName + ' (اختر ملفاً لاستبداله)' : ' — صورة أو PDF'), type: 'file' }); });
     openForm(d.id ? 'ملف الموظف: ' + e.name : 'موظف جديد', [{ k: 'name', label: 'الاسم', val: e.name, req: true }, { k: 'iqama', label: 'رقم الإقامة / الهوية', val: e.iqama, ltr: true }, { k: 'job', label: 'المهنة', val: e.job }, { k: 'branch', label: 'الفرع', type: 'select', val: e.branch || DB.branches[0], list: 'branches' }, { k: 'phone', label: 'الجوال', val: e.phone, ltr: true, ph: '05xxxxxxxx' }, { k: 'email', label: 'البريد', val: e.email, ltr: true }, { k: 'empNo', label: 'الرقم الوظيفي', val: e.empNo, ltr: true },
+      { k: 'dept', label: 'القسم', type: 'select', opts: [['', 'تلقائي حسب المهنة — ' + DEPTS[autoDept(e.job)]]].concat(Object.keys(DEPTS).map((k) => [k, DEPTS[k]])), val: e.dept || '' }, { k: 'engName', label: 'المهندس المسؤول', type: 'combo', opts: engineerNames(), val: e.engName || '', ph: 'اختر أو اكتب اسم المهندس' },
       { k: 'authCat', label: 'فئة التأهيل — Authorization Category', type: 'select', opts: AUTH_CAT_OPTS, val: e.authCat || '' }, { k: 'authType', label: 'نوع التأهيل — Authorization Type', type: 'select', opts: AUTH_TYPE_OPTS, val: e.authType || '' }, { k: 'authNo', label: 'رقم بطاقة التأهيل', val: e.authNo || '', ltr: true },
       { k: 'notes', label: 'ملاحظات', type: 'textarea', val: e.notes || '' }].concat(docFields, d.id ? [{ k: 'del', label: 'حذف الموظف من السجل', type: 'check', val: false, wide: true }] : []),
       async (v) => { if (v.del) { DB.employees = DB.employees.filter((x) => x.id !== e.id); Object.values(e.docs || {}).forEach((x) => { if (x.fileId) fileDel(x.fileId); }); audit(CUR.name, 'حذف موظف', e.name); return; }
@@ -1968,7 +2000,7 @@ const ACT = {
         for (let i = 0; i < types.length; i++) { const t = types[i]; const f = v['df' + i]; const cur = Object.assign({}, docs[t] || {}); cur.exp = v['dx' + i] || '';
           if (f) { const id = uid('f'); try { await filePut(id, f); } catch (err) { return 'تعذّر حفظ ' + t + '.'; } if (cur.fileId) fileDel(cur.fileId); Object.assign(cur, { fileId: id, fileName: safeName(f.name), size: f.size, tm: nowIso(), by: CUR.name }); }
           if (cur.exp || cur.fileId) docs[t] = cur; else delete docs[t]; }
-        Object.assign(e, { name: v.name.trim().slice(0, 100), iqama: iq, job: v.job.trim().slice(0, 60), branch: v.branch, phone: ph, email: v.email.trim().slice(0, 120), empNo: v.empNo.trim().slice(0, 30), notes: v.notes.trim().slice(0, 1000), docs, authCat: AUTH_CATS[v.authCat] ? v.authCat : '', authType: AUTH_TYPES[v.authType] ? v.authType : '', authNo: String(v.authNo || '').trim().slice(0, 30) });
+        Object.assign(e, { name: v.name.trim().slice(0, 100), iqama: iq, job: v.job.trim().slice(0, 60), branch: v.branch, phone: ph, email: v.email.trim().slice(0, 120), empNo: v.empNo.trim().slice(0, 30), notes: v.notes.trim().slice(0, 1000), docs, authCat: AUTH_CATS[v.authCat] ? v.authCat : '', authType: AUTH_TYPES[v.authType] ? v.authType : '', authNo: String(v.authNo || '').trim().slice(0, 30), dept: DEPTS[v.dept] ? v.dept : '', engName: String(v.engName || '').trim().slice(0, 80) });
         if (!d.id) DB.employees.push(Object.assign({ id: uid('emp'), odooId: '', managerIqama: '' }, e)); audit(CUR.name, d.id ? 'تحديث ملف موظف' : 'إضافة موظف', e.name); }, { ok: 'حفظ ملف الموظف' }); },
   'emp-doc-file': async (d) => { const e = empById(d.id); const x = e && e.docs && e.docs[d.k]; if (!x || !x.fileId) return; try { const b = await fileGet(x.fileId); if (!b) return toast('الملف غير موجود على هذا الجهاز.', 'err'); download(b, e.name + ' - ' + d.k + ' - ' + x.fileName); } catch (err) { toast('تعذّر قراءة الملف.', 'err'); } },
   'emp-user': (d) => { if (!need('users')) return; const e = empById(d.id); if (!e) return; ACT['u-add']({ prefill: e }); },
@@ -2069,13 +2101,15 @@ const ACT = {
   unlock: (d) => { if (!need('users')) return; delete DB.locks[d.id]; audit(CUR.name, 'فك قفل', maskIqama(d.id)); save(); render(); },
   'br-add': () => need('settings') && openForm('فرع جديد', [{ k: 'name', label: 'اسم الفرع', req: true }], (v) => { const n = v.name.trim().slice(0, 50); if (!n || DB.branches.includes(n)) return 'اسم غير صالح أو مكرر.'; DB.branches.push(n); }),
   export: () => { if (!need('data')) return; const data = { ...DB, users: DB.users.map((u) => ({ id: u.id, name: u.name, iqama: u.iqama, phone: u.phone, email: u.email, role: u.role, active: u.active })) }; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'maydan-export-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); audit(CUR.name, 'تصدير البيانات'); toast('صُدّرت البيانات بدون كلمات المرور.'); },
-  'reset-ops': () => { if (!need('data')) return; openForm('إعادة بيانات الفرق التجريبية', [{ k: 'ok', label: 'أؤكد استبدال الفرق والمعدات والأعمال الحالية', type: 'check', val: false }], (v) => { if (!v.ok) return 'ضع علامة التأكيد للمتابعة.'; const s = freshDB(); DB.crews = s.crews; DB.jobs = s.jobs; DB.branches = s.branches; DB.projects = s.projects; DB.notifs = []; UI.sel = 'X-03'; audit(CUR.name, 'إعادة البيانات التجريبية'); }, { ok: 'استبدال' }); }
+  'reset-ops': () => { if (!need('data')) return; if (!DEMO && !SEED_ON) return toast('البيانات التجريبية متاحة في النسخة التجريبية فقط.', 'err'); openForm('إعادة بيانات الفرق التجريبية', [{ k: 'ok', label: 'أؤكد استبدال الفرق والمعدات والأعمال الحالية', type: 'check', val: false }], (v) => { if (!v.ok) return 'ضع علامة التأكيد للمتابعة.'; const s = freshDB(); DB.crews = s.crews; DB.jobs = s.jobs; DB.branches = s.branches; DB.projects = s.projects; DB.notifs = []; UI.sel = 'X-03'; audit(CUR.name, 'إعادة البيانات التجريبية'); }, { ok: 'استبدال' }); }
 };
 function moveJob(id, dlt) { if (!need('edit')) return; const f = UI.tf || 'open'; const vis = DB.jobs.filter((j) => f === 'all' || (f === 'open' ? j.st !== 'done' : j.st === f)); const vi = vis.findIndex((j) => j.id === id); const other = vis[vi + dlt]; if (vi < 0 || !other) return; const i = DB.jobs.findIndex((j) => j.id === id), k = DB.jobs.findIndex((j) => j.id === other.id); [DB.jobs[i], DB.jobs[k]] = [DB.jobs[k], DB.jobs[i]]; UI.task = id; save(); render(); }
 
 const FORMS = {
   'gw-cfg': async (f) => { if (!need('settings')) return; const id = String(f.clientId || '').trim(); const g = gcfg(); if (!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(id)) return toast('معرّف عميل OAuth غير صالح.', 'err'); if (id !== g.clientId) { g.clientId = id; GW.token = ''; } g.mode = 'google'; persistLocal();
-    try { await gwToken(true); await gwEnsure(); audit(CUR.name, 'ربط Google Sheets و Drive'); await gwSync(true); if (GW.status === 'ok') toast('تم الربط: البيانات في Google Sheets والصور في Google Drive.'); else toast(GW.err, 'err'); } catch (e) { toast(e.message, 'err'); } render(); },
+    try { await gwToken(true); await gwEnsure(); audit(CUR.name, 'ربط Google Sheets و Drive');
+      if (GW.found) { render(); return openForm('وُجدت بيانات محفوظة على Google Drive', [{ k: 'how', label: 'هذا الحساب استُخدم من جهاز آخر', type: 'select', opts: [['restore', 'استرجاع البيانات من Drive إلى هذا الجهاز (موصى به)'], ['push', 'استبدال بيانات Drive ببيانات هذا الجهاز']], val: 'restore', wide: true }], async (v) => { try { if (v.how === 'push') { await gwSync(true); toast(GW.status === 'ok' ? 'رُفعت بيانات هذا الجهاز إلى Drive.' : GW.err, GW.status === 'ok' ? '' : 'err'); } else await gwRestore(); } catch (e) { return e.message; } }, { ok: 'متابعة' }); }
+      await gwSync(true); if (GW.status === 'ok') toast('تم الربط: البيانات في Google Sheets والصور في Google Drive.'); else toast(GW.err, 'err'); } catch (e) { toast(e.message, 'err'); } render(); },
   setup: doSetup, login: doLogin, otp: doOtp, activate: doActivate, request: doRequest,
   svc: (f) => { if (!need('request')) return; UI.reqFrom = f.from; UI.reqSvc = f.svc; requestService(f.from, f.svc); },
   brand: (f) => { if (!need('settings')) return; const B = cfg().brand; ['company', 'app', 'client', 'secLabel', 'teamTitle', 'meetingTitle'].forEach((k) => { B[k] = String(f[k] || '').trim().slice(0, 120) || B[k]; }); B.footer = String(f.footer || '').trim().slice(0, 400); audit(CUR.name, 'تعديل الهوية'); save(); toast('حُفظت الهوية.'); render(); },
@@ -2133,7 +2167,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs
@@ -2143,7 +2177,7 @@ const lf = document.getElementById('lf');
 if (lf && !window.L) lf.addEventListener('load', () => { if (CUR && UI.view === 'ops') mountMap(); });
 (async () => {
   const h = await cloudDetect();
-  if (h) { CLOUD = h; DB = freshDB(); DB.users = []; AUTH.step = h.needsSetup ? 'setup' : 'creds'; try { const me = await api('/auth/me'); if (me && me.user) { CUR = me.user; await cloudLoad(); UI.view = 'dash'; } } catch (e) { /* not signed in */ } }
+  if (h) { CLOUD = h; DB = realDB(); DB.users = []; AUTH.step = h.needsSetup ? 'setup' : 'creds'; try { const me = await api('/auth/me'); if (me && me.user) { CUR = me.user; await cloudLoad(); UI.view = 'dash'; } } catch (e) { /* not signed in */ } }
   else { restore(); seedForms(); }
   if (!CUR && location.hash === '#demo') startDemo(); else render();
 })();
