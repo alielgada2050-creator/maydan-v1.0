@@ -179,6 +179,7 @@ function flTick() {
     if (j.pdc && j.stage === 'pdc' && daysTo(j.pdc.due) <= 10 && j.alerts.pdc !== td) { flNotify('permit', ['permits_sup', 'permits_eng'], 'مهلة الاستشاري (60 يوماً) تنتهي خلال ' + daysTo(j.pdc.due) + ' يوم', flJobText(j), [j]); j.alerts.pdc = td; n++; }
   });
   DB.reports.forEach((r) => { if (r.st !== 'resolved' && daysTo(r.due) <= 2 && r.alerted !== td) { const j = DB.jobs.find((x) => x.id === r.jobId); flNotify('report', ['permits_sup', 'civil'], r.kindName + ' — المهلة ' + (daysTo(r.due) < 0 ? 'انتهت' : 'تنتهي خلال ' + daysTo(r.due) + ' يوم'), (j ? flJobText(j) + '\n' : '') + (r.note || ''), j ? [j] : []); r.alerted = td; n++; } });
+  n += certTick();
   if (n) save();
   return n;
 }

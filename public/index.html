@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iH/0FUHJkXgONa+OElzyCC9dx7ycwhGWXyHWBpYarJQ=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6TABROoTQ48VOK4wiDFA1leMQl4qNZ+mWZj/2WXm5iQ=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
 <meta name="maydan-server" content="0">
@@ -457,6 +457,34 @@ html[data-font="cairo"] :is(body,h1,h2,h3,h4,.hh-title b,.brand b,.flk b,button,
 .srch-hit{color:var(--acc)!important;font-weight:600}
 .srch-k{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
 .srch-k.k-unit{background:color-mix(in srgb,#0EA5E9 16%,transparent);color:#0369A1}.srch-k.k-person{background:color-mix(in srgb,#16A34A 16%,transparent);color:#15803D}
+/* v17 · qualifications + org structure */
+.qpill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--tx);white-space:nowrap}
+.qpill.ok{background:color-mix(in srgb,#16A34A 15%,transparent);color:#15803D}.qpill.warn{background:color-mix(in srgb,#F59E0B 20%,transparent);color:#B45309}.qpill.bad{background:color-mix(in srgb,#DC2626 15%,transparent);color:#B91C1C}
+[data-theme=dark] .qpill.ok{color:#4ADE80}[data-theme=dark] .qpill.warn{color:#FBBF24}[data-theme=dark] .qpill.bad{color:#F87171}
+.pc-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;border:1px dashed var(--line);border-radius:10px;padding:6px 8px;background:transparent;color:inherit;font:inherit;cursor:pointer;margin:6px 0;text-align:start}
+.pc-q:hover{border-color:var(--acc)}.pc-q-go{margin-inline-start:auto;font-size:12px;color:var(--acc);font-weight:700}
+.q-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.qk{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);text-align:start;cursor:pointer;font:inherit;color:inherit;display:grid;gap:2px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.qk:active{transform:scale(.97)}.qk b{font-size:26px}.qk span{color:var(--mut);font-size:13px}.qk[aria-pressed=true]{outline:2px solid var(--acc)}
+.qk.bad b{color:#DC2626}.qk.warn b{color:#D97706}.qk.ok b{color:#16A34A}.qk.auth b{color:var(--acc)}
+.q-filters{display:grid;gap:8px}.q-tbl td{vertical-align:middle}.q-tbl tr.sel{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.q-exp{font-size:12.5px;font-weight:600}.q-exp small{font-weight:400;color:var(--mut)}.q-exp.bad{color:#B91C1C}.q-exp.warn{color:#B45309}
+.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.qdet{margin:0 0 14px;scroll-margin-top:80px}.qh{font-size:15px;margin:16px 0 6px}
+.qauth{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--acc) 5%,var(--card))}
+.qauth dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 0}.qauth dt{font-size:11.5px;color:var(--mut)}.qauth dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.qlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qlist li{display:grid;grid-template-columns:auto minmax(0,1.6fr) auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.qlist .qd{font-variant-numeric:tabular-nums;direction:ltr}.qlist .qs{font-size:12.5px;color:var(--mut)}.qlist .qa{display:flex;gap:6px;justify-content:flex-end}
+.qlist li.bad{border-color:color-mix(in srgb,#DC2626 40%,var(--line))}.qlist li.bad .qs{color:#B91C1C;font-weight:700}.qlist li.warn .qs{color:#B45309;font-weight:700}
+.qlist li.bad .pc-dot{background:#DC2626}.qlist li.warn .pc-dot{background:#F59E0B}.qlist li.ok .pc-dot{background:#16A34A}
+@media (max-width:640px){.qlist li{grid-template-columns:auto 1fr auto}.qlist .qs{grid-column:2/4}.qlist .qa{grid-column:1/4;justify-content:flex-start}}
+.orgb{margin-top:12px}.orgk{display:flex;flex-wrap:wrap;gap:6px}.orgk span,.orgs-k span{font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.orgk .bad,.orgs-k .bad{background:color-mix(in srgb,#DC2626 14%,transparent);color:#B91C1C}
+.orge{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;border-inline-start:4px solid var(--acc)}
+.orgs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.orgs li{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;background:var(--card);min-width:0}
+.orgs-h{display:grid;gap:2px}.orgs-h span{font-size:12px;overflow-wrap:anywhere}.orgs-k{display:flex;flex-wrap:wrap;gap:4px}.orgs-j{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1215,6 +1243,7 @@ function flTick() {
     if (j.pdc && j.stage === 'pdc' && daysTo(j.pdc.due) <= 10 && j.alerts.pdc !== td) { flNotify('permit', ['permits_sup', 'permits_eng'], 'مهلة الاستشاري (60 يوماً) تنتهي خلال ' + daysTo(j.pdc.due) + ' يوم', flJobText(j), [j]); j.alerts.pdc = td; n++; }
   });
   DB.reports.forEach((r) => { if (r.st !== 'resolved' && daysTo(r.due) <= 2 && r.alerted !== td) { const j = DB.jobs.find((x) => x.id === r.jobId); flNotify('report', ['permits_sup', 'civil'], r.kindName + ' — المهلة ' + (daysTo(r.due) < 0 ? 'انتهت' : 'تنتهي خلال ' + daysTo(r.due) + ' يوم'), (j ? flJobText(j) + '\n' : '') + (r.note || ''), j ? [j] : []); r.alerted = td; n++; } });
+  n += certTick();
   if (n) save();
   return n;
 }
@@ -1426,6 +1455,7 @@ function flPersonCard(e) {
     <header class="pc-head">${(() => { const ph = (e.docs || {})[PHOTO_DOC]; const fid = (ph && ph.fileId) || (iq && iq.fileId); const inner = html`${fid ? html`<img alt="صورة ${e.name}" data-thumb="${fid}" class="pc-img">` : ''}<span class="pc-ini" aria-hidden="true">${new Safe('<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>')}</span>${E ? html`<i class="pc-cam" aria-hidden="true">${new Safe('<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>')}</i>` : ''}`;
       return E ? html`<button type="button" class="pc-av" data-act="card-photo" data-id="${e.id}" aria-label="${fid ? 'تغيير' : 'إضافة'} صورة ${e.name}" title="${fid ? 'تغيير الصورة' : 'إضافة صورة شخصية'}">${inner}</button>` : html`<span class="pc-av">${inner}</span>`; })()}
       <div class="pc-id"><b title="${e.name}">${triName(e.name)}</b><span>${l && l.role === 'مراقب' ? supTag(l.crew) : e.job || '—'}</span><span class="pc-st ${bad ? 'bad' : 'ok'}">${bad ? bad + ' يحتاج إجراء' : 'مكتمل'}</span></div></header>
+    ${(e.certs && e.certs.length) || e.auth ? html`<button type="button" class="pc-q" data-act="q-sel" data-id="${e.id}" aria-label="الشهادات والتأهيل — ${e.name}">${certPill(e)}${e.auth ? html`<span class="qpill">تفويض ${e.auth.type}</span>` : ''}<span class="pc-q-go">الشهادات ←</span></button>` : ''}
     <dl class="pc-meta"><div><dt>الفرقة</dt><dd>${l ? l.crew.id + ' · ' + l.role : '—'}</dd></div><div><dt>المهندس المسؤول</dt><dd>${l && l.crew.eng ? l.crew.eng.name : '—'}</dd></div></dl>
     <div class="row" style="gap:6px">${contactBtn(rk, e.name)}${E ? '' : html`<span class="pill mutp" title="التعديل للمهندس المسؤول عن الفرقة أو الموارد البشرية أو مدير المشروع">عرض فقط</span>`}</div>${contactRow(rk, { iqama: e.iqama, phone: e.phone })}
     ${e.xfer ? html`<p class="pc-xfer">نُقل من ${e.xfer.from}${e.xfer.fromEng ? ' (' + e.xfer.fromEng + ')' : ''} إلى ${e.xfer.to}${e.xfer.toEng ? ' (' + e.xfer.toEng + ')' : ''} · ${fmtD(e.xfer.tm.slice(0, 10))}. صلاحية التجديد وتحديث الملفات لدى المهندس الجديد.</p>` : ''}
@@ -1463,7 +1493,7 @@ function flJobFields(j) {
     { k: 'widthM', label: 'عرض الحفر (م)', type: 'number', val: j.widthM || '', hint: 'فارغ = العرض الافتراضي من معاملات الحساب' },
     { k: 'lengthM', label: 'طول الحفر (م)', type: 'number', val: j.lengthM || '' }, { k: 'depthM', label: 'عمق الحفر (م)', type: 'number', val: j.depthM || '', hint: 'أكثر من 1.5 م يتطلب تدعيماً وسلّماً' }, { k: 'barrier', label: 'نوع الصبات', type: 'select', opts: [['صبات خرسانية', 'صبات خرسانية'], ['صبات بلاستيكية', 'صبات بلاستيكية']], val: (j.safety && j.safety.barrier) || 'صبات خرسانية' },
     { k: 'elecEng', label: 'مهندس الكهرباء المسؤول (يرى المعاملة ويعدّلها)', type: 'select', opts: [['', '— بدون —']].concat(DB.users.filter((u) => u.role === 'eng' && userSpec(u) === 'elec').map((u) => [u.id, u.name])), val: (DB.users.find((u) => j.elecEng && personIs(j.elecEng, u)) || {}).id || '' },
-    { k: 'crewId', label: 'الفرقة المنفذة', type: 'select', opts: [['', '— بدون —']].concat(DB.crews.map((c) => [c.id, c.id + ' · ' + (TYPES[c.type] ? TYPES[c.type][0] : '') + ' · ' + c.sup.name])), val: j.crewId || '' },
+    { k: 'crewId', label: 'الفرقة المنفذة (المهندس ← المراقب)', type: 'select', opts: crewAssignOpts(), val: j.crewId || '' },
     { k: 'note', label: 'ملاحظات', type: 'textarea', val: j.note || '' }];
 }
 function flApply(j, v) {
@@ -2875,10 +2905,220 @@ function searchKey(e) {
   e.preventDefault(); if (UI.view !== 'search') { UI.view = 'search'; render(); } const n = $('#gq'); if (n) { n.focus(); n.select(); }
 }
 
+// ---- module: 90-quals.js ----
+// ================= 90 · qualifications (courses, TUV, SEC authorization cards) + branch/crew structure =================
+// Data: e.certs = [{ code, exp, src, fileId?, fileName?, by?, tm? }], e.auth = { type: A5|C5, net, level, permits, cardBranch, en, card, locks, site },
+// e.folder = Google Drive folder of the employee's certificates, e.phoneForm = { site, link }, e.nat, e.company (asas|emaar).
+// Private builds inject the HSE workbook as PRELOAD_CERTS (scripts/import_certs.py → scripts/build.py --certs=…); public builds keep null.
+const PRELOAD_CERTS = null; /* private builds only */
+const CERT_SOON = 60;
+const CERT_LABEL = { OHS: 'دورة السلامة OHS', 'DSR&SI': 'قواعد السلامة DSR&SI', HIRA: 'تقييم المخاطر HIRA', SWPE: 'تصاريح العمل SWPE', SWPM: 'تصاريح العمل SWPM', COM: 'العامل المختص', HC: 'المواد الكيميائية الخطرة', LOTO: 'العزل والإقفال LOTO', BFF: 'إطفاء الحريق الأساسي',
+  NG: 'الشبكة الوطنية NG', OH: 'الخطوط الهوائية', METERS: 'العدادات', 'CABLE 1KV': 'كابلات 1 ك.ف', 'CABLE 13.8KV': 'كابلات 13.8 ك.ف', 'CABLE 33KV': 'كابلات 33 ك.ف',
+  'BHL-TUV': 'مشغل باكهو TUV', 'CO-TUV': 'مشغل رافعة TUV', 'BT-TUV': 'سلة هوائية / بوم TUV', 'TR-TUV': 'ترنشر TUV', 'FL-TUV': 'رافعة شوكية TUV', 'TRUCK-TUV': 'شاحنة TUV', 'WT-TUV': 'وايت ماء TUV', 'DT-TUV': 'قلاب TUV', 'RR-TUV': 'هراس TUV', 'BOB-TUV': 'بوبكات TUV', 'CM-TUV': 'خلاطة خرسانة TUV', 'MO-TUV': 'رافعة أفراد TUV', 'AC-TUV': 'قاطعة أسفلت TUV', 'FB-TUV': 'سطحة TUV' };
+const CERT_GROUPS = { safety: 'دورات السلامة', tech: 'التأهيل الفني', tuv: 'شهادات المشغلين TUV' };
+const certGroup = (code) => (/TUV$/.test(code) ? 'tuv' : ['NG', 'OH', 'METERS'].includes(code) || /^CABLE /.test(code) ? 'tech' : 'safety');
+const certLabel = (code) => CERT_LABEL[code] || code;
+const COMPANY = { asas: 'الأساس العريض', emaar: 'الإعمار المتمكن' };
+function certState(c) {
+  if (!c || !c.exp) return { lvl: 'na', n: null, t: 'بدون تاريخ' };
+  const n = daysTo(c.exp); return n < 0 ? { lvl: 'bad', n, t: 'منتهية منذ ' + -n + ' يوم' } : n <= CERT_SOON ? { lvl: 'warn', n, t: 'تنتهي خلال ' + n + ' يوم' } : { lvl: 'ok', n, t: 'سارية' };
+}
+function certSum(e) { const s = { bad: 0, warn: 0, ok: 0, na: 0, n: 0 }; (e.certs || []).forEach((c) => { s[certState(c).lvl] += 1; s.n += 1; }); return s; }
+const certLvl = (s) => (s.bad ? 'bad' : s.warn ? 'warn' : s.n ? 'ok' : 'na');
+function certPill(e) {
+  const s = certSum(e); if (!s.n && !e.auth) return '';
+  return html`<span class="qpill ${certLvl(s)}" title="${s.bad} منتهية · ${s.warn} قريبة الانتهاء · ${s.ok} سارية">${s.n} شهادة${s.bad ? ' · ' + s.bad + ' منتهية' : s.warn ? ' · ' + s.warn + ' قريبة' : ''}</span>`;
+}
+// crew people → employee records
+function crewEmps(c) {
+  const out = []; [c.eng, c.sup].concat(c.workers || [], (c.eq || []).map((u) => u.driver)).filter(Boolean).forEach((p) => { const e = (p.empId && empById(p.empId)) || empByIqama(p.iqama); if (e && !out.includes(e)) out.push(e); });
+  return out;
+}
+
+// ---------- import (private build) ----------
+function certsMigrate(d) {
+  d.employees = d.employees || [];
+  const P = PRELOAD_CERTS; if (!P || !Array.isArray(P.people) || d.certsGen === P.generated) return d;
+  const byIq = {}; d.employees.forEach((e) => { if (e.iqama) byIq[e.iqama] = e; });
+  let add = 0, upd = 0;
+  P.people.forEach((p) => {
+    if (!p.iqama) return; let e = byIq[p.iqama];
+    if (!e) { e = { id: 'emp-c' + p.iqama, odooId: '', name: p.name || '—', iqama: p.iqama, job: p.job || '', branch: '', email: '', phone: '', empNo: p.empNo || '', managerIqama: '', docs: {} }; d.employees.push(e); byIq[p.iqama] = e; add++; } else upd++;
+    const old = {}; (e.certs || []).forEach((c) => { old[c.code] = c; });
+    e.certs = (p.certs || []).map((c) => { const o = old[c.code]; const keep = o && o.fileId && (o.exp || '') >= (c.exp || '') ? o : null; return Object.assign({}, c, keep ? { fileId: o.fileId, fileName: o.fileName, exp: o.exp } : o && o.fileId ? { fileId: o.fileId, fileName: o.fileName } : {}); });
+    Object.keys(old).forEach((k) => { if (!e.certs.some((c) => c.code === k)) e.certs.push(old[k]); }); // keep manual additions
+    ['nat', 'company', 'folder'].forEach((k) => { if (p[k]) e[k] = p[k]; });
+    if (!e.job && p.job) e.job = p.job; if (!e.empNo && p.empNo) e.empNo = p.empNo;
+    if (p.auth) e.auth = p.auth; if (p.phoneForm) e.phoneForm = p.phoneForm;
+  });
+  d.certsGen = P.generated; d.certsImport = { tm: new Date().toISOString(), add, upd, total: P.people.length };
+  return d;
+}
+// demo data so the views can be tried without the private workbook
+function certsDemo(d) {
+  const codes = [['OHS', 400], ['COM', 30], ['SWPE', -12], ['HIRA', 220], ['METERS', 700], ['BHL-TUV', 45], ['BOB-TUV', -40], ['CABLE 13.8KV', 300], ['DSR&SI', 9]];
+  (d.employees || []).forEach((e, i) => {
+    if (e.certs) return; const pick = codes.filter((x, k) => (i + k) % 3 === 0 || k === 0);
+    e.certs = pick.map(([code, off], k) => ({ code, exp: addDays(off - (i % 5) * 7 + k), src: 'تجريبي' }));
+    e.company = i % 6 === 5 ? 'emaar' : 'asas'; e.folder = '';
+    if (/مراقب|مهندس|فني|كهرب/.test(e.job || '')) e.auth = { type: i % 2 ? 'A5' : 'C5', net: 'OHL/UG', level: 'LV/MV', permits: 'PTW,LOA - WAH,EXC,LOP', cardBranch: 'Riyadh', en: '', card: true, locks: i % 2 ? String(86890 + i) : '', site: 'الرياض' };
+  });
+  return d;
+}
+
+// ---------- alerts ----------
+function certAlerts(add) {
+  (DB.employees || []).forEach((e) => {
+    if (!e.certs || !e.certs.length) return; const L = empLink(e); if (!L) return;
+    const bad = e.certs.filter((c) => certState(c).lvl === 'bad'), warn = e.certs.filter((c) => certState(c).lvl === 'warn');
+    if (bad.length) add('bad', 'شهادات منتهية: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + bad.map((c) => certLabel(c.code) + ' (' + c.exp + ')').join('، '), { crew: L.crew.id, emp: e.id });
+    else if (warn.length) add('warn', 'شهادات تنتهي قريباً: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + warn.map((c) => certLabel(c.code) + ' (' + c.exp + ')').join('، '), { crew: L.crew.id, emp: e.id });
+  });
+}
+// once a day: tell each crew engineer (and supervisor) about their people, and HR/admins about the totals
+function certTick() {
+  const td = today(); if (!DB.employees || DB.certTick === td) return 0; DB.certTick = td; let n = 0;
+  DB.crews.forEach((c) => {
+    const rows = []; crewEmps(c).forEach((e) => (e.certs || []).forEach((x) => { const s = certState(x); if ((s.lvl === 'bad' && s.n >= -1) || (s.lvl === 'warn' && [60, 30, 14, 7, 3, 1].includes(s.n))) rows.push(e.name + ': ' + certLabel(x.code) + ' — ' + s.t); }));
+    if (rows.length) { notifyPeople('cert', crewPeople(c), 'شهادات تحتاج تجديد — ' + c.id, rows.join('\n')); n++; }
+  });
+  let bad = 0, warn = 0; DB.employees.forEach((e) => { const s = certSum(e); bad += s.bad; warn += s.warn; });
+  if (bad + warn && DB.certSumTm !== td) { DB.certSumTm = td; DB.notifs.unshift({ id: uid('n'), tm: nowIso(), title: 'ملخص الشهادات: ' + bad + ' منتهية و' + warn + ' تنتهي خلال ' + CERT_SOON + ' يوماً', body: 'افتح «الشهادات والتأهيل» للتفاصيل والتجديد.', kind: 'sys', st: bad ? 'bad' : 'warn', recips: DB.users.filter((u) => ['admin', 'hr', 'pm'].includes(u.role)).map((u) => u.name) }); n++; }
+  return n;
+}
+
+// ---------- view: qualifications ----------
+function qualsList() {
+  const q = UI.qQ || '', st = UI.qSt || 'all', co = UI.qCo || 'all', g = UI.qG || 'all', cc = UI.qC || '';
+  return (DB.employees || []).filter(empInScope).filter((e) => (e.certs && e.certs.length) || e.auth).filter((e) => {
+    if (co !== 'all' && (e.company || 'asas') !== co) return false;
+    const C = (e.certs || []).filter((c) => (g === 'all' || certGroup(c.code) === g) && (!cc || c.code === cc));
+    if ((g !== 'all' || cc) && !C.length) return false;
+    if (st === 'auth' && !e.auth) return false;
+    if (st === 'bad' || st === 'warn' || st === 'ok') { if (!C.some((c) => certState(c).lvl === st)) return false; }
+    if (q && !srchHit(q, [['n', e.name], ['i', e.iqama], ['e', e.empNo], ['j', e.job], ['a', e.auth && e.auth.en], ['l', e.auth && e.auth.locks]])) return false;
+    return true;
+  });
+}
+function viewQuals() {
+  if (!canSeeCards()) return html`<p class="alert note">الشهادات والتأهيل لمدير المنصة ومدير المشروع والموارد البشرية والمهندس المسؤول عن الفرقة.</p>`;
+  const all = (DB.employees || []).filter(empInScope).filter((e) => (e.certs && e.certs.length) || e.auth);
+  let bad = 0, warn = 0, ok = 0, auth = 0; all.forEach((e) => { const s = certSum(e); bad += s.bad; warn += s.warn; ok += s.ok; if (e.auth) auth++; });
+  const L = qualsList(); const page = UI.qPage || 0, per = 60; const rows = L.slice(page * per, page * per + per);
+  const sel = UI.qSel && empById(UI.qSel);
+  const codes = [...new Set(all.flatMap((e) => (e.certs || []).map((c) => c.code)))].sort();
+  const chip = (k, v, l) => html`<button type="button" class="chip" aria-pressed="${(UI[k] || 'all') === v}" data-act="q-f" data-k="${k}" data-v="${v}">${l}</button>`;
+  return html`<div class="ph"><div><h1 style="font-size:28px">الشهادات والتأهيل</h1><p>دورات السلامة، التأهيل الفني، شهادات المشغلين TUV، وبطاقات التفويض A5/C5 لكل موظف — مع التنبيه قبل الانتهاء بـ${CERT_SOON} يوماً.${DB.certsImport ? ' آخر استيراد: ' + fmtD(DB.certsImport.tm.slice(0, 10)) + ' (' + DB.certsImport.total + ' موظف).' : ''}</p></div>
+    <div class="row"><button class="btn" type="button" data-act="q-csv">تصدير CSV</button>${['admin', 'hr', 'pm'].includes(CUR.role) ? html`<button class="btn dark" type="button" data-act="q-notify">إرسال التنبيهات الآن</button>` : ''}</div></div>
+  <div class="q-kpis">${[['bad', 'منتهية', bad], ['warn', 'تنتهي خلال ' + CERT_SOON + ' يوماً', warn], ['ok', 'سارية', ok], ['auth', 'بطاقات تفويض A5/C5', auth]].map(([k, l, n]) => html`<button type="button" class="qk ${k}" data-act="q-f" data-k="qSt" data-v="${k}" aria-pressed="${UI.qSt === k}"><b>${n.toLocaleString('ar-SA')}</b><span>${l}</span></button>`)}</div>
+  ${sel ? qualDetail(sel) : ''}
+  <div class="card"><div class="q-filters">
+    <div class="chips" role="group" aria-label="الحالة">${chip('qSt', 'all', 'الكل')}${chip('qSt', 'bad', 'منتهية')}${chip('qSt', 'warn', 'قريبة الانتهاء')}${chip('qSt', 'ok', 'سارية')}${chip('qSt', 'auth', 'لديه بطاقة تفويض')}</div>
+    <div class="chips" role="group" aria-label="النوع">${chip('qG', 'all', 'كل الأنواع')}${Object.keys(CERT_GROUPS).map((k) => chip('qG', k, CERT_GROUPS[k]))}</div>
+    <div class="chips" role="group" aria-label="الشركة">${chip('qCo', 'all', 'كل الشركات')}${Object.keys(COMPANY).map((k) => chip('qCo', k, COMPANY[k]))}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><input class="in" type="search" data-input="q-q" value="${UI.qQ || ''}" placeholder="اسم، رقم إقامة، رقم وظيفي، رقم قفل…" aria-label="بحث في الشهادات" style="max-width:300px">
+      <select class="in" data-change="q-code" aria-label="الدورة" style="max-width:260px"><option value="">كل الدورات</option>${codes.map((c) => html`<option value="${c}" ${UI.qC === c ? 'selected' : ''}>${certLabel(c)}</option>`)}</select></div></div>
+  <p class="muted" role="status" style="margin:8px 2px">${L.length.toLocaleString('ar-SA')} موظف مطابق</p>
+  <div class="tblw"><table class="tbl q-tbl"><thead><tr><th>الموظف</th><th>الإقامة</th><th>المهنة</th><th>الفرقة</th><th>الشهادات</th><th>أقرب انتهاء</th><th>التفويض</th><th></th></tr></thead><tbody>
+  ${rows.map((e) => { const l = empLink(e); const nx = (e.certs || []).filter((c) => c.exp).sort((a, b) => a.exp.localeCompare(b.exp)).find((c) => certState(c).lvl !== 'ok') || (e.certs || []).filter((c) => c.exp).sort((a, b) => a.exp.localeCompare(b.exp))[0]; const ns = nx ? certState(nx) : null;
+    return html`<tr class="${UI.qSel === e.id ? 'sel' : ''}"><td><b>${e.name}</b><div class="t-mut" style="font-size:12px">${COMPANY[e.company] || ''}${e.empNo ? ' · ' + e.empNo : ''}</div></td><td class="ltr">${canSearch() ? e.iqama : maskIqama(e.iqama)}</td><td>${e.job || '—'}</td><td>${l ? html`<button type="button" class="lnk" data-act="srch-crew" data-id="${l.crew.id}">${l.crew.id}</button> · ${l.role}` : '—'}</td>
+      <td>${certPill(e)}</td><td>${nx ? html`<span class="q-exp ${ns.lvl}">${certLabel(nx.code)}<br><small>${nx.exp} · ${ns.t}</small></span>` : '—'}</td><td>${e.auth ? html`<span class="pill">${e.auth.type} · ${e.auth.level || ''}</span>` : '—'}</td>
+      <td><button class="btn sm" type="button" data-act="q-sel" data-id="${e.id}">التفاصيل</button></td></tr>`; })}
+  </tbody></table></div>
+  ${L.length > per ? html`<div class="row between" style="margin-top:10px"><button class="btn sm" type="button" data-act="q-page" data-v="${page - 1}" ${page ? '' : 'disabled'}>السابق</button><span class="t-mut">صفحة ${page + 1} من ${Math.ceil(L.length / per)}</span><button class="btn sm" type="button" data-act="q-page" data-v="${page + 1}" ${(page + 1) * per < L.length ? '' : 'disabled'}>التالي</button></div>` : ''}
+  </div>`;
+}
+function qualDetail(e) {
+  const l = empLink(e); const E = cardEditable(e); const A = e.auth;
+  const certs = (e.certs || []).slice().sort((a, b) => (certGroup(a.code) + a.code).localeCompare(certGroup(b.code) + b.code));
+  return html`<section class="card qdet" id="qdet" aria-label="شهادات ${e.name}"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">${e.name}</h2>
+    <p class="t-mut" style="margin:4px 0 0">${[e.job, e.nat, COMPANY[e.company], e.empNo ? 'رقم وظيفي ' + e.empNo : '', l ? l.crew.id + ' · ' + l.role : 'غير مرتبط بفرقة'].filter(Boolean).join(' · ')} · <span class="ltr">${canSearch() ? e.iqama : maskIqama(e.iqama)}</span></p></div>
+    <div class="row">${e.folder && /^https:\/\/drive\.google\.com\//.test(e.folder) ? html`<a class="btn dark" href="${e.folder}" target="_blank" rel="noopener noreferrer">مجلد الشهادات على Drive ↗</a>` : ''}${E ? html`<button class="btn pri" type="button" data-act="q-add" data-id="${e.id}">+ شهادة / دورة</button>` : ''}<button class="btn ghost" type="button" data-act="q-sel" data-id="">إغلاق</button></div></div>
+  ${A ? html`<div class="qauth"><b>بطاقة التفويض — الكهرباء السعودية</b><dl><div><dt>نوع التعميد</dt><dd>${A.type}</dd></div><div><dt>المستوى</dt><dd>${A.level || '—'}</dd></div><div><dt>الشبكة</dt><dd>${A.net || '—'}</dd></div><div><dt>التصاريح</dt><dd class="ltr">${A.permits || '—'}</dd></div><div><dt>فرع البطاقة</dt><dd>${A.cardBranch || '—'}</dd></div><div><dt>البطاقة</dt><dd>${A.card ? 'صادرة' : 'غير صادرة'}</dd></div><div><dt>أرقام الأقفال</dt><dd class="ltr">${A.locks || '—'}</dd></div><div><dt>الاسم بالإنجليزية</dt><dd class="ltr">${A.en || '—'}</dd></div></dl></div>` : ''}
+  ${e.phoneForm ? html`<p class="t-mut" style="margin:8px 0">نموذج استلام الجوال: ${e.phoneForm.site || ''} ${e.phoneForm.link && /^https:\/\/drive\.google\.com\//.test(e.phoneForm.link) ? html`<a href="${e.phoneForm.link}" target="_blank" rel="noopener noreferrer">فتح ↗</a>` : ''}</p>` : ''}
+  ${Object.keys(CERT_GROUPS).map((g) => { const C = certs.filter((c) => certGroup(c.code) === g); return C.length ? html`<h3 class="qh">${CERT_GROUPS[g]}</h3><ul class="qlist">${C.map((c) => { const s = certState(c);
+    return html`<li class="${s.lvl}"><i class="pc-dot" aria-hidden="true"></i><span class="qn">${certLabel(c.code)}</span><span class="qd">${c.exp || '—'}</span><span class="qs">${s.t}</span><span class="qa">${c.fileId ? html`<button type="button" class="btn sm" data-act="q-file" data-id="${e.id}" data-k="${c.code}">الملف</button>` : html`<span class="t-mut" style="font-size:12px">غير مرفق</span>`}${E ? html`<button type="button" class="btn sm ${s.lvl === 'bad' || s.lvl === 'warn' ? 'pri' : ''}" data-act="q-up" data-id="${e.id}" data-k="${c.code}">${s.lvl === 'bad' || s.lvl === 'warn' ? 'تجديد' : 'تحديث'}</button>` : ''}</span></li>`; })}</ul>` : ''; })}
+  ${certs.length ? '' : html`<p class="t-mut">لا شهادات مسجلة.</p>`}</section>`;
+}
+function certCsv(L) {
+  const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const rows = [['الاسم', 'الإقامة', 'الرقم الوظيفي', 'المهنة', 'الشركة', 'الفرقة', 'الدورة', 'تاريخ الانتهاء', 'الحالة']];
+  L.forEach((e) => { const l = empLink(e); (e.certs || []).forEach((c) => rows.push([e.name, e.iqama, e.empNo, e.job, COMPANY[e.company] || '', l ? l.crew.id : '', certLabel(c.code), c.exp, certState(c).t])); });
+  return new Blob(['﻿' + rows.map((r) => r.map(esc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+}
+function certForm(e, code) {
+  const cur = (e.certs || []).find((c) => c.code === code) || {};
+  const opts = Object.keys(CERT_LABEL).map((k) => [k, CERT_LABEL[k]]);
+  openForm((code ? certLabel(code) : 'شهادة جديدة') + ' — ' + e.name, (code ? [] : [{ k: 'code', label: 'الدورة / الشهادة', type: 'select', opts, val: 'OHS' }]).concat([{ k: 'exp', label: 'تاريخ الانتهاء', type: 'date', val: cur.exp || '' }, { k: 'file', label: 'صورة الشهادة أو PDF (حتى 10 ميجابايت)', type: 'file', capture: true, wide: true }]), async (v) => {
+    const k = code || v.code; if (!CERT_LABEL[k]) return 'اختر الدورة.'; const f = v.file && v.file.size ? v.file : null;
+    if (!v.exp || !/^\d{4}-\d{2}-\d{2}$/.test(v.exp)) return 'أدخل تاريخ الانتهاء.';
+    const x = Object.assign({}, cur, { code: k, exp: v.exp, src: 'المنصة', tm: nowIso(), by: CUR.name });
+    if (f) { if (f.size > 10 * 1024 * 1024) return 'الملف أكبر من 10 ميجابايت.'; if (!ALLOWED_FILES[f.type] || /officedocument/.test(f.type)) return 'المسموح: صورة أو PDF.'; const old = cur.fileId; x.fileId = uid('f'); x.fileName = safeName(f.name); x.type = f.type; x.size = f.size; try { await filePut(x.fileId, f); } catch (err) { return 'تعذّر حفظ الملف.'; } if (old) fileDel(old); }
+    e.certs = (e.certs || []).filter((c) => c.code !== k).concat([x]); audit(CUR.name, 'تحديث شهادة ' + certLabel(k), e.name); toast('حُفظت «' + certLabel(k) + '» لـ ' + e.name + '.');
+  }, { ok: 'حفظ' });
+}
+const QUALS_ACT = {
+  'q-f': (d) => { UI[d.k] = d.v === UI[d.k] && d.k === 'qSt' ? 'all' : d.v; UI.qPage = 0; render(); },
+  'q-page': (d) => { UI.qPage = Math.max(0, +d.v || 0); render(); },
+  'q-sel': (d) => { UI.qSel = d.id || null; if (d.id) UI.view = 'quals'; render(); const n = $('#qdet'); if (n) n.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
+  'q-add': (d) => { const e = empById(d.id); if (!e || !cardEditable(e)) return toast('التحديث للمهندس المسؤول أو الموارد البشرية أو مدير المشروع.', 'err'); certForm(e, ''); },
+  'q-up': (d) => { const e = empById(d.id); if (!e || !cardEditable(e)) return toast('التحديث للمهندس المسؤول أو الموارد البشرية أو مدير المشروع.', 'err'); certForm(e, d.k); },
+  'q-file': async (d) => { const e = empById(d.id); const c = e && (e.certs || []).find((x) => x.code === d.k); if (!c || !c.fileId) return; try { const b = await fileGet(c.fileId); if (!b) return toast('الملف غير موجود على هذا الجهاز.', 'err'); download(b, e.name + ' - ' + certLabel(c.code) + ' - ' + (c.fileName || 'file')); } catch (err) { toast('تعذّر قراءة الملف.', 'err'); } },
+  'q-csv': () => { download(certCsv(qualsList()), 'الشهادات-' + today() + '.csv'); },
+  'q-notify': () => { DB.certTick = ''; DB.certSumTm = ''; const n = certTick(); save(); toast(n ? 'أُرسلت التنبيهات إلى المهندسين والمراقبين والإدارة.' : 'لا توجد شهادات تحتاج تنبيه اليوم.'); render(); },
+  'q-code': (d, el) => { UI.qC = el ? el.value : ''; UI.qPage = 0; render(); },
+};
+
+// ---------- view: branch / crew structure ----------
+function orgTree() {
+  const T = {}; const crews = typeof crewsV === 'function' ? crewsV() : DB.crews;
+  crews.forEach((c) => {
+    const b = c.branch || 'بدون فرع'; const B = (T[b] = T[b] || { name: b, engs: {}, crews: 0, jobs: 0, people: 0, cb: 0 });
+    const ek = (c.eng && (c.eng.iqama || c.eng.name)) || '—'; const E = (B.engs[ek] = B.engs[ek] || { eng: c.eng, crews: [], jobs: 0, people: 0, cb: 0 });
+    const J = jobsV().filter((j) => j.crewId === c.id && j.st !== 'done'); const emps = crewEmps(c); const cb = emps.filter((e) => certSum(e).bad).length;
+    const ppl = 2 + (c.workers || []).length + (c.eq || []).filter((u) => u.driver).length;
+    E.crews.push({ c, jobs: J, emps, cb, ppl }); E.jobs += J.length; E.people += ppl; E.cb += cb; B.crews++; B.jobs += J.length; B.people += ppl; B.cb += cb;
+  });
+  return T;
+}
+function viewOrg() {
+  const T = orgTree(); const q = UI.orgQ || ''; const bf = UI.orgB || 'all';
+  const branches = Object.keys(T).sort(); const pmOf = (b) => [...new Set((DB.projects || []).filter((p) => p.branch === b && p.manager).map((p) => p.manager).concat(DB.users.filter((u) => u.role === 'pm' && u.active !== false && ((u.scope || {}).offices || []).includes(b)).map((u) => u.name)))];
+  const hit = (x) => !q || srchHit(q, [['c', x.c.id], ['c', x.c.name], ['e', x.c.eng && x.c.eng.name], ['s', x.c.sup && x.c.sup.name], ['s', x.c.site]]) || x.emps.some((e) => srchHit(q, [['n', e.name], ['i', e.iqama]]));
+  return html`<div class="ph"><div><h1 style="font-size:28px">هيكل الفروع والفرق</h1><p>الفرع ← مدير المشروع ← المهندس ← المراقب ← الفنيون والمعدات، مع الأعمال المفتوحة وحالة الشهادات — والإسناد مباشرة باسم المهندس أو المراقب.</p></div></div>
+  <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="chips" role="group" aria-label="الفرع"><button type="button" class="chip" aria-pressed="${bf === 'all'}" data-act="org-b" data-v="all">كل الفروع</button>${branches.map((b) => html`<button type="button" class="chip" aria-pressed="${bf === b}" data-act="org-b" data-v="${b}">${b} <span class="t-mut">${T[b].crews}</span></button>`)}</div>
+    <input class="in" type="search" data-input="org-q" value="${q}" placeholder="اسم مهندس أو مراقب أو فني أو رقم فرقة…" aria-label="بحث في الهيكل" style="max-width:320px"></div></div>
+  ${branches.filter((b) => bf === 'all' || b === bf).map((b) => { const B = T[b]; const engs = Object.values(B.engs).map((E) => Object.assign({}, E, { crews: E.crews.filter(hit) })).filter((E) => E.crews.length); if (!engs.length) return '';
+    return html`<section class="orgb card"><header class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">${b}</h2><p class="t-mut" style="margin:2px 0 0">مدير المشروع: ${pmOf(b).join('، ') || 'غير محدد'}</p></div>
+      <div class="orgk"><span><b>${Object.keys(B.engs).length}</b> مهندس</span><span><b>${B.crews}</b> فرقة</span><span><b>${B.people}</b> فرد</span><span><b>${B.jobs}</b> عمل مفتوح</span>${B.cb ? html`<span class="bad"><b>${B.cb}</b> فرد بشهادات منتهية</span>` : ''}</div></header>
+      ${engs.map((E) => html`<div class="orge"><div class="row between" style="gap:8px;flex-wrap:wrap"><div><b>${engNm(E.eng)}</b> <span class="t-mut">${E.eng && E.eng.phone ? '' : ''}${E.crews.length} فرقة · ${E.people} فرد · ${E.jobs} عمل مفتوح</span></div>${E.cb ? html`<span class="qpill bad">${E.cb} بشهادات منتهية</span>` : ''}</div>
+        <ul class="orgs">${E.crews.map((x) => { const c = x.c; const tech = (c.workers || []).length; const drv = (c.eq || []).filter((u) => u.driver).length;
+          return html`<li><div class="orgs-h"><b>${c.sup && c.sup.name ? supTag(c) : 'بدون مراقب'}</b><span class="t-mut">${c.sup ? c.sup.name : ''} · ${c.id} · ${c.site || ''}</span></div>
+            <div class="orgs-k"><span>${tech} فني/عامل</span><span>${drv} سائق/مشغل</span><span>${x.jobs.length} عمل مفتوح</span>${x.cb ? html`<span class="bad">${x.cb} بشهادات منتهية</span>` : ''}${c.hold ? html`<span class="bad">متوقفة</span>` : ''}</div>
+            ${x.jobs.length ? html`<div class="orgs-j">${x.jobs.slice(0, 4).map((j) => html`<button type="button" class="lnk" data-act="${j.flow ? 'fl-open' : 'task-open'}" data-id="${j.id}">${j.uid || j.id} · ${j.title || j.kind || ''}</button>`)}${x.jobs.length > 4 ? html`<span class="t-mut">+${x.jobs.length - 4}</span>` : ''}</div>` : ''}
+            <div class="row" style="gap:6px"><button class="btn sm" type="button" data-act="srch-crew" data-id="${c.id}">فتح الفرقة</button>${can('edit') ? html`<button class="btn sm pri" type="button" data-act="org-assign" data-id="${c.id}">إسناد عمل لهذه الفرقة</button>` : ''}</div></li>`; })}</ul></div>`)}</section>`; })}`;
+}
+const engNm = (p) => (p && p.name ? (/^م[./ ]/.test(p.name) ? p.name : 'م. ' + p.name) : 'بدون مهندس');
+// "م. فلان — مراقب كهرباء 2 · X-03 · فرع …" — used wherever a job is assigned to a crew
+function crewAssignOpts(blank) {
+  const C = DB.crews.slice().sort((a, b) => ((a.eng && a.eng.name) || '').localeCompare((b.eng && b.eng.name) || '', 'ar') || a.id.localeCompare(b.id));
+  return [['', blank || '— بدون —']].concat(C.map((c) => { const n = jobsV().filter((j) => j.crewId === c.id && j.st !== 'done').length; return [c.id, engNm(c.eng) + ' ← ' + (c.sup && c.sup.name ? c.sup.name + ' (' + supTag(c) + ')' : 'بدون مراقب') + ' · ' + c.id + ' · ' + n + ' مفتوح']; }));
+}
+const ORG_ACT = {
+  'org-b': (d) => { UI.orgB = d.v; render(); },
+  'org-assign': (d) => {
+    const c = crewById(d.id); if (!c || !need('edit')) return;
+    const J = jobsV().filter((j) => j.st !== 'done' && j.crewId !== c.id && jobCanEdit(j)); if (!J.length) return toast('لا توجد أعمال مفتوحة يمكنك إسنادها.', 'err');
+    openForm('إسناد عمل إلى ' + (c.eng ? engNm(c.eng) : c.id) + ' — ' + (c.sup ? c.sup.name : ''), [{ k: 'job', label: 'العمل / المعاملة', type: 'select', opts: J.map((j) => [j.id, (j.uid || j.id) + ' · ' + (j.title || j.kind || '') + (j.crewId ? ' (حالياً ' + j.crewId + ')' : ' (غير مُسند)')]), val: J[0].id, wide: true }], (v) => {
+      const j = DB.jobs.find((x) => x.id === v.job); if (!j) return 'اختر العمل.'; if (!jobCanEdit(j)) return 'لا تملك تعديل هذا العمل.';
+      j.crewId = c.id; audit(CUR.name, 'إسناد عمل', (j.uid || j.id) + ' → ' + c.id); toast('أُسند العمل إلى ' + c.id + ' وسيُبلَّغ المهندس والمراقب.');
+    }, { ok: 'إسناد' });
+  },
+};
+
 const freshDB = () => seedFlow(seedV3(migrate3(seed())));
 const PRELOAD_EMP = null; /* private builds only: employees injected by scripts/build.py --preload */
 const withPreload = (d) => { if (Array.isArray(PRELOAD_EMP) && PRELOAD_EMP.length) { d.employees = PRELOAD_EMP.map((e) => Object.assign({}, e)); PRELOAD_EMP.forEach((e) => { if (e.branch && /^فرع/.test(e.branch) && !d.branches.includes(e.branch)) d.branches.push(e.branch); }); } return d; };
-let DB = migrate3(loadDB() || withPreload(freshDB()));
+let DB = certsMigrate(migrate3(loadDB() || withPreload(freshDB())));
 let DEMO = false;
 let CLOUD = null; const GW = { token: '', exp: 0, busy: false, timer: 0, status: '', err: '' };
 const SERVER_PAGE = (document.querySelector('meta[name="maydan-server"]') || {}).content === '1';
@@ -2902,7 +3142,7 @@ const can = (p) => !!CUR && (PERMS[CUR.role] || []).includes(p);
 const dev = () => { const u = navigator.userAgent; const b = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : /Firefox\//.test(u) ? 'Firefox' : 'متصفح'; const o = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : 'Linux'; return b + ' · ' + o; };
 function audit(user, res, detail) { if (CLOUD && CUR && !DEMO) api('/audit', { method: 'POST', body: JSON.stringify({ res: String(res).slice(0, 80), detail: String(detail || '').slice(0, 300) }) }).catch(() => {}); DB.audit.unshift({ tm: nowIso(), user, dev: dev(), res, detail: detail || '' }); DB.audit = DB.audit.slice(0, 500); save(); }
 function startDemo() {
-  DEMO = true; DB = freshDB(); ensureProviders(); seedForms();
+  DEMO = true; DB = certsDemo(freshDB()); ensureProviders(); seedForms();
   const demoUsers = [['زائر تجريبي', 'admin'], ['م. عبدالله السيد', 'pm'], ['م/يحي الشريف', 'eng', 'civil'], ['أحمد سالم', 'sup'], ['م. خالد العنزي', 'eng', 'elec'], ['نورة القحطاني', 'hr']];
   DB.users = demoUsers.map((x, i) => ({ id: 'demo-' + i, name: x[0], iqama: '2' + String(100000000 + i), phone: '9665000009' + String(i).padStart(2, '0'), email: 'demo' + i + '@example.com', role: x[1], scope: x[2] ? { spec: x[2] } : {}, active: true, created: nowIso() }));
   DB.jobs.filter((j) => j.flow && ['elec', 'asphalt', 'dig'].includes(j.stage)).slice(0, 4).forEach((j) => { j.elecEng = { name: 'م. خالد العنزي', iqama: '2100000004', phone: '966500000904' }; });
@@ -2916,7 +3156,7 @@ function touch() { if (!CUR || DEMO || CLOUD) return; sessionStorage.setItem('ma
 function restore() { try { const s = JSON.parse(sessionStorage.getItem('maydan_sess')); if (s && s.exp > Date.now()) { const u = DB.users.find((x) => x.id === s.uid && x.active && !x.activation); if (u) CUR = u; } } catch (e) { /* ignore */ } }
 function logout(reason) {
   if (CLOUD && !DEMO && CUR) api('/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
-  if (DEMO) { stopLive(); DEMO = false; CUR = null; DB = CLOUD ? freshDB() : migrate3(loadDB() || freshDB()); ensureProviders(); UI.move = null; UI.lastReq = null; UI.lastCode = null; UI.mapView = null; Object.assign(AUTH, { step: DB.users.length ? 'creds' : 'setup', err: '', note: 'انتهى الوضع التجريبي. لم يُحفظ أي شيء منه.' }); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); return render(); }
+  if (DEMO) { stopLive(); DEMO = false; CUR = null; DB = CLOUD ? freshDB() : certsMigrate(migrate3(loadDB() || withPreload(freshDB()))); ensureProviders(); UI.move = null; UI.lastReq = null; UI.lastCode = null; UI.mapView = null; Object.assign(AUTH, { step: DB.users.length ? 'creds' : 'setup', err: '', note: 'انتهى الوضع التجريبي. لم يُحفظ أي شيء منه.' }); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); return render(); }
   if (CUR) audit(CUR.name, reason || 'خروج'); stopLive(); CUR = null; sessionStorage.removeItem('maydan_sess'); Object.assign(AUTH, { step: 'creds', err: '', note: reason === 'انتهاء الجلسة' ? 'انتهت الجلسة بعد 30 دقيقة دون نشاط. سجّل الدخول مجدداً.' : '' }); render(); }
 setInterval(() => { if (!CUR || DEMO || CLOUD) return; try { const s = JSON.parse(sessionStorage.getItem('maydan_sess')); if (!s || s.exp < Date.now()) logout('انتهاء الجلسة'); } catch (e) { logout('انتهاء الجلسة'); } }, 20000);
 ['click', 'keydown'].forEach((e) => document.addEventListener(e, touch, { passive: true }));
@@ -3362,7 +3602,7 @@ function viewAuth() {
 }
 
 // ---------- navigation drawer (tablet & phone) ----------
-const NAV_ICONS = { search: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-3.5-3.5', dash: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z', ops: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', cluster: 'M8 8a3 3 0 1 0 0-.1M17 9a2 2 0 1 0 0-.1M14 18a3 3 0 1 0 0-.1', flow: 'M4 6h5v12H4zM10 6h5v8h-5zM16 6h4v5h-4z', permits: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4', inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5', reports: 'M5 21V4M5 4h11l-2 4 2 4H5', hse: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', tasks: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', docs: 'M6 3h9l4 4v14H6zM15 3v4h4', crews: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6', cards: 'M3 6h18v12H3zM7 10h4M7 14h6M15 10h2', equip: 'M3 17h2l2-6h7l3 4h4v2M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0', inv: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', ai: 'M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z', users: 'M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0', security: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .3-1.5-1.5L17 5l-3-1-1 2h-2L10 4 7 5l.5 2.8L6 9.3 4 9 3 12l2 1v2l-2 1 1 3 2-.3 1.5 1.5L7 21l3 1 1-2h2l1 2 3-1-.5-2.7 1.5-1.5 2 .2 1-3-2-1z' };
+const NAV_ICONS = { quals: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4', org: 'M12 3v5M5 13v-2h14v2M5 13v3M12 8v8M19 13v3M3 16h4v5H3zM10 16h4v5h-4zM17 16h4v5h-4z', search: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-3.5-3.5', dash: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z', ops: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', cluster: 'M8 8a3 3 0 1 0 0-.1M17 9a2 2 0 1 0 0-.1M14 18a3 3 0 1 0 0-.1', flow: 'M4 6h5v12H4zM10 6h5v8h-5zM16 6h4v5h-4z', permits: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4', inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5', reports: 'M5 21V4M5 4h11l-2 4 2 4H5', hse: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', tasks: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', docs: 'M6 3h9l4 4v14H6zM15 3v4h4', crews: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6', cards: 'M3 6h18v12H3zM7 10h4M7 14h6M15 10h2', equip: 'M3 17h2l2-6h7l3 4h4v2M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0', inv: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', ai: 'M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z', users: 'M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0', security: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .3-1.5-1.5L17 5l-3-1-1 2h-2L10 4 7 5l.5 2.8L6 9.3 4 9 3 12l2 1v2l-2 1 1 3 2-.3 1.5 1.5L7 21l3 1 1-2h2l1 2 3-1-.5-2.7 1.5-1.5 2 .2 1-3-2-1z' };
 function navIcon(v) { const d = NAV_ICONS[v] || NAV_ICONS.docs; return new Safe('<svg class="nv-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'); }
 function navDrawer(open, quiet) {
   const sh = $('.shell'); if (!sh) return; const btn = $('.mbar [data-act=nav-open]');
@@ -3377,9 +3617,9 @@ function shell(inner) {
   const inN = (DB.inbox || []).filter((i) => i.st === 'new').length, repN = (DB.reports || []).filter((r) => r.st !== 'resolved' && daysTo(r.due) <= 3).length, flN = (DB.jobs || []).filter((j) => j.flow && j.stage !== 'closed' && !flGateOk(j) && daysTo(j.date) <= 1).length;
   const groups = [['القيادة', (canSearch() ? [['search', 'البحث الشامل', 0]] : []).concat([['dash', 'لوحة الأداء', badN], ['ops', 'غرفة العمليات', openN], ['cluster', 'خريطة الكلاستر', 0]])],
     ['المعاملات الميدانية', [['flow', 'دورة المعاملات', flN], ['permits', 'تقرير الرخص الحرجة', jobsV().filter((j) => j.permit && j.permitExp && j.st !== 'done' && daysTo(j.permitExp) < 5).length], ['inbox', 'مركز التنسيق', inN], ['reports', 'البلاغات والمعادات', repN], ['supply', 'التوريد والمواد', jobsV().reduce((n, j) => n + (j.supply || []).filter((s) => s.st === 'req' || s.st === 'del').length, 0)], ['hse', 'السلامة والصحة المهنية', (DB.jobs || []).filter((j) => j.flow && j.stage !== 'closed' && hseRecs(j).some((x) => x.lvl === 'bad')).length], ['tasks', 'المهام والطلبات', DB.jobs.filter((j) => j.st !== 'done' && A.some((x) => x.task === j.id)).length], ['docs', 'الوثائق والمستندات', 0]]],
-    ['الفرق والأصول', [['crews', 'الفرق ومعداتها', DB.crews.filter((c) => crewState(c).lvl === 'bad').length], ['cards', 'بطاقات الفريق', 0], ['equip', 'سجل المعدات', allEquipment().filter((x) => needsCare(x.u)).length], ['inv', 'الحصر والهيكل', hierarchyIssues().length]]],
+    ['الفرق والأصول', [['crews', 'الفرق ومعداتها', DB.crews.filter((c) => crewState(c).lvl === 'bad').length], ['cards', 'بطاقات الفريق', 0], ['quals', 'الشهادات والتأهيل', (DB.employees || []).filter(empInScope).reduce((n, e) => n + certSum(e).bad, 0)], ['org', 'هيكل الفروع والفرق', 0], ['equip', 'سجل المعدات', allEquipment().filter((x) => needsCare(x.u)).length], ['inv', 'الحصر والهيكل', hierarchyIssues().length]]],
     ['الإدارة', [['ai', 'الوكيل الذكي', 0]].concat(can('users') ? [['users', 'المستخدمون والطلبات', pendingR]] : []).concat(can('audit') ? [['security', 'الأمان وسجل الدخول', 0]] : []).concat(can('settings') ? [['settings', 'الإعدادات', 0]] : [])]];
-  const HIDE = { hr: ['flow', 'permits', 'inbox', 'reports', 'cluster', 'tasks', 'inv', 'ops', 'supply'], sup: ['cards', 'inv'], viewer: ['cards'] }[CUR.role] || []; if (!canSeeCards()) HIDE.push('cards');
+  const HIDE = { hr: ['org', 'flow', 'permits', 'inbox', 'reports', 'cluster', 'tasks', 'inv', 'ops', 'supply'], sup: ['cards', 'inv', 'quals'], viewer: ['cards', 'quals'] }[CUR.role] || []; if (!canSeeCards()) HIDE.push('cards', 'quals');
   groups.forEach((g) => { g[1] = g[1].filter((i) => !HIDE.includes(i[0])); });
   const curItem = groups.flatMap((g) => g[1]).find((i) => i[0] === UI.view) || groups[0][1][0]; const totalN = groups.flatMap((g) => g[1]).reduce((s, i) => s + (+i[2] || 0), 0);
   return html`<div class="shell"><header class="mbar" role="banner"><button type="button" class="mb-btn" data-act="nav-open" aria-controls="sidenav" aria-expanded="false" aria-label="فتح القائمة الرئيسية">${new Safe('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>')}${totalN ? html`<i class="mb-dot" aria-hidden="true"></i>` : ''}</button>
@@ -3653,6 +3893,7 @@ function smartAlerts() {
   DB.crews.forEach((c) => allUnitsOf(c).forEach((u) => { const due = maintDue(u); if (due.length) add(due.some((m) => m.p.key === 'brakes' || m.p.key === 'reg') ? 'bad' : 'warn', 'صيانة دورية مستحقة: ' + (u === c.sup.car ? 'سيارة المراقب' : u.kind) + ' ' + u.code, c.id + ' — ' + due.map((m) => m.text).join('، '), { crew: c.id, unit: u.id }); }));
   (DB.employees || []).forEach((e) => { const L = empLink(e); if (!L) return; const bad = [], warn = []; DB.lists.empDocs.forEach((t) => { const st = empDocState(e, t); if (st.lvl === 'bad') bad.push(t + ' (' + st.d.exp + ')'); else if (st.lvl === 'warn') warn.push(t + ' (' + fmtD(st.d.exp) + ')'); });
     if (bad.length) add('bad', 'مستندات منتهية: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + bad.join('، '), { crew: L.crew.id, emp: e.id }); else if (warn.length) add('warn', 'مستندات تنتهي قريباً: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + warn.join('، '), { crew: L.crew.id, emp: e.id }); });
+  certAlerts(add);
   hierarchyIssues().forEach((i) => add('warn', 'ربط ناقص: ' + i.text, 'السلسلة الإلزامية: المعدة بسائقها ← المراقب ← المهندس ← المشروع ← الفرع.', { crew: i.crew }));
   return A.sort((a, b) => (a.lvl === 'bad' ? 0 : 1) - (b.lvl === 'bad' ? 0 : 1));
 }
@@ -3820,7 +4061,7 @@ function listsManager() {
 function taskFields(t) {
   t = t || { title: '', permit: '', permitExp: '', site: '', crewId: UI.sel || '', dept: 'التنفيذ', date: addDays(1) };
   return [{ k: 'title', label: 'وصف المهمة', val: t.title, req: true, wide: true }, { k: 'permit', label: 'رقم التصريح', val: t.permit, ltr: true, ph: 'R7047' }, { k: 'permitExp', label: 'انتهاء التصريح', type: 'date', val: t.permitExp, ltr: true },
-    { k: 'crewId', label: 'الفرقة', type: 'select', val: t.crewId, opts: [['', '— غير مُسندة']].concat(DB.crews.map((c) => [c.id, c.name])) }, { k: 'dept', label: 'القسم', type: 'select', val: t.dept, list: 'depts' },
+    { k: 'crewId', label: 'الفرقة المنفذة (المهندس ← المراقب)', type: 'select', val: t.crewId, opts: crewAssignOpts('— غير مُسندة') }, { k: 'dept', label: 'القسم', type: 'select', val: t.dept, list: 'depts' },
     { k: 'date', label: 'تاريخ التنفيذ', type: 'date', val: t.date, ltr: true, req: true }, { k: 'site', label: 'الموقع / الحي', type: 'combo', opts: districtOpts(), val: t.site, hint: 'ابحث في أحياء الرياض أو اكتب موقعاً جديداً' },
     { k: 'woNo', label: 'رقم أمر العمل', val: t.woNo || '', ltr: true, ph: '802xxxxxxx' }];
 }
@@ -4109,7 +4350,7 @@ async function gwRestore() {
   if (!json) throw new Error('لا توجد بيانات محفوظة في ملف Google Sheets بعد.');
   const st = JSON.parse(json); if (!st || !Array.isArray(st.crews)) throw new Error('بيانات Google Sheets غير صالحة.');
   const keep = { users: DB.users, audit: DB.audit, locks: DB.locks, settings: Object.assign({}, st.settings || {}, { google: gcfg() }) };
-  DB = migrate3(migrate(Object.assign(st, keep))); persistLocal(); audit(CUR.name, 'استرجاع البيانات من Google Sheets'); toast('تم استرجاع البيانات من Google Sheets.'); render();
+  DB = certsMigrate(migrate3(migrate(Object.assign(st, keep)))); persistLocal(); audit(CUR.name, 'استرجاع البيانات من Google Sheets'); toast('تم استرجاع البيانات من Google Sheets.'); render();
 }
 async function gwJobFolder(j) {
   const g = gcfg(); g.jobFolders = g.jobFolders || {}; const name = flFolderName(j); const cur = g.jobFolders[j.id];
@@ -4201,7 +4442,7 @@ function dataPanel() {
 // ================= v3: equipment register with periodic maintenance =================
 function viewEquip3() {
   const f = UI.eqFilter, q = UI.eqQ.trim();
-  const rows = allEquipment().filter((x) => (f === 'all' || (f === 'care' ? needsCare(x.u) : f === 'maint' ? maintStatus(x.u).some((m) => m.lvl === 'bad' || m.lvl === 'warn') : f === 'nodrv' ? (x.where !== 'car' && !x.driver) : x.u.st === f)) && (!q || (x.u.kind + x.u.code + x.crew.id + x.crew.name + (x.driver ? x.driver.name : '')).includes(q) || !!srchHit(q, [['', x.u.code], ['', x.u.regNo], ['', x.u.vin], ['', x.driver && x.driver.iqama]])));
+  const rows = allEquipment().filter((x) => (f === 'all' || (f === 'care' ? needsCare(x.u) : f === 'maint' ? maintStatus(x.u).some((m) => m.lvl === 'bad' || m.lvl === 'warn') : f === 'nodrv' ? (x.where !== 'car' && !x.driver) : x.u.st === f)) && (!q || (x.u.kind + x.u.code + x.crew.id + x.crew.name + (x.driver ? x.driver.name : '')).includes(q) || !!srchHit(q, [['p', x.u.code], ['r', x.u.regNo], ['v', x.u.vin], ['d', x.driver && x.driver.iqama]])));
   const chips = [['all', 'الكل'], ['care', 'تحتاج متابعة'], ['maint', 'صيانة دورية مستحقة'], ['nodrv', 'بدون سائق'], ['ok', 'تعمل'], ['due', 'تحتاج صيانة'], ['shop', 'في الورشة']];
   return html`<div class="ph"><div><h1 style="font-size:28px">سجل المعدات والصيانة الدورية</h1><p>كل معدة وديانة وسيارة مراقب بسائقها وعدادها: الزيت، الفلاتر، الفرامل، الكفرات، البطارية، التشحيم، الصيانة الشاملة، والاستمارة.</p></div><div class="row"><button class="btn" type="button" data-act="eq-export">تصدير Excel</button></div></div>
   ${movePanel()}${canSearch() ? html`<div class="card">${searchBox(true)}</div>` : ''}
@@ -4232,7 +4473,7 @@ const api = async (path, opts) => { const r = await fetch('/api' + path, Object.
 async function cloudDetect() { const m = document.querySelector('meta[name="maydan-server"]'); if (!m || m.content !== '1') return null; try { const h = await api('/health'); return h && h.app === 'maydan' ? h : null; } catch (e) { return null; } }
 let SAVE_T = null, CLOUD_VER = 0;
 function cloudSave() { if (!CLOUD || !CUR || DEMO) return; clearTimeout(SAVE_T); SAVE_T = setTimeout(async () => { const body = Object.assign({}, DB, { users: [], locks: {}, audit: [] }); try { const r = await api('/state', { method: 'PUT', body: JSON.stringify({ version: CLOUD_VER, state: body }) }); CLOUD_VER = r.version; } catch (e) { if (e.status === 409) { toast('عدّل مستخدم آخر البيانات؛ أُعيد تحميل أحدث نسخة.', 'err'); await cloudLoad(); render(); } else if (e.status === 401) logout('انتهاء الجلسة'); else toast('تعذّر الحفظ على الخادم.', 'err'); } }, 700); }
-async function cloudLoad() { const r = await api('/state'); if (r.state && r.state.crews) { DB = migrate3(migrate(r.state)); } CLOUD_VER = r.version || 0; try { const u = await api('/users'); DB.users = u.users || []; } catch (e) { DB.users = [CUR]; } try { const a = await api('/audit'); DB.audit = a.audit || []; } catch (e) { /* not allowed */ } try { const q = await api('/requests'); DB.reqs = q.requests || []; } catch (e) { DB.reqs = []; } ensureProviders(); }
+async function cloudLoad() { const r = await api('/state'); if (r.state && r.state.crews) { DB = certsMigrate(migrate3(migrate(r.state))); } CLOUD_VER = r.version || 0; try { const u = await api('/users'); DB.users = u.users || []; } catch (e) { DB.users = [CUR]; } try { const a = await api('/audit'); DB.audit = a.audit || []; } catch (e) { /* not allowed */ } try { const q = await api('/requests'); DB.reqs = q.requests || []; } catch (e) { DB.reqs = []; } ensureProviders(); }
 
 // ---------- render ----------
 function render() {
@@ -4242,7 +4483,7 @@ function render() {
   if (!can('users') && UI.view === 'users') UI.view = 'ops';
   if ((UI.view === 'cards' && !canSeeCards()) || (CUR.role === 'hr' && ['flow', 'permits', 'inbox', 'reports', 'cluster', 'tasks', 'inv', 'ops'].includes(UI.view))) UI.view = 'dash';
   if (UI.view === 'search' && !canSearch()) UI.view = 'dash';
-  const v = { search: viewSearch, flow: viewFlow, permits: viewPermits, hse: viewHse, supply: viewSupply, cluster: viewCluster, inbox: viewInbox, reports: viewReports, cards: viewCards, dash: viewDash, tasks: viewTasks, docs: viewDocs3, inv: viewInv, ops: viewOps, crews: viewCrews, equip: viewEquip3, ai: viewAI, users: viewUsers3, security: viewSecurity, settings: viewSettings3 }[UI.view] || viewDash;
+  const v = { quals: viewQuals, org: viewOrg, search: viewSearch, flow: viewFlow, permits: viewPermits, hse: viewHse, supply: viewSupply, cluster: viewCluster, inbox: viewInbox, reports: viewReports, cards: viewCards, dash: viewDash, tasks: viewTasks, docs: viewDocs3, inv: viewInv, ops: viewOps, crews: viewCrews, equip: viewEquip3, ai: viewAI, users: viewUsers3, security: viewSecurity, settings: viewSettings3 }[UI.view] || viewDash;
   if (MAP) { MAP.remove(); MAP = null; }
   flBeforeRender();
   const entering = UI.lastView !== UI.view; UI.lastView = UI.view;
@@ -4548,6 +4789,7 @@ document.addEventListener('change', (e) => {
     const fr = new FileReader(); fr.onload = () => { const url = String(fr.result); if (!/^data:image\/(png|jpeg|webp);base64,/.test(url)) return toast('صورة غير صالحة.', 'err'); const img = new Image(); img.onload = () => { const w = Math.min(1600, img.width), h = Math.round(img.height * (w / img.width)); const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.min(h, 700); cv.getContext('2d').drawImage(img, 0, 0, w, h); let src = cv.toDataURL('image/webp', 0.72); if (!/^data:image\/webp/.test(src)) src = cv.toDataURL('image/jpeg', 0.75); if (!imgOk(src)) return toast('تعذّر معالجة الصورة.', 'err'); cfg().brand.cover = src; audit(CUR.name, 'تغيير صورة الهيدر', file.name); save(); render(); }; img.onerror = () => toast('صورة غير صالحة.', 'err'); img.src = url; }; fr.readAsDataURL(file); return; }
   if (k === 'fl-dist') { UI.flDist = el.value; return render(); }
   if (k === 'demo-as') return ACT['demo-as']({ k: el.value });
+  if (k === 'q-code') return QUALS_ACT['q-code']({}, el);
   if (k === 'hse-wt') { UI.hseWt = el.value; UI.hseAn = null; return render(); }
   if (k === 'inv-branch') { UI.invBranch = el.value; UI.invProj = ''; return render(); }
   if (k === 'inv-proj') { UI.invProj = el.value; return render(); }
@@ -4566,8 +4808,8 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
-const INPUTS = { 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs
 kbWire(); sortWire();

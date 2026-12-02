@@ -144,3 +144,15 @@ It feeds the following features:
 - **Results:** «في سجل المعدات» (sets `UI.eqQ`), «فتح الفرقة» (one button per crew), «البطاقة» (sets `UI.cardQ`).
 - **Data:** units gain `regNo` (unit form + supervisor-car form); the equipment-register filter also matches `regNo`/`vin`/driver iqama.
 - Test: `test/v17.py`.
+
+## Phase 18 · Qualifications & branch structure (`src/modules/90-quals.js`)
+- **Import:** `scripts/import_certs.py <Employee_Certificates.xlsx> private/certs.json` reads the HSE workbook (sheets الاساس / الإعمار / NG for courses + TUV, «C5, C6, A5 …» for SEC authorization cards, «Mobile Phone Receving Form»). `scripts/build.py --preload=private/employees.json --certs=private/certs.json private/…html` injects it as `PRELOAD_CERTS` — **private builds only**; `private/` is git-ignored (iqama numbers).
+- **Merge (`certsMigrate`)**: by iqama into `DB.employees` (new people are added), once per workbook date (`DB.certsGen`). Keeps files attached in the platform when the attached certificate is the newer one. Called after every load (`let DB`, demo exit, cloud load, Sheets restore).
+- **Employee fields:** `certs[{code, exp, src, fileId?}]`, `auth{type A5|C5, level, net, permits, cardBranch, card, locks, en, site}`, `folder` (Drive folder), `phoneForm`, `nat`, `company`.
+- **Status:** `certState` — منتهية (<0 days), قريبة (≤ `CERT_SOON`=60), سارية. Groups: safety / tech / tuv (`certGroup`).
+- **View «الشهادات والتأهيل» (`quals`)**: KPI filters, type/company/course filters, search (name, iqama, emp no., lock no.), paged table, detail per employee (groups, SEC card, Drive folder link, renew/upload per certificate, add course), CSV export, «إرسال التنبيهات الآن». Visible to `canSeeCards()` roles; editing via `cardEditable`.
+- **Alerts:** `certAlerts` feeds `smartAlerts` (people linked to crews); `certTick` (daily, from `flTick`) notifies each crew's engineer + supervisor at 60/30/14/7/3/1 days and on expiry, and HR/PM/admin with a daily summary.
+- **Team cards:** each card shows a certificate summary button that opens the detail.
+- **View «هيكل الفروع والفرق» (`org`)**: branch → PM (projects/users scope) → engineer → supervisor (`supTag`) → technicians/drivers, with open jobs, certificate problems and hold state; search; «إسناد عمل لهذه الفرقة» (`org-assign`). `crewAssignOpts()` labels every crew picker «م. المهندس ← المراقب (التخصص) · الفرقة · N مفتوح».
+- **Server:** HR/ops may save `certTick`, `certSumTm`, `certsGen`, `certsImport`.
+- Test: `test/v18.py`.

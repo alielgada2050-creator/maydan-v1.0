@@ -84,12 +84,12 @@ function guardEmployees(me, oldS, newS) {
 }
 function guardState(me, oldS, newS) {
   if (me.role === 'admin') return;
-  if (me.role === 'hr') { const free = new Set(['employees', 'docs', 'inbox', 'notifs', 'audit', 'version', 'v', 'lists']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'الموارد البشرية تعدّل بطاقات الموظفين ومستنداتهم فقط.'); return; }
+  if (me.role === 'hr') { const free = new Set(['employees', 'docs', 'inbox', 'notifs', 'audit', 'version', 'v', 'lists', 'certTick', 'certSumTm', 'certsGen', 'certsImport']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'الموارد البشرية تعدّل بطاقات الموظفين ومستنداتهم فقط.'); return; }
   guardJobs(me, oldS, newS); guardEmployees(me, oldS, newS);
   if (!['pm', 'eng'].includes(me.role) && J(oldS.suppliers) !== J(newS.suppliers)) E(403, 'سجل الموردين للمهندس المخوّل أو مدير المشروع.');
   const pmScoped = me.role === 'pm' && ((me.scope || {}).offices || []).length + ((me.scope || {}).projects || []).length + ((me.scope || {}).crews || []).length > 0;
   if (me.role === 'pm' && !pmScoped) { if (J(oldS.settings) !== J(newS.settings)) E(403, 'تعديل الإعدادات لمدير المنصة فقط.'); return; }
-  if (me.role === 'ops') { const free = new Set(['inbox', 'notifs', 'audit', 'version', 'v']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'مدير العمليات يرسل التنبيهات فقط ولا يعدّل البيانات.'); return; }
+  if (me.role === 'ops') { const free = new Set(['inbox', 'notifs', 'audit', 'version', 'v', 'certTick', 'certSumTm']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'مدير العمليات يرسل التنبيهات فقط ولا يعدّل البيانات.'); return; }
   const locked = me.role === 'pm' ? ['settings', 'users', 'roster'] : ['settings', 'users', 'roster', 'branches', 'projects', 'lists'];
   for (const k of locked) if (J(oldS[k]) !== J(newS[k])) E(403, 'لا تملك صلاحية تعديل الإعدادات أو هيكل المنصة.');
   const allowed = (c) => (me.role === 'pm' ? (((me.scope || {}).offices || []).includes(c.branch) || ((me.scope || {}).projects || []).includes(c.projectId) || ((me.scope || {}).crews || []).includes(c.id)) : crewAllowed(c, me));

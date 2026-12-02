@@ -436,7 +436,7 @@ function rowsToTasks(rows) {
 const freshDB = () => seedFlow(seedV3(migrate3(seed())));
 const PRELOAD_EMP = null; /* private builds only: employees injected by scripts/build.py --preload */
 const withPreload = (d) => { if (Array.isArray(PRELOAD_EMP) && PRELOAD_EMP.length) { d.employees = PRELOAD_EMP.map((e) => Object.assign({}, e)); PRELOAD_EMP.forEach((e) => { if (e.branch && /^فرع/.test(e.branch) && !d.branches.includes(e.branch)) d.branches.push(e.branch); }); } return d; };
-let DB = migrate3(loadDB() || withPreload(freshDB()));
+let DB = certsMigrate(migrate3(loadDB() || withPreload(freshDB())));
 let DEMO = false;
 let CLOUD = null; const GW = { token: '', exp: 0, busy: false, timer: 0, status: '', err: '' };
 const SERVER_PAGE = (document.querySelector('meta[name="maydan-server"]') || {}).content === '1';
@@ -460,7 +460,7 @@ const can = (p) => !!CUR && (PERMS[CUR.role] || []).includes(p);
 const dev = () => { const u = navigator.userAgent; const b = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : /Firefox\//.test(u) ? 'Firefox' : 'متصفح'; const o = /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iOS' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'macOS' : 'Linux'; return b + ' · ' + o; };
 function audit(user, res, detail) { if (CLOUD && CUR && !DEMO) api('/audit', { method: 'POST', body: JSON.stringify({ res: String(res).slice(0, 80), detail: String(detail || '').slice(0, 300) }) }).catch(() => {}); DB.audit.unshift({ tm: nowIso(), user, dev: dev(), res, detail: detail || '' }); DB.audit = DB.audit.slice(0, 500); save(); }
 function startDemo() {
-  DEMO = true; DB = freshDB(); ensureProviders(); seedForms();
+  DEMO = true; DB = certsDemo(freshDB()); ensureProviders(); seedForms();
   const demoUsers = [['زائر تجريبي', 'admin'], ['م. عبدالله السيد', 'pm'], ['م/يحي الشريف', 'eng', 'civil'], ['أحمد سالم', 'sup'], ['م. خالد العنزي', 'eng', 'elec'], ['نورة القحطاني', 'hr']];
   DB.users = demoUsers.map((x, i) => ({ id: 'demo-' + i, name: x[0], iqama: '2' + String(100000000 + i), phone: '9665000009' + String(i).padStart(2, '0'), email: 'demo' + i + '@example.com', role: x[1], scope: x[2] ? { spec: x[2] } : {}, active: true, created: nowIso() }));
   DB.jobs.filter((j) => j.flow && ['elec', 'asphalt', 'dig'].includes(j.stage)).slice(0, 4).forEach((j) => { j.elecEng = { name: 'م. خالد العنزي', iqama: '2100000004', phone: '966500000904' }; });
@@ -474,7 +474,7 @@ function touch() { if (!CUR || DEMO || CLOUD) return; sessionStorage.setItem('ma
 function restore() { try { const s = JSON.parse(sessionStorage.getItem('maydan_sess')); if (s && s.exp > Date.now()) { const u = DB.users.find((x) => x.id === s.uid && x.active && !x.activation); if (u) CUR = u; } } catch (e) { /* ignore */ } }
 function logout(reason) {
   if (CLOUD && !DEMO && CUR) api('/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
-  if (DEMO) { stopLive(); DEMO = false; CUR = null; DB = CLOUD ? freshDB() : migrate3(loadDB() || freshDB()); ensureProviders(); UI.move = null; UI.lastReq = null; UI.lastCode = null; UI.mapView = null; Object.assign(AUTH, { step: DB.users.length ? 'creds' : 'setup', err: '', note: 'انتهى الوضع التجريبي. لم يُحفظ أي شيء منه.' }); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); return render(); }
+  if (DEMO) { stopLive(); DEMO = false; CUR = null; DB = CLOUD ? freshDB() : certsMigrate(migrate3(loadDB() || withPreload(freshDB()))); ensureProviders(); UI.move = null; UI.lastReq = null; UI.lastCode = null; UI.mapView = null; Object.assign(AUTH, { step: DB.users.length ? 'creds' : 'setup', err: '', note: 'انتهى الوضع التجريبي. لم يُحفظ أي شيء منه.' }); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); return render(); }
   if (CUR) audit(CUR.name, reason || 'خروج'); stopLive(); CUR = null; sessionStorage.removeItem('maydan_sess'); Object.assign(AUTH, { step: 'creds', err: '', note: reason === 'انتهاء الجلسة' ? 'انتهت الجلسة بعد 30 دقيقة دون نشاط. سجّل الدخول مجدداً.' : '' }); render(); }
 setInterval(() => { if (!CUR || DEMO || CLOUD) return; try { const s = JSON.parse(sessionStorage.getItem('maydan_sess')); if (!s || s.exp < Date.now()) logout('انتهاء الجلسة'); } catch (e) { logout('انتهاء الجلسة'); } }, 20000);
 ['click', 'keydown'].forEach((e) => document.addEventListener(e, touch, { passive: true }));
@@ -920,7 +920,7 @@ function viewAuth() {
 }
 
 // ---------- navigation drawer (tablet & phone) ----------
-const NAV_ICONS = { search: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-3.5-3.5', dash: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z', ops: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', cluster: 'M8 8a3 3 0 1 0 0-.1M17 9a2 2 0 1 0 0-.1M14 18a3 3 0 1 0 0-.1', flow: 'M4 6h5v12H4zM10 6h5v8h-5zM16 6h4v5h-4z', permits: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4', inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5', reports: 'M5 21V4M5 4h11l-2 4 2 4H5', hse: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', tasks: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', docs: 'M6 3h9l4 4v14H6zM15 3v4h4', crews: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6', cards: 'M3 6h18v12H3zM7 10h4M7 14h6M15 10h2', equip: 'M3 17h2l2-6h7l3 4h4v2M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0', inv: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', ai: 'M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z', users: 'M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0', security: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .3-1.5-1.5L17 5l-3-1-1 2h-2L10 4 7 5l.5 2.8L6 9.3 4 9 3 12l2 1v2l-2 1 1 3 2-.3 1.5 1.5L7 21l3 1 1-2h2l1 2 3-1-.5-2.7 1.5-1.5 2 .2 1-3-2-1z' };
+const NAV_ICONS = { quals: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4', org: 'M12 3v5M5 13v-2h14v2M5 13v3M12 8v8M19 13v3M3 16h4v5H3zM10 16h4v5h-4zM17 16h4v5h-4z', search: 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-3.5-3.5', dash: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z', ops: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', cluster: 'M8 8a3 3 0 1 0 0-.1M17 9a2 2 0 1 0 0-.1M14 18a3 3 0 1 0 0-.1', flow: 'M4 6h5v12H4zM10 6h5v8h-5zM16 6h4v5h-4z', permits: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4', inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5', reports: 'M5 21V4M5 4h11l-2 4 2 4H5', hse: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', tasks: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', docs: 'M6 3h9l4 4v14H6zM15 3v4h4', crews: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6', cards: 'M3 6h18v12H3zM7 10h4M7 14h6M15 10h2', equip: 'M3 17h2l2-6h7l3 4h4v2M7 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0', inv: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', ai: 'M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z', users: 'M16 11a4 4 0 1 0-8 0M4 21a8 8 0 0 1 16 0', security: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4', settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2 .3-1.5-1.5L17 5l-3-1-1 2h-2L10 4 7 5l.5 2.8L6 9.3 4 9 3 12l2 1v2l-2 1 1 3 2-.3 1.5 1.5L7 21l3 1 1-2h2l1 2 3-1-.5-2.7 1.5-1.5 2 .2 1-3-2-1z' };
 function navIcon(v) { const d = NAV_ICONS[v] || NAV_ICONS.docs; return new Safe('<svg class="nv-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'); }
 function navDrawer(open, quiet) {
   const sh = $('.shell'); if (!sh) return; const btn = $('.mbar [data-act=nav-open]');
@@ -935,9 +935,9 @@ function shell(inner) {
   const inN = (DB.inbox || []).filter((i) => i.st === 'new').length, repN = (DB.reports || []).filter((r) => r.st !== 'resolved' && daysTo(r.due) <= 3).length, flN = (DB.jobs || []).filter((j) => j.flow && j.stage !== 'closed' && !flGateOk(j) && daysTo(j.date) <= 1).length;
   const groups = [['القيادة', (canSearch() ? [['search', 'البحث الشامل', 0]] : []).concat([['dash', 'لوحة الأداء', badN], ['ops', 'غرفة العمليات', openN], ['cluster', 'خريطة الكلاستر', 0]])],
     ['المعاملات الميدانية', [['flow', 'دورة المعاملات', flN], ['permits', 'تقرير الرخص الحرجة', jobsV().filter((j) => j.permit && j.permitExp && j.st !== 'done' && daysTo(j.permitExp) < 5).length], ['inbox', 'مركز التنسيق', inN], ['reports', 'البلاغات والمعادات', repN], ['supply', 'التوريد والمواد', jobsV().reduce((n, j) => n + (j.supply || []).filter((s) => s.st === 'req' || s.st === 'del').length, 0)], ['hse', 'السلامة والصحة المهنية', (DB.jobs || []).filter((j) => j.flow && j.stage !== 'closed' && hseRecs(j).some((x) => x.lvl === 'bad')).length], ['tasks', 'المهام والطلبات', DB.jobs.filter((j) => j.st !== 'done' && A.some((x) => x.task === j.id)).length], ['docs', 'الوثائق والمستندات', 0]]],
-    ['الفرق والأصول', [['crews', 'الفرق ومعداتها', DB.crews.filter((c) => crewState(c).lvl === 'bad').length], ['cards', 'بطاقات الفريق', 0], ['equip', 'سجل المعدات', allEquipment().filter((x) => needsCare(x.u)).length], ['inv', 'الحصر والهيكل', hierarchyIssues().length]]],
+    ['الفرق والأصول', [['crews', 'الفرق ومعداتها', DB.crews.filter((c) => crewState(c).lvl === 'bad').length], ['cards', 'بطاقات الفريق', 0], ['quals', 'الشهادات والتأهيل', (DB.employees || []).filter(empInScope).reduce((n, e) => n + certSum(e).bad, 0)], ['org', 'هيكل الفروع والفرق', 0], ['equip', 'سجل المعدات', allEquipment().filter((x) => needsCare(x.u)).length], ['inv', 'الحصر والهيكل', hierarchyIssues().length]]],
     ['الإدارة', [['ai', 'الوكيل الذكي', 0]].concat(can('users') ? [['users', 'المستخدمون والطلبات', pendingR]] : []).concat(can('audit') ? [['security', 'الأمان وسجل الدخول', 0]] : []).concat(can('settings') ? [['settings', 'الإعدادات', 0]] : [])]];
-  const HIDE = { hr: ['flow', 'permits', 'inbox', 'reports', 'cluster', 'tasks', 'inv', 'ops', 'supply'], sup: ['cards', 'inv'], viewer: ['cards'] }[CUR.role] || []; if (!canSeeCards()) HIDE.push('cards');
+  const HIDE = { hr: ['org', 'flow', 'permits', 'inbox', 'reports', 'cluster', 'tasks', 'inv', 'ops', 'supply'], sup: ['cards', 'inv', 'quals'], viewer: ['cards', 'quals'] }[CUR.role] || []; if (!canSeeCards()) HIDE.push('cards', 'quals');
   groups.forEach((g) => { g[1] = g[1].filter((i) => !HIDE.includes(i[0])); });
   const curItem = groups.flatMap((g) => g[1]).find((i) => i[0] === UI.view) || groups[0][1][0]; const totalN = groups.flatMap((g) => g[1]).reduce((s, i) => s + (+i[2] || 0), 0);
   return html`<div class="shell"><header class="mbar" role="banner"><button type="button" class="mb-btn" data-act="nav-open" aria-controls="sidenav" aria-expanded="false" aria-label="فتح القائمة الرئيسية">${new Safe('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>')}${totalN ? html`<i class="mb-dot" aria-hidden="true"></i>` : ''}</button>
@@ -1211,6 +1211,7 @@ function smartAlerts() {
   DB.crews.forEach((c) => allUnitsOf(c).forEach((u) => { const due = maintDue(u); if (due.length) add(due.some((m) => m.p.key === 'brakes' || m.p.key === 'reg') ? 'bad' : 'warn', 'صيانة دورية مستحقة: ' + (u === c.sup.car ? 'سيارة المراقب' : u.kind) + ' ' + u.code, c.id + ' — ' + due.map((m) => m.text).join('، '), { crew: c.id, unit: u.id }); }));
   (DB.employees || []).forEach((e) => { const L = empLink(e); if (!L) return; const bad = [], warn = []; DB.lists.empDocs.forEach((t) => { const st = empDocState(e, t); if (st.lvl === 'bad') bad.push(t + ' (' + st.d.exp + ')'); else if (st.lvl === 'warn') warn.push(t + ' (' + fmtD(st.d.exp) + ')'); });
     if (bad.length) add('bad', 'مستندات منتهية: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + bad.join('، '), { crew: L.crew.id, emp: e.id }); else if (warn.length) add('warn', 'مستندات تنتهي قريباً: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + warn.join('، '), { crew: L.crew.id, emp: e.id }); });
+  certAlerts(add);
   hierarchyIssues().forEach((i) => add('warn', 'ربط ناقص: ' + i.text, 'السلسلة الإلزامية: المعدة بسائقها ← المراقب ← المهندس ← المشروع ← الفرع.', { crew: i.crew }));
   return A.sort((a, b) => (a.lvl === 'bad' ? 0 : 1) - (b.lvl === 'bad' ? 0 : 1));
 }
@@ -1378,7 +1379,7 @@ function listsManager() {
 function taskFields(t) {
   t = t || { title: '', permit: '', permitExp: '', site: '', crewId: UI.sel || '', dept: 'التنفيذ', date: addDays(1) };
   return [{ k: 'title', label: 'وصف المهمة', val: t.title, req: true, wide: true }, { k: 'permit', label: 'رقم التصريح', val: t.permit, ltr: true, ph: 'R7047' }, { k: 'permitExp', label: 'انتهاء التصريح', type: 'date', val: t.permitExp, ltr: true },
-    { k: 'crewId', label: 'الفرقة', type: 'select', val: t.crewId, opts: [['', '— غير مُسندة']].concat(DB.crews.map((c) => [c.id, c.name])) }, { k: 'dept', label: 'القسم', type: 'select', val: t.dept, list: 'depts' },
+    { k: 'crewId', label: 'الفرقة المنفذة (المهندس ← المراقب)', type: 'select', val: t.crewId, opts: crewAssignOpts('— غير مُسندة') }, { k: 'dept', label: 'القسم', type: 'select', val: t.dept, list: 'depts' },
     { k: 'date', label: 'تاريخ التنفيذ', type: 'date', val: t.date, ltr: true, req: true }, { k: 'site', label: 'الموقع / الحي', type: 'combo', opts: districtOpts(), val: t.site, hint: 'ابحث في أحياء الرياض أو اكتب موقعاً جديداً' },
     { k: 'woNo', label: 'رقم أمر العمل', val: t.woNo || '', ltr: true, ph: '802xxxxxxx' }];
 }
@@ -1667,7 +1668,7 @@ async function gwRestore() {
   if (!json) throw new Error('لا توجد بيانات محفوظة في ملف Google Sheets بعد.');
   const st = JSON.parse(json); if (!st || !Array.isArray(st.crews)) throw new Error('بيانات Google Sheets غير صالحة.');
   const keep = { users: DB.users, audit: DB.audit, locks: DB.locks, settings: Object.assign({}, st.settings || {}, { google: gcfg() }) };
-  DB = migrate3(migrate(Object.assign(st, keep))); persistLocal(); audit(CUR.name, 'استرجاع البيانات من Google Sheets'); toast('تم استرجاع البيانات من Google Sheets.'); render();
+  DB = certsMigrate(migrate3(migrate(Object.assign(st, keep)))); persistLocal(); audit(CUR.name, 'استرجاع البيانات من Google Sheets'); toast('تم استرجاع البيانات من Google Sheets.'); render();
 }
 async function gwJobFolder(j) {
   const g = gcfg(); g.jobFolders = g.jobFolders || {}; const name = flFolderName(j); const cur = g.jobFolders[j.id];
@@ -1759,7 +1760,7 @@ function dataPanel() {
 // ================= v3: equipment register with periodic maintenance =================
 function viewEquip3() {
   const f = UI.eqFilter, q = UI.eqQ.trim();
-  const rows = allEquipment().filter((x) => (f === 'all' || (f === 'care' ? needsCare(x.u) : f === 'maint' ? maintStatus(x.u).some((m) => m.lvl === 'bad' || m.lvl === 'warn') : f === 'nodrv' ? (x.where !== 'car' && !x.driver) : x.u.st === f)) && (!q || (x.u.kind + x.u.code + x.crew.id + x.crew.name + (x.driver ? x.driver.name : '')).includes(q) || !!srchHit(q, [['', x.u.code], ['', x.u.regNo], ['', x.u.vin], ['', x.driver && x.driver.iqama]])));
+  const rows = allEquipment().filter((x) => (f === 'all' || (f === 'care' ? needsCare(x.u) : f === 'maint' ? maintStatus(x.u).some((m) => m.lvl === 'bad' || m.lvl === 'warn') : f === 'nodrv' ? (x.where !== 'car' && !x.driver) : x.u.st === f)) && (!q || (x.u.kind + x.u.code + x.crew.id + x.crew.name + (x.driver ? x.driver.name : '')).includes(q) || !!srchHit(q, [['p', x.u.code], ['r', x.u.regNo], ['v', x.u.vin], ['d', x.driver && x.driver.iqama]])));
   const chips = [['all', 'الكل'], ['care', 'تحتاج متابعة'], ['maint', 'صيانة دورية مستحقة'], ['nodrv', 'بدون سائق'], ['ok', 'تعمل'], ['due', 'تحتاج صيانة'], ['shop', 'في الورشة']];
   return html`<div class="ph"><div><h1 style="font-size:28px">سجل المعدات والصيانة الدورية</h1><p>كل معدة وديانة وسيارة مراقب بسائقها وعدادها: الزيت، الفلاتر، الفرامل، الكفرات، البطارية، التشحيم، الصيانة الشاملة، والاستمارة.</p></div><div class="row"><button class="btn" type="button" data-act="eq-export">تصدير Excel</button></div></div>
   ${movePanel()}${canSearch() ? html`<div class="card">${searchBox(true)}</div>` : ''}
@@ -1790,7 +1791,7 @@ const api = async (path, opts) => { const r = await fetch('/api' + path, Object.
 async function cloudDetect() { const m = document.querySelector('meta[name="maydan-server"]'); if (!m || m.content !== '1') return null; try { const h = await api('/health'); return h && h.app === 'maydan' ? h : null; } catch (e) { return null; } }
 let SAVE_T = null, CLOUD_VER = 0;
 function cloudSave() { if (!CLOUD || !CUR || DEMO) return; clearTimeout(SAVE_T); SAVE_T = setTimeout(async () => { const body = Object.assign({}, DB, { users: [], locks: {}, audit: [] }); try { const r = await api('/state', { method: 'PUT', body: JSON.stringify({ version: CLOUD_VER, state: body }) }); CLOUD_VER = r.version; } catch (e) { if (e.status === 409) { toast('عدّل مستخدم آخر البيانات؛ أُعيد تحميل أحدث نسخة.', 'err'); await cloudLoad(); render(); } else if (e.status === 401) logout('انتهاء الجلسة'); else toast('تعذّر الحفظ على الخادم.', 'err'); } }, 700); }
-async function cloudLoad() { const r = await api('/state'); if (r.state && r.state.crews) { DB = migrate3(migrate(r.state)); } CLOUD_VER = r.version || 0; try { const u = await api('/users'); DB.users = u.users || []; } catch (e) { DB.users = [CUR]; } try { const a = await api('/audit'); DB.audit = a.audit || []; } catch (e) { /* not allowed */ } try { const q = await api('/requests'); DB.reqs = q.requests || []; } catch (e) { DB.reqs = []; } ensureProviders(); }
+async function cloudLoad() { const r = await api('/state'); if (r.state && r.state.crews) { DB = certsMigrate(migrate3(migrate(r.state))); } CLOUD_VER = r.version || 0; try { const u = await api('/users'); DB.users = u.users || []; } catch (e) { DB.users = [CUR]; } try { const a = await api('/audit'); DB.audit = a.audit || []; } catch (e) { /* not allowed */ } try { const q = await api('/requests'); DB.reqs = q.requests || []; } catch (e) { DB.reqs = []; } ensureProviders(); }
 
 // ---------- render ----------
 function render() {
@@ -1800,7 +1801,7 @@ function render() {
   if (!can('users') && UI.view === 'users') UI.view = 'ops';
   if ((UI.view === 'cards' && !canSeeCards()) || (CUR.role === 'hr' && ['flow', 'permits', 'inbox', 'reports', 'cluster', 'tasks', 'inv', 'ops'].includes(UI.view))) UI.view = 'dash';
   if (UI.view === 'search' && !canSearch()) UI.view = 'dash';
-  const v = { search: viewSearch, flow: viewFlow, permits: viewPermits, hse: viewHse, supply: viewSupply, cluster: viewCluster, inbox: viewInbox, reports: viewReports, cards: viewCards, dash: viewDash, tasks: viewTasks, docs: viewDocs3, inv: viewInv, ops: viewOps, crews: viewCrews, equip: viewEquip3, ai: viewAI, users: viewUsers3, security: viewSecurity, settings: viewSettings3 }[UI.view] || viewDash;
+  const v = { quals: viewQuals, org: viewOrg, search: viewSearch, flow: viewFlow, permits: viewPermits, hse: viewHse, supply: viewSupply, cluster: viewCluster, inbox: viewInbox, reports: viewReports, cards: viewCards, dash: viewDash, tasks: viewTasks, docs: viewDocs3, inv: viewInv, ops: viewOps, crews: viewCrews, equip: viewEquip3, ai: viewAI, users: viewUsers3, security: viewSecurity, settings: viewSettings3 }[UI.view] || viewDash;
   if (MAP) { MAP.remove(); MAP = null; }
   flBeforeRender();
   const entering = UI.lastView !== UI.view; UI.lastView = UI.view;
@@ -2106,6 +2107,7 @@ document.addEventListener('change', (e) => {
     const fr = new FileReader(); fr.onload = () => { const url = String(fr.result); if (!/^data:image\/(png|jpeg|webp);base64,/.test(url)) return toast('صورة غير صالحة.', 'err'); const img = new Image(); img.onload = () => { const w = Math.min(1600, img.width), h = Math.round(img.height * (w / img.width)); const cv = document.createElement('canvas'); cv.width = w; cv.height = Math.min(h, 700); cv.getContext('2d').drawImage(img, 0, 0, w, h); let src = cv.toDataURL('image/webp', 0.72); if (!/^data:image\/webp/.test(src)) src = cv.toDataURL('image/jpeg', 0.75); if (!imgOk(src)) return toast('تعذّر معالجة الصورة.', 'err'); cfg().brand.cover = src; audit(CUR.name, 'تغيير صورة الهيدر', file.name); save(); render(); }; img.onerror = () => toast('صورة غير صالحة.', 'err'); img.src = url; }; fr.readAsDataURL(file); return; }
   if (k === 'fl-dist') { UI.flDist = el.value; return render(); }
   if (k === 'demo-as') return ACT['demo-as']({ k: el.value });
+  if (k === 'q-code') return QUALS_ACT['q-code']({}, el);
   if (k === 'hse-wt') { UI.hseWt = el.value; UI.hseAn = null; return render(); }
   if (k === 'inv-branch') { UI.invBranch = el.value; UI.invProj = ''; return render(); }
   if (k === 'inv-proj') { UI.invProj = el.value; return render(); }
@@ -2124,8 +2126,8 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
-const INPUTS = { 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT); document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs
 kbWire(); sortWire();

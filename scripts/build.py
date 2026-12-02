@@ -16,6 +16,13 @@ if pre:
     payload = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     assert 'const PRELOAD_EMP = null;' in js
     js = js.replace('const PRELOAD_EMP = null;', 'const PRELOAD_EMP = ' + payload + ';')
+cer = [a for a in sys.argv[1:] if a.startswith('--certs=')]
+if cer:
+    import json
+    data = json.load(open(cer[0].split('=', 1)[1], encoding='utf-8'))
+    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    assert 'const PRELOAD_CERTS = null;' in js
+    js = js.replace('const PRELOAD_CERTS = null;', 'const PRELOAD_CERTS = ' + payload + ';')
 block = '\n' + js + '\n'
 out = src.replace('<script>\n/*APP_JS*/\n</script>', '<script>' + block + '</script>')
 assert out != src, 'placeholder not found'
