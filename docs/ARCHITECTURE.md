@@ -182,3 +182,22 @@ It feeds the following features:
 - **Profile export (`profileExport`)**: choose sections (data, certificates, documents & cards, SEC card, stored files, photo, phone, full iqama for pm/admin/hr) → share sheet with files (Web Share), WhatsApp text, e-mail text, or print/PDF. Buttons on each team card and in the profile card. Audited.
 - **Staff moves (`staffMove`, `orgPeople`)**: select one or many people in «هيكل الفروع والفرق» → move department / branch / responsible engineer with a reason; history kept on `e.moves` (last 20). Engineer names filter the list.
 - **Support requests (`DB.supportReqs`)**: an engineer short of a permit issuer or receiver asks; PM/admin/engineers are notified; filling it suggests qualified people (SEC authorization data) and notifies the requester; or decline with a reason.
+
+## Phase 22 · Procore gap pass: crew loans, person profile from crew lists, crew dossier, site daily log, formal login (`src/modules/99-crewops.js`)
+Gap review against Procore's field modules (Project Management, Quality & Safety, Financials, Analytics, mobile):
+
+| Procore area | Maydan before | Phase 22 |
+|---|---|---|
+| Daily Log (manpower, equipment, weather, work, delays, photos) | none | `dlog` per crew per day; safety notes notify the crew; last 7 days go into the crew dossier |
+| Resource/crew management across projects | move only (permanent) | **loans** `DB.loans` {kind worker/eq/sup, from, to, item, until, st req→on→back / no} |
+| Directory / people records visible to the owner's rep | profile from cards page only | every name in a crew (engineer, supervisor, worker, driver) opens the profile; card/cert images in a gallery with full-size view |
+| Sharing with consultant / authority | single profile export | **crew dossier**: members, certificates, documents, equipment + registration, card images (resized JPEG), daily logs; iqama masked unless the user opts in (PM/search roles or the crew engineer); share / download / print; audited |
+| Observations / incidents | HSE requests on transactions | safety notes in the daily log alert the crew |
+| Financials, BIM, tender | out of scope (Odoo stays the system of record for cost) | — |
+
+Loan rules: request by the borrowing crew's supervisor/engineer or PM; approval by the lending crew's engineer or PM/admin (the move happens on approval); return by either engineer or PM/admin; overdue loans raise a dashboard alert and a daily notification (`loanTick`). The server (`guardLoans` + `loanStrip` in `server/index.js`) lets a loan touch a crew outside the user's scope **only** for the loaned item itself, checks every status transition against the acting user's scope, and refuses deleting loan records. Unit test in `server/test/server.test.js`.
+
+Login/header: formal two-pane login (`.hero-formal`): partner logos, platform name, the 8-step transaction cycle, four capability facts and the access notice; primary button in navy. The in-app header overlay is darker and calmer.
+
+Note: form fields must not be named `item` (it collides with `HTMLFormControlsCollection.item()`).
+Tests: `test/v22.py` (20 checks).

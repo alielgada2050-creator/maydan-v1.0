@@ -82,22 +82,45 @@ function guardEmployees(me, oldS, newS) {
   const K = peopleOf(oldS, crewIdsSeen(oldS, me)); const om = new Map((oldS.employees || []).map((e) => [e.id, e])), nm = new Map((newS.employees || []).map((e) => [e.id, e]));
   for (const id of new Set([...om.keys(), ...nm.keys()])) { const a = om.get(id), b = nm.get(id); if (J(a) === J(b)) continue; if (!a || !b) E(403, 'إضافة الموظفين أو حذفهم للموارد البشرية أو مدير المشروع.'); if (!empSeen(a, K)) E(403, 'تعديل بطاقة موظف خارج نطاق فرقك.'); }
 }
+// Loans between crews: a loan may touch a crew outside the user's scope, but only for the loaned item itself.
+//   req → on   needs the lending crew in scope;  on → back   needs the lending or borrowing crew in scope.
+function guardLoans(me, oldS, newS, allowed) {
+  const byId = (S) => new Map((S.crews || []).map((c) => [c.id, c])); const oc = byId(oldS), nc = byId(newS);
+  const inScope = (id) => { const c = oc.get(id) || nc.get(id); return !!c && allowed(c); };
+  const om = new Map((oldS.loans || []).map((L) => [L.id, L])); const ok = new Map();
+  for (const L of newS.loans || []) {
+    const a = om.get(L.id); if (J(a) === J(L)) continue;
+    if (!a) { if (L.st === 'req') { if (!inScope(L.to)) E(403, 'طلب الإعارة لفرقتك فقط.'); continue; } if (L.st !== 'on' || !inScope(L.from)) E(403, 'الإعارة المباشرة لمهندس الفرقة المُعيرة.'); ok.set(L.id, L); continue; }
+    if (['from', 'to', 'kind', 'item'].some((k) => J(a[k]) !== J(L[k]))) E(403, 'لا يمكن تعديل بيانات الإعارة.');
+    if (a.st === 'req' && (L.st === 'on' || L.st === 'no')) { if (!inScope(L.from)) E(403, 'الموافقة لمهندس الفرقة المُعيرة.'); ok.set(L.id, L); }
+    else if (a.st === 'on' && L.st === 'back') { if (!inScope(L.from) && !inScope(L.to)) E(403, 'الإرجاع لمهندس إحدى الفرقتين.'); ok.set(L.id, L); }
+    else if (a.st !== L.st) E(403, 'تغيير حالة الإعارة غير مسموح.');
+  }
+  for (const a of oldS.loans || []) if (!(newS.loans || []).some((L) => L.id === a.id)) E(403, 'لا يمكن حذف سجل إعارة.');
+  return ok;
+}
+function loanStrip(c, ok) {
+  if (!c) return c; const x = JSON.parse(J(c)); const L_ = [...ok.values()]; const items = new Set(L_.filter((L) => L.kind !== 'sup').map((L) => String(L.item))); const sups = new Set(L_.filter((L) => L.kind === 'sup').map((L) => L.id));
+  x.workers = (x.workers || []).filter((w) => !items.has(String(w.id)) && !(w.loan && sups.has(w.loan.id))); x.eq = (x.eq || []).filter((u) => !items.has(String(u.id)));
+  if (x.supOut && ok.has(x.supOut.loan)) delete x.supOut; if (ok.size && [...ok.values()].some((L) => L.kind === 'sup' && L.from === c.id)) delete x.supOut; return x;
+}
 function guardState(me, oldS, newS) {
   if (me.role === 'admin') return;
-  if (me.role === 'hr') { const free = new Set(['employees', 'docs', 'inbox', 'notifs', 'audit', 'version', 'v', 'lists', 'certTick', 'certSumTm', 'certsGen', 'certsImport']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'الموارد البشرية تعدّل بطاقات الموظفين ومستنداتهم فقط.'); return; }
+  if (me.role === 'hr') { const free = new Set(['employees', 'docs', 'inbox', 'notifs', 'audit', 'version', 'v', 'lists', 'certTick', 'certSumTm', 'certsGen', 'certsImport', 'loanTick']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'الموارد البشرية تعدّل بطاقات الموظفين ومستنداتهم فقط.'); return; }
   guardJobs(me, oldS, newS); guardEmployees(me, oldS, newS);
   if (!['pm', 'eng'].includes(me.role) && J(oldS.suppliers) !== J(newS.suppliers)) E(403, 'سجل الموردين للمهندس المخوّل أو مدير المشروع.');
   const pmScoped = me.role === 'pm' && ((me.scope || {}).offices || []).length + ((me.scope || {}).projects || []).length + ((me.scope || {}).crews || []).length > 0;
   if (me.role === 'pm' && !pmScoped) { if (J(oldS.settings) !== J(newS.settings)) E(403, 'تعديل الإعدادات لمدير المنصة فقط.'); return; }
-  if (me.role === 'ops') { const free = new Set(['inbox', 'notifs', 'audit', 'version', 'v', 'certTick', 'certSumTm']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'مدير العمليات يرسل التنبيهات فقط ولا يعدّل البيانات.'); return; }
+  if (me.role === 'ops') { const free = new Set(['inbox', 'notifs', 'audit', 'version', 'v', 'certTick', 'certSumTm', 'loanTick']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'مدير العمليات يرسل التنبيهات فقط ولا يعدّل البيانات.'); return; }
   const locked = me.role === 'pm' ? ['settings', 'users', 'roster'] : ['settings', 'users', 'roster', 'branches', 'projects', 'lists'];
   for (const k of locked) if (J(oldS[k]) !== J(newS[k])) E(403, 'لا تملك صلاحية تعديل الإعدادات أو هيكل المنصة.');
   const allowed = (c) => (me.role === 'pm' ? (((me.scope || {}).offices || []).includes(c.branch) || ((me.scope || {}).projects || []).includes(c.projectId) || ((me.scope || {}).crews || []).includes(c.id)) : crewAllowed(c, me));
+  const loans = guardLoans(me, oldS, newS, allowed);
   const om = new Map((oldS.crews || []).map((c) => [c.id, c])), nm = new Map((newS.crews || []).map((c) => [c.id, c]));
   for (const id of new Set([...om.keys(), ...nm.keys()])) {
     const a = om.get(id), b = nm.get(id); if (J(a) === J(b)) continue;
     if (!a && me.role !== 'pm') E(403, 'إضافة الفرق لمدير المشروع.');
-    if (!(a ? allowed(a) : allowed(b)) || (b && !allowed(b))) E(403, 'تعديل فرقة خارج نطاق صلاحيتك (' + id + ').');
+    if (!(a ? allowed(a) : allowed(b)) || (b && !allowed(b))) { if (a && b && loans.size && J(loanStrip(a, loans)) === J(loanStrip(b, loans))) continue; E(403, 'تعديل فرقة خارج نطاق صلاحيتك (' + id + ').'); }
   }
 }
 const store = makeStore();

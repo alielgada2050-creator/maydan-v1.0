@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dW2grxOPWyn8PFa/4pXeDoOYsKj2AuBg7ygRMpkAE48=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: blob: 'self' https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W4+2PUYoQsOwxyF7uP6BG4XdIh5odynpyRuYKh6ncJI=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: blob: 'self' https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F172A"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
@@ -564,6 +564,50 @@ html.pf-lock{overflow:hidden}
 .dw-bars{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dw-bars li{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;align-items:center;gap:8px;font-size:12.5px}.dw-bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dw-bars i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--acc) 70%,transparent);width:calc(var(--w) * 1%)}
 .orgpeople,.orgsupport{margin-top:12px;display:grid;gap:10px}.orgengs .lnk[aria-pressed=true]{color:var(--tx);text-decoration:none;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:6px;padding:0 6px}
 .supl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.supl li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.supl li.open{border-inline-start:4px solid #F59E0B}.supl li.done{border-inline-start:4px solid #16A34A}.supl p{margin:4px 0 0;font-size:13px}.supl .ok{color:#15803D}
+/* v20 · dashboard: calmer, scannable (promax: hierarchy, density · emil: no motion on frequent UI) */
+.dash-h{font-size:17px;margin:6px 2px -4px}
+.gauges{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+.gauge.card{flex-direction:row!important;align-items:center!important;text-align:start!important;gap:12px!important;padding:12px 14px!important;border-inline-start:4px solid var(--line)}
+.gauge.g-ok{border-inline-start-color:#15803D}.gauge.g-warn{border-inline-start-color:#B45309}.gauge.g-bad{border-inline-start-color:#B91C1C}
+.gauge svg{flex:none}.gauge .g-txt{display:grid;gap:2px;min-width:0}.gauge .g-txt b{font-size:14px;line-height:1.4}.gauge .g-txt span{font-size:12px;line-height:1.5}
+@media (max-width:1100px){.gauges{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:520px){.gauge.card{padding:10px!important;gap:8px!important}.gauge svg{width:56px;height:56px}.gauge .g-txt b{font-size:13px}}
+.dash-alerts{gap:10px}
+.notif.nwarn{border-color:#FCD34D}
+.dash-alerts .notif,.dash-alerts .notif.open{border:1px solid var(--line)!important;border-inline-start:4px solid #F59E0B!important;border-radius:12px;padding:10px 12px;gap:6px;background:var(--card)}
+.dash-alerts .notif.open{border-inline-start-color:#DC2626!important}
+.dash-alerts .notif h3{font-size:14px;line-height:1.5;margin:0}.dash-alerts .notif .body{font-size:12.5px;line-height:1.6;margin:0;color:var(--mut)}
+.dash-alerts .notif .who{font-size:12px;display:flex;flex-wrap:wrap;gap:4px 12px;margin:0}
+.dash-alerts .notif .row:first-child .pill{font-size:11px;padding:2px 8px}
+@media (hover:hover) and (pointer:fine){.dash-alerts .notif{transition:border-color 150ms ease,box-shadow 150ms ease}.dash-alerts .notif:hover{box-shadow:0 4px 14px rgba(15,23,42,.08)}}
+html[data-theme=dark] .dash-alerts .notif{background:var(--card)}
+/* v21 · formal login + header */
+.auth .hero.hero-formal{background:linear-gradient(160deg,#0A1A2F 0%,#0F2747 60%,#123156 100%)!important;gap:30px;position:relative;overflow:hidden}
+.hero-formal::after{content:"";position:absolute;inset:auto -20% -40% auto;width:70%;height:80%;background:radial-gradient(closest-side,rgba(125,211,252,.10),transparent 70%);pointer-events:none}
+.af-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.af-top .authlogos{background:#fff;border-radius:12px;padding:8px 14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero-formal .auth-mid{display:grid;gap:14px}.hero-formal h1{font-size:clamp(24px,2.6vw,34px)!important;line-height:1.35!important;font-weight:800;color:#F8FAFC}
+.hero-formal .auth-kicker{color:#CBD5E1!important;font-weight:600;font-size:14px}
+.af-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.af-steps li{display:flex;align-items:center;gap:8px;padding:10px 12px;border-inline-start:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#E2E8F0;min-width:0}
+.af-steps li b{font-size:11.5px;color:#7DD3FC;font-variant-numeric:tabular-nums;letter-spacing:.04em}.af-steps li span{overflow-wrap:anywhere}
+.af-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
+.af-facts div{border-inline-start:2px solid #7DD3FC;padding-inline-start:12px}.af-facts dt{color:#F8FAFC;font-weight:700;font-size:14.5px}.af-facts dd{margin:2px 0 0;color:#94A3B8;font-size:13px;line-height:1.6}
+.af-head{display:grid;gap:6px}.af-badge{display:inline-flex;align-items:center;gap:6px;width:max-content;font-size:12px;font-weight:700;color:#0F2747;background:#E0F2FE;border-radius:999px;padding:4px 10px}.af-badge .nv-i{width:14px;height:14px}
+.auth .box .btn.pri{background:#0F2747;border-color:#0F2747}.auth .box .btn.pri:hover{background:#163A66}
+html[data-theme=dark] .af-badge{background:#0C4A6E;color:#E0F2FE}html[data-theme=dark] .auth .box .btn.pri{background:#2563EB;border-color:#2563EB}
+@media (max-width:760px){.af-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.af-facts{grid-template-columns:1fr}.hero-formal h1{font-size:22px!important}}
+/* in-app header: calmer, official */
+.hero-h{min-height:118px!important}.hero-h::before{background:linear-gradient(90deg,rgba(10,26,47,.55) 0%,rgba(10,26,47,.88) 45%,rgba(10,26,47,.97) 100%)!important}
+.pname{all:unset;cursor:pointer;font-weight:700;color:var(--tx);border-bottom:1px dashed color-mix(in srgb,var(--acc) 60%,transparent)}.pname:hover{color:var(--acc)}.pname:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.loanbox{display:grid;gap:10px}.loanl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.loanl li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.loanl li>div{flex:1 1 220px;min-width:0;display:grid}.loanl li small{color:var(--mut);font-size:12px}.loanl li.late{border-color:color-mix(in srgb,#F59E0B 55%,var(--line))}
+.pf-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.pf-th{all:unset;cursor:pointer;display:grid;gap:4px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);transition:transform 160ms cubic-bezier(.23,1,.32,1)}.pf-th:active{transform:scale(.97)}.pf-th:focus-visible{outline:2px solid var(--acc)}
+.pf-th img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pf-th span{font-size:11.5px;padding:2px 8px 6px;color:var(--mut);overflow-wrap:anywhere}.pf-pdf{display:grid!important;place-items:center;aspect-ratio:4/3;font-weight:800;color:#B91C1C!important;background:#FEF2F2;font-size:14px!important}
+.pf-zoom{position:absolute;inset:0;background:rgba(2,6,23,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 12px 12px;border-radius:inherit;z-index:2;animation:pfFadeZ 180ms ease}
+.pf-zoom img{max-width:100%;max-height:calc(92dvh - 110px);object-fit:contain;border-radius:8px}.pf-zoom p{color:#E2E8F0;margin:8px 0 0;font-size:13px}
+.dlogbox{display:grid;gap:10px}.dlogl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.dlogl li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px}.dlogl li>div{flex:1 1 100%;display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.dlogl small{color:var(--mut);font-size:12px}
+@keyframes pfFadeZ{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -1334,7 +1378,7 @@ function flTick() {
     if (j.pdc && j.stage === 'pdc' && daysTo(j.pdc.due) <= 10 && j.alerts.pdc !== td) { flNotify('permit', ['permits_sup', 'permits_eng'], 'مهلة الاستشاري (60 يوماً) تنتهي خلال ' + daysTo(j.pdc.due) + ' يوم', flJobText(j), [j]); j.alerts.pdc = td; n++; }
   });
   DB.reports.forEach((r) => { if (r.st !== 'resolved' && daysTo(r.due) <= 2 && r.alerted !== td) { const j = DB.jobs.find((x) => x.id === r.jobId); flNotify('report', ['permits_sup', 'civil'], r.kindName + ' — المهلة ' + (daysTo(r.due) < 0 ? 'انتهت' : 'تنتهي خلال ' + daysTo(r.due) + ' يوم'), (j ? flJobText(j) + '\n' : '') + (r.note || ''), j ? [j] : []); r.alerted = td; n++; } });
-  n += certTick();
+  n += certTick(); n += loanTick();
   if (n) save();
   return n;
 }
@@ -3585,27 +3629,36 @@ function profileHtml(e) {
       <dl class="pf-grid">${pfRow('رقم الإقامة', iq, n(), true)}${pfRow('الرقم الوظيفي', e.empNo, n(), true)}${pfRow('الجنسية', e.nat, n())}${pfRow('الفرع', e.branch || (l && l.crew.branch), n())}${pfRow('القسم', dep, n())}${pfRow('المهندس المسؤول', empEngineer(e), n())}${pfRow('الفرقة', l ? l.crew.id + ' — ' + l.crew.name : '', n())}${pfRow('الموقع', l && l.crew.site, n())}${pfRow('أرقام الأقفال', e.auth && e.auth.locks, n(), true)}${pfRow('الاسم بالإنجليزية', e.auth && e.auth.en, n(), true)}</dl>
       ${certs.length ? html`<h3 class="pf-h" style="--i:${n()}">الشهادات والدورات</h3><ul class="pf-certs">${certs.map((c) => { const st = certState(c); return html`<li class="pf-${st.lvl}" style="--i:${n()}"><i aria-hidden="true"></i><span>${certLabel(c.code)}</span><small>${c.exp || '—'}</small></li>`; })}</ul>` : ''}
       ${docs.length ? html`<h3 class="pf-h" style="--i:${n()}">المستندات</h3><ul class="pf-docs">${docs.map(([t, x]) => html`<li class="pf-${x.lvl}" style="--i:${n()}"><span>${t}</span><small>${x.lvl === 'miss' ? 'غير مرفق' : x.d && x.d.exp ? x.d.exp : 'مرفق'}</small></li>`)}</ul>` : ''}
-      <div class="pf-acts" style="--i:${n()}"><button class="btn sm pri" type="button" data-act="pf-export" data-id="${e.id}">تصدير ومشاركة</button>${contactBtn('pf-' + e.id, e.name)}<button class="btn sm" type="button" data-act="q-sel" data-id="${e.id}">الشهادات بالتفصيل</button>${cardEditable(e) ? html`<button class="btn sm" type="button" data-act="emp-edit" data-id="${e.id}">تعديل الملف</button>` : ''}</div>${contactRow('pf-' + e.id, { iqama: e.iqama, phone: e.phone })}
-    </div></section>`;
+      ${PF && PF.imgs && PF.imgs.length ? html`<h3 class="pf-h" style="--i:${n()}">صور الكروت والمستندات (${PF.imgs.length})</h3><div class="pf-gal" style="--i:${n()}">${PF.imgs.map((x) => html`<button type="button" class="pf-th" data-act="pf-img" data-k="${x.k}" aria-label="عرض ${x.t}">${x.pdf ? html`<span class="pf-pdf">PDF</span>` : html`<img src="${x.url}" alt="" loading="lazy">`}<span>${x.t}</span></button>`)}</div>` : PF && PF.imgsBusy ? html`<p class="t-mut" style="--i:${n()}">جارٍ تحميل صور الكروت…</p>` : ''}
+      <div class="pf-acts" style="--i:${n()}"><button class="btn sm pri" type="button" data-act="pf-export" data-id="${e.id}">تصدير ومشاركة</button>${contactBtn('pf-' + e.id, e.name)}<button class="btn sm" type="button" data-act="q-sel" data-id="${e.id}">الشهادات بالتفصيل</button>${!e.tmp && cardEditable(e) ? html`<button class="btn sm" type="button" data-act="emp-edit" data-id="${e.id}">تعديل الملف</button>` : ''}${e.tmp ? html`<span class="t-mut" style="font-size:12px">غير مسجل في سجل الموظفين — أضفه من «المستخدمون ← الموظفون» لتظهر كل بياناته.</span>` : ''}</div>${contactRow('pf-' + e.id, { iqama: e.iqama, phone: e.phone })}
+    </div>${PF && PF.zoom ? (() => { const z = PF.imgs.find((x) => x.k === PF.zoom); return z ? html`<div class="pf-zoom" role="dialog" aria-label="${z.t}"><button type="button" class="pf-x" data-act="pf-unzoom" aria-label="إغلاق الصورة">${new Safe('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>')}</button><img src="${z.url}" alt="${z.t}"><p>${z.t}</p></div>` : ''; })() : ''}</section>`;
 }
 function profileMount() {
   let host = $('#pfhost'); if (!PF) { if (host) host.remove(); document.documentElement.classList.remove('pf-lock'); return; }
-  const e = empById(PF.id); if (!e) { PF = null; return profileMount(); }
+  const e = PF.tmp || empById(PF.id); if (!e) { PF = null; return profileMount(); }
   if (!host) { host = document.createElement('div'); host.id = 'pfhost'; host.className = 'pfhost'; document.body.appendChild(host); }
   host.innerHTML = profileHtml(e).s; document.documentElement.classList.add('pf-lock');
   if (!PF.shown) { PF.shown = true; requestAnimationFrame(() => { host.classList.add('in'); const c = host.querySelector('.pf-card'); if (c) c.focus({ preventScroll: true }); }); } else host.classList.add('in');
 }
+async function profileImgs(e, id) {
+  const L = []; Object.entries(e.docs || {}).forEach(([t, d]) => { if (d && d.fileId && t !== PHOTO_DOC) L.push([t + (d.exp ? ' — ' + d.exp : ''), d.fileId]); }); (e.certs || []).forEach((c) => { if (c.fileId) L.push([certLabel(c.code) + (c.exp ? ' — ' + c.exp : ''), c.fileId]); });
+  if (!L.length) return; PF.imgsBusy = true; profileMount(); const out = [];
+  for (const [t, fid] of L.slice(0, 16)) { try { const b = await fileGet(fid); if (!b || !PF || PF.id !== id) continue; const pdf = /pdf/.test(b.type || ''); if (!pdf && !/^image\//.test(b.type || '')) continue; out.push({ k: fid, t, url: URL.createObjectURL(b), pdf }); } catch (err) { /* skip */ } }
+  if (PF && PF.id === id) { PF.imgs = out; PF.imgsBusy = false; profileMount(); } else out.forEach((x) => URL.revokeObjectURL(x.url));
+}
+function profileOpenTmp(t) { if (PF) profileFree(); PF = { id: t.id, tmp: t, url: '', shown: false, back: document.activeElement }; profileMount(); profileImgs(t, t.id); }
+function profileFree() { if (!PF) return; if (PF.url) URL.revokeObjectURL(PF.url); (PF.imgs || []).forEach((x) => URL.revokeObjectURL(x.url)); }
 async function profileOpen(id) {
-  const e = empById(id); if (!e) return; if (PF && PF.url) URL.revokeObjectURL(PF.url);
-  PF = { id, url: '', shown: false, back: document.activeElement }; profileMount();
+  const e = empById(id); if (!e) return; profileFree();
+  PF = { id, url: '', shown: false, back: document.activeElement }; profileMount(); profileImgs(e, id);
   const ph = (e.docs || {})[PHOTO_DOC] || (e.docs || {})['صورة الإقامة']; if (ph && ph.fileId) { try { const b = await fileGet(ph.fileId); if (b && PF && PF.id === id && /^image\//.test(b.type || 'image/')) { PF.url = URL.createObjectURL(b); profileMount(); } } catch (err) { /* no photo */ } }
 }
 function profileClose() {
-  const host = $('#pfhost'); const back = PF && PF.back; if (PF && PF.url) URL.revokeObjectURL(PF.url); PF = null;
+  const host = $('#pfhost'); const back = PF && PF.back; profileFree(); PF = null;
   if (host) { host.classList.remove('in'); host.classList.add('out'); setTimeout(() => { host.remove(); document.documentElement.classList.remove('pf-lock'); }, 180); }
   if (back && back.focus) back.focus();
 }
-function profileKey(ev) { if (PF && ev.key === 'Escape') { ev.preventDefault(); profileClose(); } }
+function profileKey(ev) { if (PF && ev.key === 'Escape') { ev.preventDefault(); if (PF.zoom) { PF.zoom = ''; profileMount(); } else profileClose(); } }
 const PROFILE_ACT = {
   'pf-open': (d) => profileOpen(d.id),
   'pf-close': () => profileClose(),
@@ -3748,6 +3801,160 @@ function workChange(k, el) {
   if (k === 'org-all') { const ids = [...document.querySelectorAll('[data-change="org-pick"]')].map((x) => x.dataset.id); UI.orgSel = el.checked ? ids : []; render(); return true; }
   return false;
 }
+
+// ---- module: 99-crewops.js ----
+// ================= 99 · crew operations: loans between crews, crew dossier for the consultant, card gallery =================
+// Loans (إعارة): a worker, a unit with its driver, or a supervisor goes to another crew until a date, then back.
+//   request  → by the borrowing crew's supervisor/engineer (or PM/admin)
+//   approve  → by the lending crew's engineer, or PM/admin/ops — the move happens on approval
+//   return   → either engineer or PM/admin; overdue loans alert both engineers daily
+const LOAN_KIND = { worker: 'عامل / فني', eq: 'معدة مع سائقها', sup: 'مراقب' };
+const LOAN_ST = { req: ['بانتظار الموافقة', 'warn'], on: ['معار', 'ok'], back: ['أُعيد', 'mutp'], no: ['مرفوض', 'bad'] };
+const loanBoss = () => CUR && ['admin', 'pm'].includes(CUR.role);
+const crewEngIs = (c) => !!(c && c.eng && CUR && personIs(c.eng, CUR));
+const crewSupIs = (c) => !!(c && c.sup && CUR && personIs(c.sup, CUR));
+function loanItems(c, kind) {
+  if (!c) return [];
+  if (kind === 'eq') return (c.eq || []).filter((u) => !u.loan).map((u) => [String(u.id), u.kind + ' ' + u.code + (u.driver ? ' — ' + u.driver.name : ' — بدون سائق')]);
+  if (kind === 'sup') return c.sup && c.sup.name && !c.supOut ? [['sup', c.sup.name + ' (' + supTag(c) + ')']] : [];
+  return (c.workers || []).filter((w) => !w.loan).map((w) => [String(w.id), w.name + ' — ' + (w.role || 'عامل')]);
+}
+function loanDo(L) {
+  const src = crewById(L.from), dst = crewById(L.to); if (!src || !dst) return 'الفرقة غير موجودة.';
+  const tag = { id: L.id, from: src.id, until: L.until };
+  if (L.kind === 'eq') { const i = src.eq.findIndex((u) => String(u.id) === String(L.item)); if (i < 0) return 'المعدة لم تعد في الفرقة.'; const u = src.eq.splice(i, 1)[0]; u.loan = tag; dst.eq.push(u); L.label = u.kind + ' ' + u.code; }
+  else if (L.kind === 'sup') { if (!src.sup || src.supOut) return 'المراقب غير متاح.'; dst.workers.push({ id: uid('w'), name: src.sup.name, role: 'مراقب معار', phone: src.sup.phone, iqama: src.sup.iqama, empId: src.sup.empId, dyna: null, loan: tag }); src.supOut = { to: dst.id, until: L.until, loan: L.id }; L.label = src.sup.name; }
+  else { const i = src.workers.findIndex((w) => String(w.id) === String(L.item)); if (i < 0) return 'العامل لم يعد في الفرقة.'; const w = src.workers.splice(i, 1)[0]; w.loan = tag; dst.workers.push(w); L.label = w.name; }
+  L.st = 'on'; L.onTm = nowIso(); L.onBy = CUR.name; return '';
+}
+function loanBack(L) {
+  const src = crewById(L.from), dst = crewById(L.to); if (!src || !dst) return 'الفرقة غير موجودة.';
+  if (L.kind === 'eq') { const i = dst.eq.findIndex((u) => u.loan && u.loan.id === L.id); if (i >= 0) { const u = dst.eq.splice(i, 1)[0]; delete u.loan; src.eq.push(u); } }
+  else { const i = dst.workers.findIndex((w) => w.loan && w.loan.id === L.id); if (i >= 0) { const w = dst.workers.splice(i, 1)[0]; if (L.kind === 'sup') delete src.supOut; else { delete w.loan; src.workers.push(w); } } else if (L.kind === 'sup') delete src.supOut; }
+  L.st = 'back'; L.backTm = nowIso(); L.backBy = CUR.name; return '';
+}
+const loanPeople = (L) => [crewById(L.from), crewById(L.to)].filter(Boolean).flatMap((c) => crewPeople(c));
+function loanTick() {
+  const td = today(); if (DB.loanTick === td) return 0; DB.loanTick = td; let n = 0;
+  (DB.loans || []).filter((L) => L.st === 'on' && L.until && L.until < td).forEach((L) => { notifyPeople('loan', loanPeople(L), 'انتهت مدة الإعارة: ' + L.label, 'من ' + L.from + ' إلى ' + L.to + ' — كان يجب الإرجاع ' + L.until); n++; });
+  return n;
+}
+function loanAlerts(add) { const td = today(); (DB.loans || []).filter((L) => L.st === 'on' && L.until && L.until < td).forEach((L) => add('bad', 'إعارة متأخرة: ' + L.label, L.from + ' ← ' + L.to + ' — موعد الإرجاع ' + L.until, { crew: L.to })); }
+function loanPanel(c) {
+  const L = (DB.loans || []).filter((x) => (x.from === c.id || x.to === c.id) && (x.st === 'req' || x.st === 'on')); const canReq = loanBoss() || crewEngIs(c) || crewSupIs(c);
+  if (!L.length && !canReq) return '';
+  return html`<div class="card loanbox"><div class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:17px;margin:0">الإعارة بين الفرق</h2><p class="t-mut" style="margin:2px 0 0;font-size:12.5px">استعارة عامل أو معدة أو مراقب من فرقة أخرى حتى تاريخ محدد، بموافقة مهندس الفرقة المُعيرة.</p></div>
+    ${canReq ? html`<button class="btn sm pri" type="button" data-act="loan-new" data-id="${c.id}">+ طلب إعارة لهذه الفرقة</button>` : ''}</div>
+    ${L.length ? html`<ul class="loanl">${L.map((x) => { const inC = x.to === c.id; const src = crewById(x.from); const canOk = x.st === 'req' && (loanBoss() || crewEngIs(src)); const canBack = x.st === 'on' && (loanBoss() || crewEngIs(src) || crewEngIs(crewById(x.to)));
+      return html`<li class="${x.until && x.until < today() && x.st === 'on' ? 'late' : ''}"><span class="pill ${LOAN_ST[x.st][1]}">${LOAN_ST[x.st][0]}</span><div><b>${LOAN_KIND[x.kind]}: ${x.label || '—'}</b><small>${inC ? 'مستعار من ' + x.from : 'مُعار إلى ' + x.to} · حتى ${x.until || '—'} · طلب ${x.by}${x.note ? ' · ' + x.note : ''}</small></div>
+        <span class="row" style="gap:6px">${canOk ? html`<button class="btn sm pri" type="button" data-act="loan-ok" data-id="${x.id}">موافقة</button><button class="btn sm ghost" type="button" data-act="loan-no" data-id="${x.id}">رفض</button>` : ''}${canBack ? html`<button class="btn sm" type="button" data-act="loan-back" data-id="${x.id}">إرجاع الآن</button>` : ''}</span></li>`; })}</ul>` : ''}</div>`;
+}
+function loanBadge(x) { return x && x.loan ? html`<span class="pill warn" title="إعارة">معار من ${x.loan.from}${x.loan.until ? ' حتى ' + x.loan.until : ''}</span>` : ''; }
+
+// ---------- person profile from any crew list (worker, driver, supervisor) ----------
+function personEmp(p) { return (p && ((p.empId && empById(p.empId)) || empByIqama(p.iqama))) || null; }
+function personTmp(c, p, role) { return { id: 'tmp-' + (p.id || p.iqama || p.name), name: p.name || '—', iqama: p.iqama || '', job: p.role || p.job || role || '', phone: p.phone || '', docs: p.docs || {}, branch: c.branch || '', tmp: true }; }
+
+// ---------- crew dossier for the consultant / supervising authority ----------
+async function imgData(fid, max) {
+  try { const b = await fileGet(fid); if (!b || !/^image\//.test(b.type || '')) return ''; const u = URL.createObjectURL(b); const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });
+    const k = Math.min(1, max / Math.max(im.width, im.height)); const cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); return cv.toDataURL('image/jpeg', 0.72); } catch (e) { return ''; }
+}
+async function crewDossier(c, v) {
+  const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+  const iq = (x) => (v.iqFull ? x : maskIqama(x)) || '—';
+  const people = [[c.eng, 'المهندس'], [c.sup, 'المراقب']].concat((c.workers || []).map((w) => [w, w.role || 'عامل']), (c.eq || []).filter((u) => u.driver).map((u) => [u.driver, 'سائق ' + u.kind + ' ' + u.code])).filter(([p]) => p && p.name);
+  let h = '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ملف الفرقة ' + esc(c.id) + '</title><style>body{font-family:Tajawal,Segoe UI,Arial,sans-serif;margin:24px;color:#0F172A;line-height:1.6}h1{margin:0;font-size:22px}h2{font-size:16px;margin:24px 0 8px;border-bottom:2px solid #0F172A;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #CBD5E1;padding:6px 8px;text-align:start;vertical-align:top}th{background:#F1F5F9}.bad{color:#B91C1C;font-weight:700}.warn{color:#B45309;font-weight:700}.ok{color:#15803D}.head{border:1px solid #CBD5E1;border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.p{border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin:10px 0;page-break-inside:avoid}.p header{display:flex;gap:12px;align-items:center}.p header img{width:64px;height:64px;border-radius:10px;object-fit:cover}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}.cards figure{margin:0;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden}.cards img{width:100%;display:block}.cards figcaption{font-size:12px;padding:4px 8px;background:#F8FAFC}small{color:#475569}@media print{body{margin:10mm}}</style></head><body>';
+  h += '<div class="head"><div><h1>ملف الفرقة ' + esc(c.id) + ' — ' + esc(c.name) + '</h1><small>' + esc([TYPES[c.type] ? TYPES[c.type][0] : '', c.branch, c.site].filter(Boolean).join(' · ')) + '</small></div><div><b>' + esc((cfg().brand && cfg().brand.company) || '') + '</b><br><small>أُعد ' + esc(today()) + ' بواسطة ' + esc(CUR.name) + (v.to ? ' — إلى: ' + esc(v.to) : '') + '</small></div></div>';
+  h += '<h2>الأفراد (' + people.length + ')</h2><table><tr><th>#</th><th>الاسم</th><th>الدور</th><th>رقم الإقامة</th><th>الشهادات</th><th>المستندات</th></tr>';
+  people.forEach(([p, role], i) => { const e = personEmp(p); const s = e ? certSum(e) : null; const D = e ? FL_CARD_DOCS.map((t) => [t, empDocState(e, t)]).filter(([, x]) => x.lvl !== 'na') : [];
+    h += '<tr><td>' + (i + 1) + '</td><td>' + esc(p.name) + '</td><td>' + esc(role) + (p.loan ? ' <small>(معار من ' + esc(p.loan.from) + ')</small>' : '') + '</td><td>' + esc(iq(p.iqama || (e && e.iqama))) + '</td><td>' + (s && s.n ? '<span class="' + certLvl(s) + '">' + s.ok + ' سارية من ' + s.n + (s.bad ? ' · ' + s.bad + ' منتهية' : '') + '</span>' : '—') + '</td><td>' + (D.length ? D.map(([t, x]) => '<span class="' + (x.lvl === 'miss' ? 'bad' : x.lvl) + '">' + esc(t) + '</span>').join('، ') : '—') + '</td></tr>'; });
+  h += '</table>';
+  if (v.eq && (c.eq || []).length) h += '<h2>المعدات (' + c.eq.length + ')</h2><table><tr><th>المعدة</th><th>اللوحة / الرقم</th><th>رقم الاستمارة</th><th>انتهاء الاستمارة</th><th>السائق</th><th>الحالة</th></tr>' + c.eq.map((u) => '<tr><td>' + esc(u.kind) + '</td><td>' + esc(u.code) + '</td><td>' + esc(u.regNo || '—') + '</td><td>' + esc(u.regExp || '—') + '</td><td>' + esc(u.driver ? u.driver.name : 'بدون سائق') + '</td><td>' + esc(ST[u.st] ? ST[u.st][0] : '') + '</td></tr>').join('') + '</table>';
+  if (v.cards) {
+    h += '<h2>الكروت والشهادات المرفقة</h2>'; let n = 0;
+    for (const [p, role] of people) {
+      const e = personEmp(p); const docs = Object.entries((e && e.docs) || p.docs || {}).filter(([, d]) => d && d.fileId); const certs = ((e && e.certs) || []).filter((x) => x.fileId); if (!docs.length && !certs.length) continue;
+      let cards = ''; for (const [t, d] of docs.slice(0, 8)) { const src = await imgData(d.fileId, 1000); if (src) { cards += '<figure><img src="' + src + '" alt=""><figcaption>' + esc(t) + (d.exp ? ' — حتى ' + esc(d.exp) : '') + '</figcaption></figure>'; n++; } }
+      for (const x of certs.slice(0, 8)) { const src = await imgData(x.fileId, 1000); if (src) { cards += '<figure><img src="' + src + '" alt=""><figcaption>' + esc(certLabel(x.code)) + ' — حتى ' + esc(x.exp || '—') + '</figcaption></figure>'; n++; } }
+      if (cards) { const ph = e && (e.docs || {})[PHOTO_DOC]; const pp = ph && ph.fileId ? await imgData(ph.fileId, 200) : ''; h += '<section class="p"><header>' + (pp ? '<img src="' + pp + '" alt="">' : '') + '<div><b>' + esc(p.name) + '</b><br><small>' + esc(role) + ' · ' + esc(iq(p.iqama || (e && e.iqama))) + '</small></div></header><div class="cards">' + cards + '</div></section>'; }
+    }
+    if (!n) h += '<p><small>لا توجد صور كروت محفوظة على هذا الجهاز لأفراد الفرقة.</small></p>';
+  }
+  h += dlogDossier(c, esc);
+  return h + '<p><small>مستند صادر من منصة ميدان. البيانات كما في المنصة وقت الإصدار.</small></p></body></html>';
+}
+function crewShare(id) {
+  const c = crewById(id); if (!c) return; const full = canSearch() || crewEngIs(c);
+  openForm('مشاركة ملف الفرقة ' + c.id + ' مع الاستشاري / جهة الإشراف', [
+    { k: 'to', label: 'الجهة المستلمة', ph: 'مثال: استشاري المشروع، مركز مشاريع البنية التحتية', wide: true },
+    { k: 'cards', type: 'check', label: 'صور الكروت والشهادات لكل فرد', val: true }, { k: 'eq', type: 'check', label: 'المعدات واستماراتها', val: true }].concat(full ? [{ k: 'iqFull', type: 'check', label: 'أرقام الإقامة كاملة (يطلبها الاستشاري عادة)', val: false }] : []).concat([
+    { k: 'how', label: 'الإرسال', type: 'select', val: 'share', opts: [['share', 'مشاركة من الجهاز (واتساب، البريد، Drive…)'], ['dl', 'تنزيل الملف'], ['print', 'طباعة / حفظ PDF']] }]),
+  async (v) => {
+    toast('جارٍ تجهيز ملف الفرقة…'); const doc = await crewDossier(c, v); audit(CUR.name, 'مشاركة ملف فرقة', c.id + (v.to ? ' → ' + v.to : '') + (v.iqFull ? ' (إقامات كاملة)' : ''));
+    const f = new File([doc], 'ملف الفرقة ' + safeName(c.id + ' ' + c.name) + '.html', { type: 'text/html' });
+    if (v.how === 'print') { const w = window.open('', '_blank'); if (!w) return 'اسمح بالنوافذ المنبثقة للطباعة.'; w.document.write(doc); w.document.close(); setTimeout(() => { try { w.print(); } catch (e) { /* manual */ } }, 500); return; }
+    if (v.how === 'share' && navigator.canShare && navigator.share && navigator.canShare({ files: [f] })) { try { await navigator.share({ title: 'ملف الفرقة ' + c.id, text: 'ملف الفرقة ' + c.id + ' — ' + c.name, files: [f] }); } catch (e) { /* cancelled */ } return; }
+    download(f, f.name); if (v.how === 'share') toast('نُزّل الملف — أرفقه في واتساب أو البريد.');
+  }, { ok: 'تجهيز' });
+}
+
+// ---------- site daily log (يومية الموقع) — the Procore "Daily Log": manpower, equipment, work done, delays, safety, photos ----------
+const DLOG_WX = [['clear', 'صحو'], ['hot', 'حار جداً'], ['dust', 'غبار / رياح'], ['rain', 'أمطار'], ['other', 'أخرى']];
+const dlogCan = (c) => !!c && (loanBoss() || crewEngIs(c) || crewSupIs(c));
+function dlogPanel(c) {
+  const L = (DB.dlog || []).filter((x) => x.crew === c.id).slice(-5).reverse(); const can = dlogCan(c); const td = L.find((x) => x.day === today());
+  if (!L.length && !can) return '';
+  return html`<div class="card dlogbox"><div class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:17px;margin:0">يومية الموقع</h2><p class="t-mut" style="margin:2px 0 0;font-size:12.5px">العمالة والمعدات والأعمال المنفذة والتأخير وملاحظات السلامة لكل يوم — تُرفق في ملف الفرقة للاستشاري.</p></div>
+    ${can ? html`<button class="btn sm ${td ? '' : 'pri'}" type="button" data-act="dlog-new" data-id="${c.id}">${td ? 'تحديث يومية اليوم' : '+ يومية اليوم'}</button>` : ''}</div>
+    ${L.length ? html`<ul class="dlogl">${L.map((x) => html`<li><b>${x.day}</b><span class="pill mutp">${x.men} عمالة · ${x.eq} معدات</span>${x.delay ? html`<span class="pill warn">تأخير</span>` : ''}${x.safety ? html`<span class="pill bad">سلامة</span>` : ''}<div><span>${x.done || '—'}</span>${x.delay ? html`<small>التأخير: ${x.delay}</small>` : ''}${x.safety ? html`<small>السلامة: ${x.safety}</small>` : ''}<small>${(DLOG_WX.find((w) => w[0] === x.wx) || ['', ''])[1]} · ${(x.photos || []).length} صور · ${x.by}</small></div></li>`)}</ul>` : html`<p class="empty">لا توجد يوميات بعد.</p>`}</div>`;
+}
+function dlogDossier(c, esc) {
+  const L = (DB.dlog || []).filter((x) => x.crew === c.id).slice(-7).reverse(); if (!L.length) return '';
+  return '<h2>يومية الموقع (آخر ' + L.length + ' أيام)</h2><table><tr><th>اليوم</th><th>العمالة</th><th>المعدات</th><th>الأعمال المنفذة</th><th>التأخير</th><th>السلامة</th></tr>' + L.map((x) => '<tr><td>' + esc(x.day) + '</td><td>' + esc(x.men) + '</td><td>' + esc(x.eq) + '</td><td>' + esc(x.done) + '</td><td>' + esc(x.delay || '—') + '</td><td>' + esc(x.safety || '—') + '</td></tr>').join('') + '</table>';
+}
+
+const CREWOPS_ACT = {
+  'dlog-new': (d) => {
+    const c = crewById(d.id); if (!dlogCan(c)) return toast('اليومية لمراقب الفرقة أو مهندسها أو مدير المشروع.', 'err');
+    const cur = (DB.dlog || []).find((x) => x.crew === c.id && x.day === today()) || {}; const men = (c.workers || []).length + (c.sup && !c.supOut ? 1 : 0); const eq = (c.eq || []).filter((u) => u.st === 'ok').length;
+    openForm('يومية الموقع — ' + c.id + ' — ' + today(), [{ k: 'men', label: 'العمالة الحاضرة', type: 'number', val: cur.men != null ? cur.men : men }, { k: 'eq', label: 'المعدات العاملة', type: 'number', val: cur.eq != null ? cur.eq : eq }, { k: 'wx', label: 'الطقس', type: 'select', opts: DLOG_WX, val: cur.wx || 'clear' },
+      { k: 'done', label: 'الأعمال المنفذة اليوم', type: 'textarea', val: cur.done || '', wide: true, req: true }, { k: 'delay', label: 'التأخير وأسبابه (إن وجد)', type: 'textarea', val: cur.delay || '', wide: true }, { k: 'safety', label: 'ملاحظات / حوادث السلامة (إن وجدت)', type: 'textarea', val: cur.safety || '', wide: true },
+      { k: 'photos', label: 'صور الموقع (حتى 6)', type: 'files', wide: true }], async (v) => {
+      const n = (x) => Math.max(0, Math.min(999, parseInt(x, 10) || 0)); const t = (x) => String(x || '').trim().slice(0, 600);
+      const photos = (cur.photos || []).slice(); for (const f of (v.photos || []).slice(0, 6)) { if (!/^image\//.test(f.type) || f.size > 10 * 1024 * 1024) return 'الصور فقط وحتى 10 ميجابايت.'; const id = uid('f'); try { await filePut(id, f); photos.push(id); } catch (err) { return 'تعذّر حفظ الصورة.'; } }
+      const x = Object.assign({ id: uid('dl'), crew: c.id, day: today() }, cur, { men: n(v.men), eq: n(v.eq), wx: v.wx, done: t(v.done), delay: t(v.delay), safety: t(v.safety), photos: photos.slice(-12), by: CUR.name, tm: nowIso() });
+      DB.dlog = (DB.dlog || []).filter((y) => y.id !== x.id).concat([x]).slice(-3000); audit(CUR.name, 'يومية الموقع', c.id + ' ' + x.day);
+      if (x.safety) notifyPeople('hse', crewPeople(c), 'ملاحظة سلامة في يومية ' + c.id, x.safety); toast('حُفظت يومية ' + c.id + '.');
+    }, { ok: 'حفظ اليومية' });
+  },
+  'loan-new': (d) => {
+    const dst = crewById(d.id); if (!dst || !(loanBoss() || crewEngIs(dst) || crewSupIs(dst))) return toast('الطلب لمراقب أو مهندس الفرقة أو مدير المشروع.', 'err');
+    const others = DB.crews.filter((c) => c.id !== dst.id); if (!others.length) return toast('لا توجد فرق أخرى.', 'err');
+    UI.loanF = UI.loanF || { from: others[0].id, kind: 'worker' };
+    const opts = loanItems(crewById(UI.loanF.from), UI.loanF.kind);
+    openForm('طلب إعارة إلى ' + dst.id, [{ k: 'from', label: 'من الفرقة', type: 'select', opts: others.map((c) => [c.id, c.id + ' — ' + (c.eng ? c.eng.name : '') + ' / ' + (c.sup ? c.sup.name : '')]), val: UI.loanF.from, wide: true }, { k: 'kind', label: 'النوع', type: 'select', opts: Object.entries(LOAN_KIND), val: UI.loanF.kind },
+      { k: 'pick', label: 'المطلوب (بعد تغيير الفرقة أو النوع اضغط «إرسال» لتحديث القائمة)', type: 'select', opts: opts.length ? opts : [['', '— لا يوجد متاح، غيّر الفرقة أو النوع —']], val: opts[0] ? opts[0][0] : '', wide: true }, { k: 'until', label: 'حتى تاريخ', type: 'date', val: addDays(3) }, { k: 'note', label: 'السبب', type: 'textarea' }], (v) => {
+      if (v.from !== UI.loanF.from || v.kind !== UI.loanF.kind) { UI.loanF = { from: v.from, kind: v.kind }; setTimeout(() => CREWOPS_ACT['loan-new'](d), 60); return; }
+      if (!v.pick) return 'اختر المطلوب.'; if (!validDate(v.until) || v.until < today()) return 'تاريخ الإرجاع غير صحيح.';
+      const src = crewById(v.from); const L = { id: uid('ln'), kind: v.kind, from: v.from, to: dst.id, item: v.pick, label: (loanItems(src, v.kind).find((x) => x[0] === v.pick) || [, ''])[1].split(' — ')[0], until: v.until, note: String(v.note || '').trim().slice(0, 200), by: CUR.name, tm: nowIso(), st: 'req' };
+      if (loanBoss() || crewEngIs(src)) { const err = loanDo(L); if (err) return err; DB.loans = (DB.loans || []).concat([L]); UI.loanF = null; audit(CUR.name, 'إعارة', L.label + ': ' + L.from + ' → ' + L.to); notifyPeople('loan', loanPeople(L), 'إعارة: ' + L.label, L.from + ' → ' + L.to + ' حتى ' + L.until); toast('تمت الإعارة إلى ' + dst.id + ' حتى ' + L.until + '.'); return; }
+      DB.loans = (DB.loans || []).concat([L]); UI.loanF = null;
+      notifyPeople('loan', crewPeople(src).concat(DB.users.filter((u) => u.active !== false && ['pm', 'admin'].includes(u.role)).map((u) => ({ id: u.id, role: u.role, name: u.name, phone: u.phone || '' }))), 'طلب إعارة من ' + dst.id + ': ' + L.label, 'حتى ' + L.until + (L.note ? ' — ' + L.note : '')); audit(CUR.name, 'طلب إعارة', L.label + ' من ' + L.from); toast('أُرسل الطلب لمهندس ' + src.id + '.');
+    }, { ok: 'إرسال' });
+  },
+  'loan-ok': (d) => { const L = (DB.loans || []).find((x) => x.id === d.id); if (!L || L.st !== 'req') return; if (!(loanBoss() || crewEngIs(crewById(L.from)))) return toast('الموافقة لمهندس الفرقة المُعيرة أو مدير المشروع.', 'err'); const err = loanDo(L); if (err) return toast(err, 'err'); audit(CUR.name, 'موافقة إعارة', L.label + ': ' + L.from + ' → ' + L.to); notifyPeople('loan', loanPeople(L), 'تمت الموافقة على الإعارة: ' + L.label, L.from + ' → ' + L.to + ' حتى ' + L.until); save(); render(); },
+  'loan-no': (d) => { const L = (DB.loans || []).find((x) => x.id === d.id); if (!L || L.st !== 'req') return; if (!(loanBoss() || crewEngIs(crewById(L.from)))) return; L.st = 'no'; L.noBy = CUR.name; audit(CUR.name, 'رفض إعارة', L.label); notifyPeople('loan', crewPeople(crewById(L.to)), 'رُفض طلب الإعارة: ' + L.label, 'من ' + L.from); save(); render(); },
+  'loan-back': (d) => { const L = (DB.loans || []).find((x) => x.id === d.id); if (!L || L.st !== 'on') return; if (!(loanBoss() || crewEngIs(crewById(L.from)) || crewEngIs(crewById(L.to)))) return; loanBack(L); audit(CUR.name, 'إرجاع إعارة', L.label + ' → ' + L.from); notifyPeople('loan', loanPeople(L), 'أُعيد ' + L.label + ' إلى ' + L.from, ''); save(); render(); },
+  'crew-share': (d) => crewShare(d.id || UI.sel),
+  'pf-person': (d) => {
+    const c = crewById(d.crew); if (!c) return; let p = null, role = '';
+    if (d.k === 'eng') { p = c.eng; role = 'المهندس'; } else if (d.k === 'sup') { p = c.sup; role = 'المراقب'; } else if (d.k === 'drv') { const u = (c.eq || []).find((x) => x.id === d.id); p = u && u.driver; role = u ? 'سائق ' + u.kind : 'سائق'; } else { p = (c.workers || []).find((w) => w.id === d.id); role = p ? p.role || 'عامل' : ''; }
+    if (!p) return; const e = personEmp(p); if (e) return profileOpen(e.id); profileOpenTmp(personTmp(c, p, role));
+  },
+  'pf-img': (d) => { const it = PF && (PF.imgs || []).find((x) => x.k === d.k); if (!it) return; if (it.pdf) { window.open(it.url, '_blank', 'noopener'); return; } PF.zoom = it.k; profileMount(); },
+  'pf-unzoom': () => { if (PF) { PF.zoom = ''; profileMount(); } },
+};
 
 const freshDB = () => seedFlow(seedV3(migrate3(seed())));
 // real installs start empty: the fictional crews, people, projects and transactions exist only in the demo (#demo).
@@ -4254,18 +4461,20 @@ function viewAuth() {
       <div class="fld"><label for="f_msg">ملاحظة</label><textarea class="in" id="f_msg" name="msg" maxlength="400"></textarea></div>
       <div class="row"><button class="btn" type="button" data-act="auth-to" data-step="creds">رجوع</button><button class="btn pri" type="submit" style="flex:1">إرسال الطلب</button></div></form>`;
   else box = html`${steps}<form class="grid" data-form="login" novalidate style="gap:16px">
-      <h2 style="font-size:26px">تسجيل الدخول</h2><p class="t-mut" style="font-size:14px">أدخل رقم الإقامة أو الهوية الوطنية وكلمة المرور.</p>${msgs}
+      <div class="af-head"><span class="af-badge">${navIcon('hse')}دخول آمن</span><h2 style="font-size:24px;margin:0">تسجيل الدخول</h2><p class="t-mut" style="font-size:14px;margin:0">أدخل رقم الإقامة أو الهوية الوطنية وكلمة المرور.</p></div>${msgs}
       <div class="fld"><label for="iq">رقم الإقامة / الهوية</label><input class="in ltr" id="iq" name="iqama" inputmode="numeric" autocomplete="username" maxlength="10" placeholder="2xxxxxxxxx" required value="${a.iqama}"><span class="hint">10 أرقام — تبدأ بـ 2 للإقامة أو 1 للهوية الوطنية</span></div>
       <div class="fld"><label for="pw">كلمة المرور</label><input class="in" id="pw" name="pass" type="password" autocomplete="current-password" required></div>
       <button class="btn pri" type="submit" style="min-height:50px;font-size:16px">متابعة</button>
       ${googleLoginId() ? html`<div class="gsep"><span>أو</span></div><div id="gbtn" class="gbtn" aria-label="الدخول بحساب Google"></div><span class="hint" style="text-align:center">${CLOUD ? 'بعد التحقق من حساب Google يُطلب رمز التحقق أيضاً.' : 'يُقبل فقط بريد Google مسجّل لمستخدم فعّال في المنصة.'}</span>` : ''}
       <p style="font-size:14px;text-align:center" class="t-mut">لا تملك حساباً؟ <button type="button" class="btn ghost sm" data-act="auth-to" data-step="request" style="color:var(--acc)">اطلب اعتماد حساب</button></p></form><div class="alert note" style="display:flex;flex-direction:column;gap:10px"><span><b>تجربة المنصة بدون حساب</b> — يفتح ميدان بحساب مشرف تجريبي وبيانات نموذجية. لا يُحفظ شيء، ولا تُمس بياناتك.</span><button class="btn dark" type="button" data-act="demo">فتح الوضع التجريبي</button></div>`;
   return html`<div class="auth">
-    <section class="hero"${imgOk(cfg().brand.cover) ? new Safe(' style="background-image:linear-gradient(180deg,rgba(11,22,38,.82),rgba(11,22,38,.94)),url(&quot;' + cfg().brand.cover + '&quot;)"') : ''}><div class="row between" style="gap:8px"><div class="brand">${svgLogo(44)}<div><b style="font-size:26px">ميدان</b><div class="brand-sub">MAYDAN · Field Operations</div></div></div><div class="row" style="gap:6px"><button class="hh-btn" type="button" data-act="lang">${LANG === 'en' ? 'عربي' : 'EN'}</button><button class="hh-btn" type="button" data-act="theme" aria-label="الوضع المظلم">${THEME === 'dark' ? '☀' : '☾'}</button></div></div>
-      <div class="auth-mid"><p class="auth-kicker">${cfg().brand.company || 'شركة الأساس العريض للمقاولات'} · مقاول الشركة السعودية للكهرباء</p><h1>إدارة أعمال ومشاريع الشبكات من الكشفية حتى كشفية التكاليف</h1><p>أوامر العمل والتصاريح والفرق والمعدات والسلامة في منصة واحدة، مرتبطة بأرقام أودو والرقم الموحد.</p></div>
-      <ol class="auth-pipe" aria-label="مراحل المعاملة">${['الكشفية', 'التصاريح', 'حفر وتمديد', 'التنفيذ', 'التطفيات', 'المختبر', 'تسليم PAC', 'التكاليف'].map((t, k) => html`<li style="--i:${k}"><span>${k + 1}</span>${t}</li>`)}</ol>
-      <ul class="auth-mods">${[['flow', 'المعاملات وأوامر العمل', 'سلات أودو، الإسناد للفرق، الملاحظات'], ['permits', 'الرخص والتصاريح', 'مدد الصلاحية والتجديد والإغلاق'], ['crews', 'الفرق والمعدات', 'المهندسون والمراقبون والفنيون والسائقون'], ['hse', 'السلامة والتأهيل', 'الشهادات وبطاقات التفويض والتنبيهات']].map(([ic, t, d]) => html`<li>${navIcon(ic)}<div><b>${t}</b><span>${d}</span></div></li>`)}</ul>
-      <div class="auth-foot"><div class="authlogos">${brandLogos(36)}</div><p class="auth-sec">${navIcon('hse')}دخول برقم الإقامة ورمز تحقق · صلاحيات حسب الدور · كل تعديل مسجّل</p></div></section>
+    <section class="hero hero-formal"><div class="af-top"><div class="authlogos">${brandLogos(34)}</div><div class="row" style="gap:6px"><button class="hh-btn" type="button" data-act="lang">${LANG === 'en' ? 'عربي' : 'EN'}</button><button class="hh-btn" type="button" data-act="theme" aria-label="الوضع المظلم">${THEME === 'dark' ? '☀' : '☾'}</button></div></div>
+      <div class="auth-mid"><div class="brand">${svgLogo(48)}<div><b style="font-size:24px">ميدان</b><div class="brand-sub">MAYDAN · Field Operations Platform</div></div></div>
+        <h1>منصة إدارة العمليات الميدانية لمشاريع الشبكات والبنية التحتية</h1>
+        <p class="auth-kicker">${cfg().brand.company || 'شركة الأساس العريض للمقاولات'} — مقاول الشركة السعودية للكهرباء</p></div>
+      <ol class="af-steps" aria-label="دورة المعاملة">${['الكشفية', 'التصاريح', 'الحفر والتمديد', 'التنفيذ', 'التطفيات', 'المختبر', 'التسليم PAC', 'التكاليف'].map((t, k) => html`<li><b>${String(k + 1).padStart(2, '0')}</b><span>${t}</span></li>`)}</ol>
+      <dl class="af-facts"><div><dt>أوامر العمل والتصاريح</dt><dd>مرتبطة بأرقام أودو والأساس والرقم الموحد</dd></div><div><dt>الفرق والمعدات</dt><dd>المهندس ← المراقب ← الفنيون، مع النقل والإعارة</dd></div><div><dt>السلامة والتأهيل</dt><dd>الكروت والشهادات وبطاقات التفويض مع التنبيه قبل الانتهاء</dd></div><div><dt>الاستشاري وجهات الإشراف</dt><dd>ملفات الفرق والأفراد جاهزة للمشاركة</dd></div></dl>
+      <div class="auth-foot"><p class="auth-sec">${navIcon('hse')}الاستخدام مقصور على منسوبي الشركة والجهات المخوّلة. الدخول برقم الإقامة ورمز تحقق، وكل عملية مسجّلة.</p></div></section>
     <section class="pane"><div class="box">${box}</div></section></div>`;
 }
 
@@ -4391,25 +4600,27 @@ function viewCrews() {
   <section class="wide" aria-label="تفاصيل الفرقة">
     <div class="card"><div class="row between"><div><h2 style="font-size:22px">${c.name}</h2><span class="t-mut" style="font-size:14px">${TYPES[c.type][0]} · ${c.branch} · ${c.site}</span></div>
       <div class="row">${can('crewcfg') ? html`<button class="btn sm" type="button" data-act="crew-edit">تعديل</button>` : ''}${can('moveorg') ? html`<button class="btn sm" type="button" data-act="move-crew">نقل لفرع آخر</button>` : ''}${can('request') ? (c.hold ? html`<button class="btn sm dark" type="button" data-act="crew-resume">استئناف الفرقة</button>` : html`<button class="btn sm" type="button" data-act="crew-hold">إيقاف الفرقة</button>`) : ''}
-      <a class="btn sm wa" href="${safeUrl(wa(c.sup.phone))}" target="_blank" rel="noopener noreferrer">واتساب الفرقة</a><a class="btn sm tg" href="${safeUrl(tg(c.sup.phone))}" target="_blank" rel="noopener noreferrer">تليجرام الفرقة</a></div></div>
+      <button class="btn sm dark" type="button" data-act="crew-share" data-id="${c.id}">مشاركة ملف الفرقة للاستشاري</button><a class="btn sm wa" href="${safeUrl(wa(c.sup.phone))}" target="_blank" rel="noopener noreferrer">واتساب الفرقة</a><a class="btn sm tg" href="${safeUrl(tg(c.sup.phone))}" target="_blank" rel="noopener noreferrer">تليجرام الفرقة</a></div></div>
       <p class="alert ${r.lvl === 'ok' ? 'okk' : r.lvl === 'warn' ? 'wr' : 'err'}" role="status" style="font-weight:600">${r.text}</p>
+      ${c.supOut ? html`<p class="alert wr" style="font-weight:600">المراقب مُعار إلى ${c.supOut.to} حتى ${c.supOut.until || '—'}.</p>` : ''}
       ${c.hold ? html`<p class="alert err" style="font-weight:600">متوقفة: ${c.hold.reason}${c.hold.note ? ' — ' + c.hold.note : ''} · منذ ${ago(c.hold.since)}</p>` : ''}
-      <div class="grid g3" style="font-size:13px"><div class="kv"><span>المهندس المسؤول</span><b>${c.eng ? c.eng.name : 'غير محدد'}</b>${c.eng ? html`<span>${contactBtn('g-' + c.id, c.eng.name)}</span>${contactRow('g-' + c.id, c.eng)}` : ''}</div><div class="kv"><span>المهام المفتوحة</span><b>${crewTasks(c.id).filter((j) => j.st !== 'done').length}</b><button class="btn ghost sm" type="button" data-act="nav" data-v="tasks" style="padding:0;width:max-content;color:var(--acc)">عرض المهام</button></div><div class="kv"><span>مستندات الفرقة</span><b>${DB.docs.filter((d) => d.crewId === c.id).length}</b><button class="btn ghost sm" type="button" data-act="docs-crew" data-id="${c.id}" style="padding:0;width:max-content;color:var(--acc)">عرض الوثائق</button></div></div></div>
+      <div class="grid g3" style="font-size:13px"><div class="kv"><span>المهندس المسؤول</span>${c.eng ? html`<button type="button" class="pname" data-act="pf-person" data-crew="${c.id}" data-k="eng">${c.eng.name}</button>` : html`<b>غير محدد</b>`}${c.eng ? html`<span>${contactBtn('g-' + c.id, c.eng.name)}</span>${contactRow('g-' + c.id, c.eng)}` : ''}</div><div class="kv"><span>المهام المفتوحة</span><b>${crewTasks(c.id).filter((j) => j.st !== 'done').length}</b><button class="btn ghost sm" type="button" data-act="nav" data-v="tasks" style="padding:0;width:max-content;color:var(--acc)">عرض المهام</button></div><div class="kv"><span>مستندات الفرقة</span><b>${DB.docs.filter((d) => d.crewId === c.id).length}</b><button class="btn ghost sm" type="button" data-act="docs-crew" data-id="${c.id}" style="padding:0;width:max-content;color:var(--acc)">عرض الوثائق</button></div></div></div>
     ${L_.sup ? html`<div class="card"><div class="row between"><h3 style="font-size:16px;color:#334155">المراقب</h3>${E ? html`<button class="btn sm" type="button" data-act="sup-edit">تعديل المراقب وسيارته</button>` : ''}</div>
-      <div class="row between"><div class="row"><span class="avatar">${c.sup.name.replace('م/', '').charAt(0)}</span><div><b style="font-size:16px">${c.sup.name}</b><div class="t-mut" style="font-size:13px">${supTag(c)}</div></div></div>
+      <div class="row between"><div class="row"><span class="avatar">${c.sup.name.replace('م/', '').charAt(0)}</span><div><button type="button" class="pname" data-act="pf-person" data-crew="${c.id}" data-k="sup" style="font-size:16px">${c.sup.name}</button><div class="t-mut" style="font-size:13px">${supTag(c)}</div></div></div>
       ${contactBtn('s-' + c.id, c.sup.name)}</div>${contactRow('s-' + c.id, c.sup)}
       ${L_.cars ? html`<div class="carbox"><div class="kv"><span>سيارة المراقب</span><b>${car.model}</b></div><div class="kv"><span>اللوحة / رقم المعدة</span><b>${car.code}</b></div><div class="kv"><span>الحالة</span><span class="pill ${ST[car.st][1]}">${ST[car.st][0]}</span></div><div class="kv"><span>غيار الزيت</span><span class="${co[1]}">${co[0]}</span></div><div class="kv"><span>تجربة التشغيل</span><span class="${ct[1]}">${ct[0]}</span></div></div>` : ''}</div>` : ''}
+    ${loanPanel(c)}${dlogPanel(c)}
     ${L_.workers ? html`<div class="card"><div class="row between"><h3 style="font-size:16px;color:#334155">العمال تحت المراقب · ${c.workers.length}</h3>${E ? html`<button class="btn sm" type="button" data-act="w-add">+ إضافة عامل</button>` : ''}</div>
       ${c.workers.length ? html`<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">${c.workers.map((w) => workerRow(c, w, E, M))}</ul>` : html`<p class="empty">لا يوجد عمال في هذه الفرقة.</p>`}</div>` : ''}
     ${L_.eq ? html`<div class="card"><div class="row between"><h3 style="font-size:16px;color:#334155">معدات الفرقة والسائقون · ${Object.keys(kinds).map((k) => kinds[k] + ' ' + k).join(' · ') || 'لا معدات'}</h3>${can('crewcfg') ? html`<button class="btn sm" type="button" data-act="eq-add">+ إضافة معدة</button>` : ''}</div>
       ${c.eq.length ? html`<div class="tblw"><table style="min-width:760px"><thead><tr><th scope="col">المعدة</th><th scope="col">الرقم / اللوحة</th>${L_.drivers ? html`<th scope="col">السائق</th>` : ''}<th scope="col">الحالة</th><th scope="col">غيار الزيت</th><th scope="col">تجربة التشغيل</th><th scope="col">إجراء</th></tr></thead>
-      <tbody>${c.eq.map((e) => { const o = oilInfo(e.oil), t = testInfo(e.tested); return html`<tr><td><b>${e.kind}</b></td><td>${e.code}</td>${L_.drivers ? html`<td>${e.driver ? html`<b>${e.driver.name}</b><div class="t-mut" style="font-size:12px">${e.driver.job || 'سائق ' + e.kind}</div>${contactBtn('q-' + e.id, e.driver.name)}${contactRow('q-' + e.id, e.driver)}` : html`<span class="pill bad">بدون سائق</span>`}</td>` : ''}<td><span class="pill ${ST[e.st][1]}">${ST[e.st][0]}</span></td><td><span class="${o[1]}">${o[0]}</span></td><td><span class="${t[1]}">${t[0]}</span></td>
+      <tbody>${c.eq.map((e) => { const o = oilInfo(e.oil), t = testInfo(e.tested); return html`<tr><td><b>${e.kind}</b> ${loanBadge(e)}</td><td>${e.code}</td>${L_.drivers ? html`<td>${e.driver ? html`<button type="button" class="pname" data-act="pf-person" data-crew="${c.id}" data-k="drv" data-id="${e.id}">${e.driver.name}</button><div class="t-mut" style="font-size:12px">${e.driver.job || 'سائق ' + e.kind}</div>${contactBtn('q-' + e.id, e.driver.name)}${contactRow('q-' + e.id, e.driver)}` : html`<span class="pill bad">بدون سائق</span>`}</td>` : ''}<td><span class="pill ${ST[e.st][1]}">${ST[e.st][0]}</span></td><td><span class="${o[1]}">${o[0]}</span></td><td><span class="${t[1]}">${t[0]}</span></td>
         <td><div class="row" style="gap:6px">${E ? html`<button class="btn sm" type="button" data-act="eq-edit" data-id="${e.id}">تعديل</button>` : ''}${M ? html`<button class="btn sm" type="button" data-act="move-eq" data-id="${e.id}">نقل</button>` : ''}</div></td></tr>`; })}</tbody></table></div>` : html`<p class="empty">لا توجد معدات — الفرقة لا تستطيع العمل.</p>`}</div>` : ''}
   </section></div>`;
 }
 function workerRow(c, w, E, M) {
   const y = w.dyna;
-  return html`<li class="worker"><div class="top"><div style="flex:1 1 200px;min-width:0"><b style="font-size:15px">${w.name}</b><div class="t-mut" style="font-size:12px">${w.role || 'عامل'}${y && y.driver && !UI.layers.dynas ? ' · سائق الديانة: ' + y.driver.name : ''}</div></div>
+  return html`<li class="worker"><div class="top"><div style="flex:1 1 200px;min-width:0"><button type="button" class="pname" data-act="pf-person" data-crew="${c.id}" data-k="w" data-id="${w.id}" style="font-size:15px">${w.name}</button> ${loanBadge(w)}<div class="t-mut" style="font-size:12px">${w.role || 'عامل'}${y && y.driver && !UI.layers.dynas ? ' · سائق الديانة: ' + y.driver.name : ''}</div></div>
     ${contactBtn('w-' + w.id, w.name)}
     ${E ? html`<button class="btn sm" type="button" data-act="w-edit" data-id="${w.id}">تعديل</button>` : ''}${M ? html`<button class="btn sm" type="button" data-act="move-w" data-id="${w.id}">نقل العامل</button>` : ''}</div>${contactRow('w-' + w.id, w)}
     ${UI.layers.dynas ? (y ? (() => { const o = oilInfo(y.oil), t = testInfo(y.tested); return html`<div class="dyna"><div class="kv"><span>سائق الديانة</span><b>${y.driver ? y.driver.name : 'بدون سائق'}</b>${y.driver ? html`<span class="t-mut" style="font-size:12px">${y.driver.job || 'سائق ديانة'}</span>${contactBtn('d-' + w.id, y.driver.name)}${contactRow('d-' + w.id, y.driver)}` : ''}</div><div class="kv"><span>رقم الديانة</span><b>${y.code}</b></div><div class="kv"><span>الحالة</span><span class="pill ${ST[y.st][1]}">${ST[y.st][0]}</span></div><div class="kv"><span>غيار الزيت</span><span class="${o[1]}">${o[0]}</span></div><div class="kv"><span>تجربة التشغيل</span><span class="${t[1]}">${t[0]}</span></div>
@@ -4561,7 +4772,7 @@ function smartAlerts() {
   DB.crews.forEach((c) => allUnitsOf(c).forEach((u) => { const due = maintDue(u); if (due.length) add(due.some((m) => m.p.key === 'brakes' || m.p.key === 'reg') ? 'bad' : 'warn', 'صيانة دورية مستحقة: ' + (u === c.sup.car ? 'سيارة المراقب' : u.kind) + ' ' + u.code, c.id + ' — ' + due.map((m) => m.text).join('، '), { crew: c.id, unit: u.id }); }));
   (DB.employees || []).forEach((e) => { const L = empLink(e); if (!L) return; const bad = [], warn = []; DB.lists.empDocs.forEach((t) => { const st = empDocState(e, t); if (st.lvl === 'bad') bad.push(t + ' (' + st.d.exp + ')'); else if (st.lvl === 'warn') warn.push(t + ' (' + fmtD(st.d.exp) + ')'); });
     if (bad.length) add('bad', 'مستندات منتهية: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + bad.join('، '), { crew: L.crew.id, emp: e.id }); else if (warn.length) add('warn', 'مستندات تنتهي قريباً: ' + e.name, L.crew.id + ' · ' + L.role + ' — ' + warn.join('، '), { crew: L.crew.id, emp: e.id }); });
-  certAlerts(add);
+  certAlerts(add); loanAlerts(add);
   hierarchyIssues().forEach((i) => add('warn', 'ربط ناقص: ' + i.text, 'السلسلة الإلزامية: المعدة بسائقها ← المراقب ← المهندس ← المشروع ← الفرع.', { crew: i.crew }));
   return A.sort((a, b) => (a.lvl === 'bad' ? 0 : 1) - (b.lvl === 'bad' ? 0 : 1));
 }
@@ -4591,7 +4802,7 @@ const taskById = (id) => DB.jobs.find((j) => j.id === id);
 function alertCard(a) {
   const t = a.task && taskById(a.task); const c = (t && crewById(t.crewId)) || (a.crew && crewById(a.crew));
   const who = c ? (c.sup && c.sup.phone ? c.sup : c.eng) : null;
-  return html`<article class="notif ${a.lvl === 'bad' ? 'open' : ''}" style="${a.lvl === 'bad' ? '' : 'border-color:#FCD34D'}"><div class="row between"><span class="pill ${a.lvl}">${a.lvl === 'bad' ? 'عاجل' : 'تنبيه'}</span>${a.to ? html`<span class="t-mut" style="font-size:12px">القسم: ${a.to}</span>` : ''}</div>
+  return html`<article class="notif ${a.lvl === 'bad' ? 'open' : 'nwarn'}"><div class="row between"><span class="pill ${a.lvl}">${a.lvl === 'bad' ? 'عاجل' : 'تنبيه'}</span>${a.to ? html`<span class="t-mut" style="font-size:12px">القسم: ${a.to}</span>` : ''}</div>
     <h3>${a.title}</h3><p class="body">${a.body}</p>
     ${c ? html`<p class="who"><span>المراقب: <b>${c.sup.name}</b>${c.sup.phone ? html` <span class="ltr t-mut">+${c.sup.phone}</span>` : ''}</span>${c.eng ? html`<span>المهندس: <b>${c.eng.name}</b></span>` : ''}<span class="t-mut">${c.name}</span></p>` : ''}
     <div class="row">${a.task ? html`<button class="btn sm dark" type="button" data-act="task-open" data-id="${a.task}">فتح المهمة</button>` : ''}${a.crew ? html`<button class="btn sm dark" type="button" data-act="nav-crew" data-id="${a.crew}">فتح الفرقة</button>` : ''}${a.doc ? html`<button class="btn sm dark" type="button" data-act="nav" data-v="docs">الوثائق</button>` : ''}${a.emp ? html`<button class="btn sm dark" type="button" data-act="emp-edit" data-id="${a.emp}">ملف الموظف</button>` : ''}
@@ -4615,8 +4826,9 @@ function viewDash() {
   return html`<div class="ph"><div><h1 style="font-size:28px">لوحة الأداء</h1><p>إنتاجية الفرق وحالتها وأسباب التوقف، والطلبات بين الأقسام، والتنبيهات الذكية لنقص الأوراق والترتيبات · ${today()}</p></div>
     <div class="row">${'Notification' in window && Notification.permission !== 'granted' ? html`<button class="btn" type="button" data-act="notif-enable">تفعيل إشعارات المتصفح</button>` : ''}${can('settings') ? html`<button class="btn" type="button" data-act="gauge-cfg">تخصيص المؤشرات</button>` : ''}<button class="btn pri" type="button" data-act="ai-review" ${UI.ai.busy ? new Safe('disabled') : ''}>مراجعة ذكية بالذكاء الاصطناعي</button></div></div>
   ${dashWork()}
-  ${gaugesPanel()}
   <div class="kpis">${kpi('مهام اليوم', todayT, 'غير منجزة بعد')}${kpi('منجز آخر 7 أيام', week, 'مهمة مغلقة')}${kpi('فرق متوقفة', stopped.length, Object.keys(reasons).join(' · ') || 'لا يوجد', stopped.length ? 'var(--bad-tx)' : '')}${kpi('طلبات مفتوحة للأقسام', openReqs.length, Object.keys(byDept).length + ' أقسام')}${kpi('تنبيهات عاجلة', bad, A.length + ' تنبيه إجمالاً', bad ? 'var(--bad-tx)' : '')}</div>
+  <h2 class="dash-h">مؤشرات الأداء</h2>
+  ${gaugesPanel()}
   ${UI.ai.review ? html`<div class="card"><div class="row between"><h2 style="font-size:17px">المراجعة الذكية</h2><button class="btn sm" type="button" data-act="ai-review-hide">إخفاء</button></div>${UI.ai.busy ? html`<p class="msg a">جارٍ التحليل…</p>` : html`<div class="msg a" style="max-width:100%">${UI.ai.a}</div><span class="t-mut" style="font-size:12px">عبر: ${UI.ai.via}</span>`}</div>` : ''}
   <div class="card"><h2 style="font-size:17px">حالة وإنتاجية الفرق — آخر 30 يوماً</h2><div class="tblw"><table style="min-width:980px"><thead><tr><th scope="col">الفرقة</th><th scope="col">المهندس / المراقب</th><th scope="col">الحالة</th><th scope="col" style="width:200px">الإنتاجية (مهام منجزة)</th><th scope="col">في الموعد</th><th scope="col">مهام مفتوحة</th><th scope="col">اكتمال المستندات</th><th scope="col">تواصل</th></tr></thead><tbody>
     ${states.map((x) => html`<tr><td><button class="btn ghost sm" type="button" data-act="nav-crew" data-id="${x.c.id}" style="padding:0;font-weight:700">${x.c.name}</button><div class="t-mut" style="font-size:12px">${TYPES[x.c.type] ? TYPES[x.c.type][0] : ''} · ${x.c.site}</div></td>
@@ -4627,8 +4839,8 @@ function viewDash() {
       <td>${x.p.docs == null ? '—' : html`<span class="pill ${x.p.docs === 100 ? 'ok' : x.p.docs >= 60 ? 'warn' : 'bad'}">${x.p.docs}%</span>`}</td>
       <td>${contactLinks(x.c.eng || x.c.sup)}</td></tr>`)}</tbody></table></div></div>
   <div class="split"><section class="wide">
-    <div class="card"><div class="row between"><h2 style="font-size:17px">التنبيهات الذكية · ${A.length}</h2><span class="t-mut" style="font-size:12px">تُحسب لحظياً من المهام والتصاريح والمستندات والمعدات</span></div>
-      ${A.length ? A.slice(0, UI.allAlerts ? A.length : 8).map(alertCard) : html`<p class="empty">لا توجد نواقص. كل الأوراق والترتيبات مكتملة.</p>`}${A.length > 8 ? html`<button class="btn" type="button" data-act="alerts-all">${UI.allAlerts ? 'عرض أهم 8 فقط' : 'عرض كل التنبيهات (' + A.length + ')'}</button>` : ''}</div></section>
+    <div class="card dash-alerts"><div class="row between" style="gap:8px;flex-wrap:wrap"><h2 style="font-size:17px">التنبيهات الذكية · ${A.length}</h2><div class="chips" role="group" aria-label="تصفية التنبيهات"><button type="button" class="chip" data-act="al-f" data-v="" aria-pressed="${!UI.alF}">الكل</button><button type="button" class="chip" data-act="al-f" data-v="bad" aria-pressed="${UI.alF === 'bad'}">عاجل ${bad}</button><button type="button" class="chip" data-act="al-f" data-v="warn" aria-pressed="${UI.alF === 'warn'}">تنبيه ${A.length - bad}</button></div></div>
+      ${A.length ? A.filter((a) => !UI.alF || a.lvl === UI.alF).slice(0, UI.allAlerts ? A.length : 8).map(alertCard) : html`<p class="empty">لا توجد نواقص. كل الأوراق والترتيبات مكتملة.</p>`}${A.length > 8 ? html`<button class="btn" type="button" data-act="alerts-all">${UI.allAlerts ? 'عرض أهم 8 فقط' : 'عرض كل التنبيهات (' + A.length + ')'}</button>` : ''}</div></section>
   <aside class="side">
     <div class="card"><h2 style="font-size:17px">أسباب التوقف</h2>${Object.keys(reasons).length ? Object.keys(reasons).map((k) => html`<div class="grid" style="gap:4px"><div class="row between" style="font-size:13px"><span>${k}</span><b>${reasons[k]}</b></div>${bar(reasons[k], maxR, 'var(--red)')}</div>`) : html`<p class="t-mut" style="font-size:13px">لا توجد فرق متوقفة.</p>`}</div>
     <div class="card"><h2 style="font-size:17px">الطلبات المفتوحة حسب القسم</h2>${Object.keys(byDept).length ? Object.keys(byDept).map((k) => html`<div class="grid" style="gap:4px"><div class="row between" style="font-size:13px"><span>${k}</span><b>${byDept[k]}</b></div>${bar(byDept[k], maxD, 'var(--blue)')}</div>`) : html`<p class="t-mut" style="font-size:13px">لا طلبات مفتوحة.</p>`}</div>
@@ -4775,9 +4987,9 @@ function gaugeValues() {
 function gauge(key, v) {
   const [a, b, sub] = v; const p = b ? Math.round((a / b) * 100) : null; const R = 46, C = 2 * Math.PI * R; const off = p == null ? C : C * (1 - p / 100);
   const col = p == null ? '#94A3B8' : p >= 85 ? '#15803D' : p >= 60 ? '#B45309' : '#B91C1C';
-  return html`<div class="gauge card" role="img" aria-label="${GAUGES[key]}: ${p == null ? 'لا بيانات' : p + '%'}">
-    <svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#EEF2F6" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 60 60)" class="g-arc"/><text x="60" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#0F172A">${p == null ? '—' : p + '%'}</text><text x="60" y="80" text-anchor="middle" font-size="12" fill="#475569">${a} من ${b}</text></svg>
-    <b style="font-size:14px">${GAUGES[key]}</b><span class="t-mut" style="font-size:12px">${sub}</span></div>`;
+  return html`<div class="gauge card g-${p == null ? 'na' : p >= 85 ? 'ok' : p >= 60 ? 'warn' : 'bad'}" role="img" aria-label="${GAUGES[key]}: ${p == null ? 'لا بيانات' : p + '%'}">
+    <svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#EEF2F6" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 60 60)" class="g-arc"/><text x="60" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#0F172A">${p == null ? '—' : p + '%'}</text><text x="60" y="80" text-anchor="middle" font-size="12" fill="#475569">${a} من ${b}</text></svg>
+    <div class="g-txt"><b>${GAUGES[key]}</b><span class="t-mut">${sub}</span></div></div>`;
 }
 function gaugesPanel() {
   const s = cfg(); const V = gaugeValues(); const keys = (s.gauges || []).filter((k) => GAUGES[k]);
@@ -5332,6 +5544,7 @@ const ACT = {
   'odoo-pull': async () => { if (!CLOUD || !need('data')) return; try { const r = await api('/odoo/employees', { method: 'POST', body: '{}' }); const rep = importEmployees([EMP_EXPORT_HEAD].concat(r.rows || [])); cfg().odoo.lastImport = nowIso(); save(); toast('Odoo: أُضيف ' + rep.added + ' وحُدّث ' + rep.updated + '.'); render(); } catch (e) { toast('تعذّر السحب من Odoo: ' + e.message, 'err'); } },
   'gauge-cfg': () => { UI.view = 'settings'; UI.setTab = 'gauges'; render(); },
   'alerts-all': () => { UI.allAlerts = !UI.allAlerts; render(); },
+  'al-f': (d) => { UI.alF = d.v || ''; render(); },
   'docs-crew': (d) => { const c = crewById(d.id); UI.person = c && c.eng ? c.eng.name : c ? c.sup.name : null; UI.view = 'docs'; render(); },
   'task-filter': (d) => { UI.tf = d.k; UI.task = null; render(); },
   'task-sel': (d) => { UI.task = d.id; render(); const el = $('#taskdetail'); if (el) { el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); } },
@@ -5486,7 +5699,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT, CREWOPS_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs

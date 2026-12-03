@@ -199,3 +199,16 @@ test('supply control: a supervisor requests and receives; only engineer / projec
   n = c(); n.jobs[0].supply[0].st = 'ord'; n.jobs[0].supply[0].supplier = { name: 'x' }; n.suppliers.push({ id: 'p', no: '1', name: 'x' }); guardState(eng, S, n);
   const O = c(); O.jobs[0].supply[0].st = 'ord'; n = JSON.parse(JSON.stringify(O)); n.jobs[0].supply[0].st = 'del'; n.jobs[0].supply[0].dq = 48; guardState(sup, O, n);
 });
+
+test('loans between crews: lending engineer approves, nobody else can move items across scopes', () => {
+  const { guardState } = require('../index.js');
+  const engA = { id: 'ea', role: 'eng', name: 'م/أحمد', phone: '0500000001', scope: { crews: ['A'] } }, engB = { id: 'eb', role: 'eng', name: 'م/بكر', phone: '0500000002', scope: { crews: ['B'] } };
+  const S = { settings: {}, users: [], crews: [{ id: 'A', workers: [{ id: 'w1', name: 'سالم' }], eq: [] }, { id: 'B', workers: [], eq: [] }], loans: [{ id: 'ln1', kind: 'worker', from: 'A', to: 'B', item: 'w1', st: 'req' }] };
+  const approved = () => { const n = JSON.parse(JSON.stringify(S)); const w = n.crews[0].workers.pop(); w.loan = { id: 'ln1', from: 'A' }; n.crews[1].workers.push(w); n.loans[0].st = 'on'; return n; };
+  guardState(engA, S, approved());
+  assert.throws(() => guardState(engB, S, approved()), /المُعيرة|خارج نطاق/);
+  const sneaky = approved(); sneaky.crews[1].workers.push({ id: 'w9', name: 'دخيل' }); assert.throws(() => guardState(engA, S, sneaky), /خارج نطاق/);
+  const ON = approved(); const back = JSON.parse(JSON.stringify(ON)); const w = back.crews[1].workers.pop(); delete w.loan; back.crews[0].workers.push(w); back.loans[0].st = 'back';
+  guardState(engB, ON, back);
+  const del = JSON.parse(JSON.stringify(ON)); del.loans = []; assert.throws(() => guardState(engA, ON, del), /حذف/);
+});
