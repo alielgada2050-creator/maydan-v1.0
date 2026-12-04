@@ -43,7 +43,8 @@ function flReportForm(d) {
     { k: 'labNo', label: 'رقم تقرير المختبر', ltr: true }, { k: 'labType', label: 'نوع الفحص', type: 'select', opts: [['', '—']].concat(LAB_TYPES.map((x) => [x, x])) },
     { k: 'consultant', label: 'الاستشاري / الجهة', val: '' }, { k: 'consultantName', label: 'اسم المهندس المراجع', val: '' },
     { k: 'reason', label: 'سبب الإعادة أو الرسوب', type: 'select', opts: RETURN_REASONS.map((x) => [x, x]) },
-    { k: 'district', label: 'الحي (إن لم تُربط)', type: 'combo', opts: districtOpts() }, { k: 'recv', label: 'تاريخ الاستلام', type: 'date', val: today() },
+    { k: 'district', label: 'الحي (إن لم تُربط)', type: 'combo', opts: districtOpts() }, { k: 'recv', label: 'تاريخ الاستلام (للمنتهية على المنصة: تاريخ انتهاء الرخصة)', type: 'date', val: today() },
+    { k: 'crewId', label: 'إسناد إلى فرقة', type: 'select', opts: crewAssignOpts('— لاحقاً —'), val: '' }, { k: 'loc', label: 'الموقع (إحداثيات أو رابط خرائط Google)', ltr: true },
     { k: 'note', label: 'تفاصيل الملاحظة', type: 'textarea', wide: true },
     { k: 'files', label: 'تقرير المختبر والصور أو الملف المعاد', type: 'files', wide: true, hint: 'يمكن اختيار عدة ملفات معاً: صور، PDF، Word، Excel' },
     { k: 'toAsphalt', label: 'إرجاع المعاملة لقسم الأسفلت والإصلاحات (ولو كانت منتهية)', type: 'check', val: !['pdc', 'ripc'].includes(d.k || 'lab'), wide: true }
@@ -54,7 +55,8 @@ function flReportForm(d) {
     let files = []; if (F.length) { if (!j) return 'اربط المعاملة لإرفاق الملفات بها.'; const r = await flAttachMany(j, 'معاد — ' + K[0], F, 'ret'); if (typeof r === 'string') return r; files = r; }
     const r = { id: uid('rp'), kind: v.kind, kindName: K[0], jobId: j ? j.id : '', baseNo: j ? j.baseNo : v.baseNo.trim(), permit: j ? j.permit : v.permit.trim(), district: j ? j.district : rememberDistrict(v.district),
       labNo: v.labNo.trim().slice(0, 30), labType: v.labType || '', consultant: v.consultant.trim().slice(0, 80), consultantName: v.consultantName.trim().slice(0, 80), reason: v.reason || '', files,
-      note: String(v.note || '').trim().slice(0, 500), recv: v.recv || today(), due: addDays(K[1], v.recv || today()), st: 'open', to: '', tm: nowIso(), by: CUR.name };
+      note: String(v.note || '').trim().slice(0, 500), recv: v.recv || today(), due: addDays(K[1], v.recv || today()), st: v.crewId ? 'routed' : 'open', to: '', crewId: v.crewId || '', office: j ? j.office : '', tm: nowIso(), by: CUR.name };
+    { const m = String(v.loc || '').match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/); if (m) { r.lat = +m[1]; r.lng = +m[2]; } else if (j && j.lat) { r.lat = j.lat; r.lng = j.lng; } }
     DB.reports.unshift(r);
     if (j) {
       const was = j.stage; const why = K[0] + ' — ' + r.reason + (r.labNo ? ' · تقرير ' + r.labNo : '');

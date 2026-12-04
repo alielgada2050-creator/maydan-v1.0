@@ -40,7 +40,7 @@ function pmPeople(j) { return DB.users.filter((u) => u.active !== false && (u.ro
 function notifyPeople(kind, to, title, body, j, extra) {
   const seen = new Set(); to = to.filter((p) => p && !seen.has(p.name) && seen.add(p.name));
   const it = Object.assign({ id: uid('in'), tm: nowIso(), kind, roles: [...new Set(to.map((p) => p.role))], to, title, body, jobIds: j ? [j.id] : [], st: 'new', fwd: [], by: CUR ? CUR.name : 'النظام' }, extra || {});
-  DB.inbox = DB.inbox || []; DB.inbox.unshift(it); if (DB.inbox.length > 600) DB.inbox.length = 600; return it;
+  return inboxPush(it);
 }
 const jobRef = (j) => (j.uid || j.baseNo || j.permit || '') + ' — ' + (j.kind || j.title);
 const jobLoc = (j) => (j.district || j.site || '') + (j.lat ? '\nالموقع: https://maps.google.com/?q=' + j.lat + ',' + j.lng : '');

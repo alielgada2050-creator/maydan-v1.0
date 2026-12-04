@@ -50,6 +50,13 @@ function loanBadge(x) { return x && x.loan ? html`<span class="pill warn" title=
 function personEmp(p) { return (p && ((p.empId && empById(p.empId)) || empByIqama(p.iqama))) || null; }
 function personTmp(c, p, role) { return { id: 'tmp-' + (p.id || p.iqama || p.name), name: p.name || '—', iqama: p.iqama || '', job: p.role || p.job || role || '', phone: p.phone || '', docs: p.docs || {}, branch: c.branch || '', tmp: true }; }
 
+// certificate / card status chip next to every person in a crew — opens the profile where certificates are added and edited
+function certChip(c, p, k, id) {
+  const e = personEmp(p); if (!e) return html`<button type="button" class="cchip cc-na" data-act="pf-person" data-crew="${c.id}" data-k="${k}" data-id="${id || ''}">غير مسجل</button>`;
+  const s = certSum(e); const D = FL_CARD_DOCS.map((t) => empDocState(e, t)).filter((x) => x.lvl !== 'na'); const bad = s.bad + D.filter((x) => x.lvl === 'bad' || x.lvl === 'miss').length, warn = s.warn + D.filter((x) => x.lvl === 'warn').length;
+  return html`<button type="button" class="cchip ${bad ? 'cc-bad' : warn ? 'cc-warn' : 'cc-ok'}" data-act="pf-person" data-crew="${c.id}" data-k="${k}" data-id="${id || ''}" title="الشهادات والكروت">${bad ? bad + ' منتهية/ناقصة' : warn ? warn + ' قريبة الانتهاء' : 'الشهادات سارية'}</button>`;
+}
+
 // ---------- crew dossier for the consultant / supervising authority ----------
 async function imgData(fid, max) {
   try { const b = await fileGet(fid); if (!b || !/^image\//.test(b.type || '')) return ''; const u = URL.createObjectURL(b); const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = u; });

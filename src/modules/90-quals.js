@@ -110,7 +110,7 @@ function viewQuals() {
     <div class="chips" role="group" aria-label="الحالة">${chip('qSt', 'all', 'الكل')}${chip('qSt', 'bad', 'منتهية')}${chip('qSt', 'warn', 'قريبة الانتهاء')}${chip('qSt', 'ok', 'سارية')}${chip('qSt', 'auth', 'لديه بطاقة تفويض')}</div>
     <div class="chips" role="group" aria-label="النوع">${chip('qG', 'all', 'كل الأنواع')}${Object.keys(CERT_GROUPS).map((k) => chip('qG', k, CERT_GROUPS[k]))}</div>
     <div class="chips" role="group" aria-label="الشركة">${chip('qCo', 'all', 'كل الشركات')}${Object.keys(COMPANY).map((k) => chip('qCo', k, COMPANY[k]))}</div>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><input class="in" type="search" data-input="q-q" value="${UI.qQ || ''}" placeholder="اسم، رقم إقامة، رقم وظيفي، رقم قفل…" aria-label="بحث في الشهادات" style="max-width:300px">
+    <div class="row" style="gap:8px;flex-wrap:wrap">
       <select class="in" data-change="q-code" aria-label="الدورة" style="max-width:260px"><option value="">كل الدورات</option>${codes.map((c) => html`<option value="${c}" ${UI.qC === c ? 'selected' : ''}>${certLabel(c)}</option>`)}</select></div></div>
   <p class="muted" role="status" style="margin:8px 2px">${L.length.toLocaleString('ar-SA')} موظف مطابق</p>
   <div class="tblw"><table class="tbl q-tbl"><thead><tr><th>الموظف</th><th>الإقامة</th><th>المهنة</th><th>الفرقة</th><th>الشهادات</th><th>أقرب انتهاء</th><th>التفويض</th><th></th></tr></thead><tbody>
@@ -181,7 +181,7 @@ function viewOrg() {
   const hit = (x) => !q || srchHit(q, [['c', x.c.id], ['c', x.c.name], ['e', x.c.eng && x.c.eng.name], ['s', x.c.sup && x.c.sup.name], ['s', x.c.site]]) || x.emps.some((e) => srchHit(q, [['n', e.name], ['i', e.iqama]]));
   return html`<div class="ph"><div><h1 style="font-size:28px">هيكل الفروع والفرق</h1><p>الفرع ← مدير المشروع ← المهندس ← المراقب ← الفنيون والمعدات، مع الأعمال المفتوحة وحالة الشهادات — والإسناد مباشرة باسم المهندس أو المراقب.</p></div></div>
   <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="chips" role="group" aria-label="الفرع"><button type="button" class="chip" aria-pressed="${bf === 'all'}" data-act="org-b" data-v="all">كل الفروع</button>${branches.map((b) => html`<button type="button" class="chip" aria-pressed="${bf === b}" data-act="org-b" data-v="${b}">${b} <span class="t-mut">${T[b].crews}</span></button>`)}</div>
-    <input class="in" type="search" data-input="org-q" value="${q}" placeholder="اسم مهندس أو مراقب أو فني أو رقم فرقة…" aria-label="بحث في الهيكل" style="max-width:320px"></div></div>
+    </div></div>
   ${orgDeptPanel()}${orgPeople()}${supportPanel()}
   ${branches.filter((b) => bf === 'all' || b === bf).map((b) => { const B = T[b]; const engs = Object.values(B.engs).map((E) => Object.assign({}, E, { crews: E.crews.filter(hit) })).filter((E) => E.crews.length); if (!engs.length) return '';
     return html`<section class="orgb card"><header class="row between" style="gap:8px;flex-wrap:wrap"><div><h2 style="font-size:20px;margin:0">${b}</h2><p class="t-mut" style="margin:2px 0 0">مدير المشروع: ${pmOf(b).join('، ') || 'غير محدد'}</p></div>

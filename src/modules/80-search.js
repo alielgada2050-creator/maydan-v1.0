@@ -65,9 +65,21 @@ function searchRow(it) {
   return html`<li class="srch-r"><span class="srch-k k-${it.kind}">${SRCH_KIND[it.kind]}</span><div class="srch-t"><b>${it.title}</b><small>${it.sub}</small><small class="srch-hit">طابق: ${it.hit}</small></div><div class="row">${go}</div></li>`;
 }
 // compact search box with live results — used in the search view, crews, equipment and team cards
+// ONE search field for the whole platform (top bar): it filters the list on the current page and,
+// for PM / admin / HR, also searches every employee, crew member, unit and transaction.
+const TOPQ_KEYS = ['gQ', 'qQ', 'orgQ', 'cardQ', 'eqQ', 'txQ', 'empQ', 'flQ', 'taskQ', 'repQ'];
+function setTopQ(v) { UI.topQ = v; TOPQ_KEYS.forEach((k) => { UI[k] = v; }); }
+const TOPQ_PH = { cards: 'ابحث في بطاقات الفريق: اسم، إقامة، مهنة…', crews: 'ابحث في الفرق والأفراد والمعدات…', equip: 'ابحث في المعدات: لوحة، رقم، سائق…', flow: 'ابحث في المعاملات: أساس، رخصة، أمر عمل، حي…', reports: 'ابحث في البلاغات: أساس، رخصة، حي، فرقة…', users: 'ابحث في الموظفين والمستخدمين…', quals: 'ابحث في الشهادات…', org: 'ابحث في الهيكل…', tasks: 'ابحث في الأعمال…' };
+const TOPQ_LIST = ['cards', 'crews', 'equip', 'flow', 'reports', 'users', 'quals', 'org', 'tasks', 'docs', 'search'];
+function topSearch(row) {
+  const q = UI.topQ || ''; const g = canSearch() && srchNorm(q).length >= 2 && UI.view !== 'search'; const res = g ? searchRun(q, 6) : [];
+  return html`<div class="tq ${row ? 'tq-row' : ''}" role="search"><label class="sr" for="tq">بحث</label><span class="tq-in">${new Safe('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')}<input class="in" id="tq" type="search" autocomplete="off" inputmode="search" data-input="top-q" value="${q}" placeholder="${TOPQ_PH[UI.view] || (canSearch() ? 'بحث شامل: إقامة، لوحة، استمارة، أساس، رخصة، أمر عمل…' : 'بحث في هذه الصفحة…')}"><kbd aria-hidden="true">Ctrl K</kbd>${q ? html`<button type="button" class="tq-x" data-act="srch-clr" aria-label="مسح البحث">×</button>` : ''}</span>
+    ${g ? (TOPQ_LIST.includes(UI.view) ? html`<p class="tq-n">${res.length ? html`${res.length >= 6 ? '6+' : res.length} نتيجة في كل المنصة <button class="btn ghost sm" type="button" data-act="nav" data-v="search">عرضها</button>` : ''}</p>` : html`<div class="tq-res">${res.length ? html`<ul class="srch-l">${res.map(searchRow)}</ul>${res.length >= 6 ? html`<button class="btn ghost sm" type="button" data-act="nav" data-v="search">كل النتائج</button>` : ''}` : html`<p class="muted">لا نتائج مطابقة.</p>`}</div>`) : ''}</div>`;
+}
 function searchBox(compact) {
   if (!canSearch()) return '';
   const q = UI.gQ || ''; const res = searchRun(q, compact ? 8 : 200);
+  if (!compact) return html`<div class="srch">${srchNorm(q).length >= 2 ? html`<p class="muted srch-n" role="status">${res.length ? res.length + ' نتيجة' : 'لا نتائج مطابقة.'}</p><ul class="srch-l">${res.map(searchRow)}</ul>` : html`<p class="muted">اكتب في خانة البحث أعلى الصفحة (حرفان على الأقل).</p>`}</div>`;
   return html`<div class="srch ${compact ? 'srch-c' : ''}" role="search"><label class="sr" for="gq">بحث برقم الإقامة أو اللوحة أو الاستمارة</label>
     <div class="srch-in">${new Safe('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>')}<input class="in" id="gq" type="search" autocomplete="off" inputmode="search" placeholder="رقم إقامة، لوحة، استمارة، معدة، أمر عمل، أساس، رخصة، أو الرقم الموحد…" value="${q}" data-input="g-q">${q ? html`<button class="btn ghost sm" type="button" data-act="srch-clr" aria-label="مسح البحث">مسح</button>` : ''}</div>
     ${srchNorm(q).length >= 2 ? html`<p class="muted srch-n" role="status">${res.length ? res.length + (compact && res.length >= 8 ? '+ نتيجة — افتح البحث الشامل للمزيد' : ' نتيجة') : 'لا نتائج مطابقة.'}${compact && res.length >= 8 ? html` <button class="btn ghost sm" type="button" data-act="nav" data-v="search">البحث الشامل</button>` : ''}</p><ul class="srch-l">${res.map(searchRow)}</ul>` : ''}</div>`;
@@ -78,9 +90,10 @@ function viewSearch() {
   <div class="card">${searchBox(false)}<p class="muted" style="font-size:12px;margin-top:10px">تلميح: الأرقام العربية والإنجليزية سواء، والمسافات والشرطات تُتجاهل، وحروف اللوحة العربية تطابق نظيرتها اللاتينية (أ=A، ب=B، ح=J…). اختصار لوحة المفاتيح: Ctrl+K.</p></div>`;
 }
 const SEARCH_ACT = {
-  'srch-clr': () => { UI.gQ = ''; render(); const n = $('#gq'); if (n) n.focus(); },
+  'srch-clr': () => { setTopQ(''); render(); const n = $('#tq'); if (n) n.focus(); },
+  'tq-focus': () => { navDrawer(false, true); const n = $('#tq'); if (n) { n.focus(); n.select(); } },
   'srch-crew': (d) => { UI.sel = d.id; UI.view = 'crews'; UI.move = null; render(); window.scrollTo(0, 0); },
-  'srch-eq': (d) => { UI.eqFilter = 'all'; UI.eqQ = d.id || ''; UI.view = 'equip'; render(); window.scrollTo(0, 0); },
+  'srch-eq': (d) => { UI.eqFilter = 'all'; setTopQ(d.id || ''); UI.view = 'equip'; render(); window.scrollTo(0, 0); },
   'srch-job': (d) => { const j = DB.jobs.find((x) => x.id === d.id); if (!j) return; UI.flSel = j.id; UI.flPipe = j.pipe === 'sheet' ? 'sheet' : 'field'; UI.view = 'flow'; render(); window.scrollTo(0, 0); },
   'srch-assign': (d) => {
     const j = DB.jobs.find((x) => x.id === d.id); if (!j || !jobCanEdit(j)) return toast('لا تملك تعديل هذه المعاملة.', 'err');
@@ -88,13 +101,13 @@ const SEARCH_ACT = {
       j.crewId = v.crewId || ''; if (v.note && v.note.trim()) j.log.push({ tm: nowIso(), stage: j.stage, by: CUR.name, note: v.note.trim().slice(0, 600) }); jobTouch(j); audit(CUR.name, 'إسناد معاملة', (j.uid || j.id) + ' → ' + (j.crewId || 'بدون')); toast(j.crewId ? 'أُسندت إلى ' + j.crewId + ' وسيُبلَّغ المهندس والمراقب.' : 'أُلغي الإسناد.');
     }, { ok: 'إسناد' });
   },
-  'srch-card': (d) => { UI.cardQ = d.id || ''; UI.view = 'cards'; render(); window.scrollTo(0, 0); },
+  'srch-card': (d) => { setTopQ(d.id || ''); UI.view = 'cards'; render(); window.scrollTo(0, 0); },
 };
 const SEARCH_ICON = 'M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM20 20l-3.5-3.5';
 function searchMbarBtn() {
-  return canSearch() ? html`<button type="button" class="mb-btn" data-act="nav" data-v="search" aria-label="البحث الشامل">${new Safe('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="' + SEARCH_ICON + '"/></svg>')}</button>` : '';
+  return html`<button type="button" class="mb-btn" data-act="tq-focus" aria-label="بحث">${new Safe('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="' + SEARCH_ICON + '"/></svg>')}</button>`;
 }
 function searchKey(e) {
-  if (!(e.ctrlKey || e.metaKey) || (e.key !== 'k' && e.key !== 'K') || !canSearch()) return;
-  e.preventDefault(); if (UI.view !== 'search') { UI.view = 'search'; render(); } const n = $('#gq'); if (n) { n.focus(); n.select(); }
+  if (!(e.ctrlKey || e.metaKey) || (e.key !== 'k' && e.key !== 'K') || !CUR) return;
+  e.preventDefault(); const n = $('#tq'); if (n) { n.focus(); n.select(); }
 }

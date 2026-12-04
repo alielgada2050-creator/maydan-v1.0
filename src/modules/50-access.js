@@ -102,9 +102,15 @@ Object.assign(FL_ACT, ACCESS_ACT);
 // contacts hidden until asked
 const revealed = (k) => !!(UI.reveal && UI.reveal[k]);
 function contactBtn(k, name) { return html`<button type="button" class="btn sm ghost rv" data-act="reveal" data-k="${k}" data-n="${name || ''}" aria-expanded="${revealed(k)}">${revealed(k) ? 'إخفاء البيانات' : 'بيانات التواصل'}</button>`; }
+// call / WhatsApp / Telegram for one person; text (optional) is pre-filled in WhatsApp and offered as a Telegram share
+const telOf = (ph) => { const n = normPhone(String(ph || '').replace(/\D/g, '')); return n ? 'tel:+' + n : ''; };
+function contactLinks(p, text) {
+  if (!p || !p.phone) return ''; const n = normPhone(String(p.phone).replace(/\D/g, '')); if (!n) return ''; const who = p.name || '';
+  return html`<span class="cx" role="group" aria-label="تواصل مع ${who}"><a class="cx-b cx-call" href="${safeUrl(telOf(n))}" title="اتصال ${who}" aria-label="اتصال ${who}"><i aria-hidden="true"></i><span>اتصال</span></a><a class="cx-b cx-wa" href="${safeUrl(wa(n, text))}" target="_blank" rel="noopener noreferrer" title="واتساب ${who}" aria-label="واتساب ${who}"><i aria-hidden="true"></i><span>واتساب</span></a><a class="cx-b cx-tg" href="${safeUrl(text ? 'https://t.me/share/url?url=' + encodeURIComponent((String(text).match(/https:\/\/\S+/) || ['https://t.me'])[0]) + '&text=' + encodeURIComponent(String(text).slice(0, 2000)) : tg(n))}" target="_blank" rel="noopener noreferrer" title="تليجرام ${who}" aria-label="تليجرام ${who}"><i aria-hidden="true"></i><span>تليجرام</span></a></span>`;
+}
 function contactRow(k, p) {
   if (!p || !revealed(k)) return '';
-  return html`<div class="rvbox">${p.iqama ? html`<span>الإقامة <b class="ltr">${p.iqama}</b></span>` : ''}${p.phone ? html`<span>الجوال <b class="ltr">+${p.phone}</b></span><a class="lnk w" href="${safeUrl(wa(p.phone))}" target="_blank" rel="noopener noreferrer">واتساب</a><a class="lnk t" href="${safeUrl(tg(p.phone))}" target="_blank" rel="noopener noreferrer">تليجرام</a>` : ''}${!p.iqama && !p.phone ? html`<span class="t-mut">لا بيانات تواصل مسجلة.</span>` : ''}</div>`;
+  return html`<div class="rvbox">${p.iqama ? html`<span>الإقامة <b class="ltr">${p.iqama}</b></span>` : ''}${p.phone ? html`<span>الجوال <b class="ltr">+${p.phone}</b></span>${contactLinks(p)}` : ''}${!p.iqama && !p.phone ? html`<span class="t-mut">لا بيانات تواصل مسجلة.</span>` : ''}</div>`;
 }
 function demoSwitcher() {
   if (!DEMO) return '';

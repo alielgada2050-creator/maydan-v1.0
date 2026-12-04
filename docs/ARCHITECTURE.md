@@ -201,3 +201,14 @@ Login/header: formal two-pane login (`.hero-formal`): partner logos, platform na
 
 Note: form fields must not be named `item` (it collides with `HTMLFormControlsCollection.item()`).
 Tests: `test/v22.py` (20 checks).
+
+## Phase 23 · Review pass: follow-up center, one search, slim header, profile files, priorities, contact (`src/modules/86-followup.js`)
+- **Follow-up center** (`reports` view, now in 86-followup.js; the old view in 20-flow-views was removed): kinds lab / pdc / ripc / b940 / viol + new **exp** (permit expired on the platform, due = expiry + 60 days, created automatically by `fuSync` from `j.permitExp` / `j.permits[].exp`). Buckets: overdue, ≤7, 8–15, >15 days; filters by status, office, district, kind; group by bucket/district/office/kind; assign a crew; route to a role; call/WhatsApp/Telegram the crew. Import CSV / XLSX / JSON (header aliases in `FU_COLS`, Excel serial dates, coordinates from text or a maps link, duplicate-safe); export XLSX / CSV / JSON (CSV cells guarded against formula injection).
+- **Alerts without repeats**: `fuTick` notifies once per threshold (15, 7, 3, 0 days, then weekly when overdue); permit-expiry alerts once at <5 days and weekly after expiry; `inboxPush` merges an open item with the same kind + title + transactions within 24 h (counter ×n) instead of adding a new one. Inbox sorted by priority (`INBOX_PRIO`: permits, gates, reports, HSE first).
+- **Work priorities** (`workPriorities` / `prioPanel` on the dashboard): one ranked list across follow-ups, expiring permits, today's unassigned work, overdue loans and pending requests, with open + contact buttons.
+- **One search field** (`topSearch` in 80-search.js): in the header on every page; it fills every page filter (`TOPQ_KEYS`), and for PM/admin/HR also shows platform-wide results. Per-page search inputs were removed. Ctrl+K focuses it; navigating to another page clears it.
+- **Header**: full header on the first screen after sign-in, then a slim bar (app + company logo + search + theme/language). The logo brings the full header back (`hero-show`).
+- **Profile card**: photo upload from the card, a single list of cards + certificates with thumbnail, expiry, status, download, attach/update; "download all"; warning banner for expired / ≤30-day items; call/WhatsApp/Telegram.
+- **Certificates from the crews page**: status chip next to every worker and supervisor opens the profile; the certificates registry (`quals`) left the menu and opens from the crews page.
+- **Contact** (`contactLinks` in 50-access.js): call (`tel:`), WhatsApp (pre-filled text), Telegram (share with text, or chat by number). Per-device choice in the side menu: WhatsApp app or WhatsApp Web on the computer (`WA_MODE`, localStorage `maydan_wa`).
+- Tests: `test/v23.py` (34 checks); older suites updated for the single search field and slim header.

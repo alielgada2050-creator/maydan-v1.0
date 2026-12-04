@@ -44,7 +44,7 @@ const FL_ROLES = {
   asphalt: 'مهندس الأسفلت', safety: 'السلامة والإنارة', hse: 'السلامة والصحة المهنية (HSE)', lab: 'مختبر URS',
   sup_civil: 'مراقب مدني', sup_elec: 'مراقب كهرباء'
 };
-const FL_REPORT_KINDS = { lab: ['معاد من المختبر URS', 7], pdc: ['معاد من الاستشاري PDC', 60], ripc: ['معاد من مركز المشاريع RIPC', 60], b940: ['بلاغ البلدية 940', 3], viol: ['مخالفة مركز المشاريع', 7] };
+const FL_REPORT_KINDS = { lab: ['معاد من المختبر URS', 7], pdc: ['معاد من الاستشاري PDC', 60], ripc: ['معاد من مركز المشاريع RIPC', 60], b940: ['بلاغ البلدية 940', 3], viol: ['مخالفة مركز المشاريع', 7], exp: ['منتهية على المنصة', 60] };
 const FL_TRIP_SAR = 350; // assumed cost of one field trip (vehicle + crew time) for the savings estimate
 let FL_TICKED = '';
 
@@ -115,9 +115,15 @@ function flNotify(kind, roles, title, body, jobs, extra) {
   const ids = [].concat(jobs || []).filter(Boolean).map((j) => j.id);
   const offices = [...new Set([].concat(jobs || []).filter(Boolean).map((j) => j.office))];
   const to = []; roles.forEach((r) => flWho(r, offices).forEach((p) => { if (!to.some((x) => x.id === p.id)) to.push({ id: p.id, role: r, name: p.name, phone: p.phone }); }));
-  const it = Object.assign({ id: uid('in'), tm: nowIso(), kind, roles, to, title, body, jobIds: ids, st: 'new', fwd: [], by: CUR ? CUR.name : 'النظام' }, extra || {});
-  DB.inbox.unshift(it); if (DB.inbox.length > 600) DB.inbox.length = 600;
-  return it;
+  return inboxPush(Object.assign({ id: uid('in'), tm: nowIso(), kind, roles, to, title, body, jobIds: ids, st: 'new', fwd: [], by: CUR ? CUR.name : 'النظام' }, extra || {}));
+}
+// one notification per subject: an open item with the same kind, title and transactions within 24 h is refreshed and counted, not repeated
+const INBOX_PRIO = { permit: 1, gate: 1, report: 1, hse: 1, loan: 2, coord: 2, fwd: 2 };
+function inboxPush(it) {
+  DB.inbox = DB.inbox || []; it.prio = it.prio || INBOX_PRIO[it.kind] || 3; const key = it.kind + '|' + it.title + '|' + (it.jobIds || []).join(',');
+  const i = DB.inbox.findIndex((x) => x.st !== 'done' && x.kind + '|' + x.title + '|' + (x.jobIds || []).join(',') === key && Date.now() - new Date(x.tm).getTime() < 864e5);
+  if (i >= 0) { const x = DB.inbox.splice(i, 1)[0]; x.n = (x.n || 1) + 1; x.tm = it.tm; x.body = it.body; (it.to || []).forEach((p) => { if (!x.to.some((y) => y.id === p.id)) x.to.push(p); }); DB.inbox.unshift(x); return x; }
+  DB.inbox.unshift(it); if (DB.inbox.length > 600) DB.inbox.length = 600; return it;
 }
 function flWaText(it) { return '«ميدان» — ' + it.title + '\n' + it.body + (it.nav ? '\nالملاحة: ' + it.nav : ''); }
 
@@ -186,11 +192,11 @@ function flTick() {
     if ((j.date === tm || j.date === td) && !j.alerts.d1 && flIdx(j) <= flPath(j).indexOf('gate')) { flCoordinate(j, 'd1'); n++; }
     const pd = flPermitDays(j);
     if (j.permit && pd !== null && pd >= 5 && pd < 14 && j.alerts.yel !== j.permitExp) { flNotify('permit', ['permits_eng', 'permits_sup'], 'الرخصة دخلت المنطقة الصفراء (أقل من 14 يوماً)', flJobText(j) + '\nخطّط لإنهاء الأعمال أو تجديد الرخصة قبل دخول المنطقة الحمراء (أقل من 5 أيام).', [j]); j.alerts.yel = j.permitExp; n++; }
-    if (j.permit && pd !== null && pd < 5 && j.alerts.exp !== td) { flNotify('permit', ['permits_eng', 'permits_sup', 'civil'], pd < 0 ? 'رخصة منتهية والعمل قائم — خطر غرامة' : 'رخصة تقترب من الانتهاء', flJobText(j) + '\nجدّد الرخصة أو أنهِ الأعمال وأغلق الموقع قبل الانتهاء لتفادي الغرامات.', [j]); j.alerts.exp = td; n++; }
+    if (j.permit && pd !== null && pd < 5 && j.alerts.exp !== (pd < 0 ? 'o' + Math.floor(-pd / 7) : 'lt5')) { flNotify('permit', ['permits_eng', 'permits_sup', 'civil'], pd < 0 ? 'رخصة منتهية والعمل قائم — خطر غرامة' : 'رخصة تقترب من الانتهاء', flJobText(j) + '\nجدّد الرخصة أو أنهِ الأعمال وأغلق الموقع قبل الانتهاء لتفادي الغرامات.', [j]); j.alerts.exp = pd < 0 ? 'o' + Math.floor(-pd / 7) : 'lt5'; n++; }
     if (j.gate && j.gate.mode === 'override' && !j.gate.fileId && j.gate.due < td && j.alerts.gate !== td) { flNotify('gate', ['permits_sup', 'civil'], 'تأخر إرفاق الرخصة بعد تجاوز المهندس', flJobText(j) + '\nتجاوز بواسطة ' + j.gate.by + ' — كان الإرفاق مطلوباً قبل ' + j.gate.due, [j]); j.alerts.gate = td; n++; }
     if (j.pdc && j.stage === 'pdc' && daysTo(j.pdc.due) <= 10 && j.alerts.pdc !== td) { flNotify('permit', ['permits_sup', 'permits_eng'], 'مهلة الاستشاري (60 يوماً) تنتهي خلال ' + daysTo(j.pdc.due) + ' يوم', flJobText(j), [j]); j.alerts.pdc = td; n++; }
   });
-  DB.reports.forEach((r) => { if (r.st !== 'resolved' && daysTo(r.due) <= 2 && r.alerted !== td) { const j = DB.jobs.find((x) => x.id === r.jobId); flNotify('report', ['permits_sup', 'civil'], r.kindName + ' — المهلة ' + (daysTo(r.due) < 0 ? 'انتهت' : 'تنتهي خلال ' + daysTo(r.due) + ' يوم'), (j ? flJobText(j) + '\n' : '') + (r.note || ''), j ? [j] : []); r.alerted = td; n++; } });
+  n += fuTick();
   n += certTick(); n += loanTick();
   if (n) save();
   return n;
