@@ -493,6 +493,10 @@ function startDemo() {
   DB.users = demoUsers.map((x, i) => ({ id: 'demo-' + i, name: x[0], iqama: '2' + String(100000000 + i), phone: '9665000009' + String(i).padStart(2, '0'), email: 'demo' + i + '@example.com', role: x[1], scope: x[2] ? { spec: x[2] } : {}, active: true, created: nowIso() }));
   DB.jobs.filter((j) => j.flow && ['elec', 'asphalt', 'dig'].includes(j.stage)).slice(0, 4).forEach((j) => { j.elecEng = { name: 'م. خالد العنزي', iqama: '2100000004', phone: '966500000904' }; });
   DB.reqs = [{ id: uid('r'), name: 'فهد القحطاني', iqama: '1098765432', phone: '966500000777', email: '', role: 'eng', msg: 'طلب صلاحية مهندس تنفيذ — حساب تجريبي.', tm: nowIso(), st: 'pending' }];
+  // demo only: fictional suppliers (CR numbers are placeholders) and indicative prices to show the calculator
+  DB.matPrices = { sand: 45, backfill: 30, subbase: 55, concrete: 320, asphalt: 260, waste: 25 };
+  DB.suppliers = [{ id: 'sp-d1', company: 'مؤسسة الرمال الذهبية للتوريدات (تجريبي)', name: 'سعد العتيبي', phone: '966500000811', cr: '1010000001', crExp: addDays(300), vat: '300000000000003', city: 'الرياض', no: 'SUP-01', kinds: ['sand', 'backfill', 'subbase'], prices: { sand: 42, backfill: 28, subbase: 52 }, crFile: '', verified: { by: 'زائر تجريبي', tm: nowIso(), cr: '1010000001' }, active: true },
+    { id: 'sp-d2', company: 'شركة الطرق المتحدة للأسفلت (تجريبي)', name: 'ماجد الحربي', phone: '966500000812', cr: '1010000002', crExp: addDays(20), vat: '', city: 'الرياض', no: 'SUP-02', kinds: ['asphalt', 'concrete'], prices: { asphalt: 255, concrete: 310 }, crFile: '', verified: null, active: true }];
   CUR = DB.users[0]; UI.view = 'dash'; UI.sel = 'E-07';
   audit(CUR.name, 'نجاح', 'دخول بالوضع التجريبي');
   requestService('E-07', 'gcb'); UI.view = 'dash'; render();
@@ -2154,6 +2158,7 @@ document.addEventListener('submit', (e) => { const form = e.target.closest('[dat
 document.addEventListener('change', (e) => {
   const el = e.target.closest('[data-change]'); if (!el) return; const k = el.dataset.change;
   if (k === 'fu-sel') { UI[el.dataset.k] = el.value; render(); return; }
+  if (k === 'calc') { const c = calcState(); const f = el.dataset.k; c[f] = el.type === 'checkbox' ? el.checked : f === 'jobId' ? el.value : Math.max(0, Math.min(f === 'L' ? 100000 : 20, +el.value || 0)); UI.calcAi = null; render(); return; }
   if (k === 'fu-route') { if (el.value) ACT['fl-rep-to']({ id: el.dataset.id, k: el.value }); return; }
   if (k === 'wa-mode') { WA_MODE = el.value === 'web' ? 'web' : 'app'; try { localStorage.setItem('maydan_wa', WA_MODE); } catch (err) { /* private mode */ } toast(WA_MODE === 'web' ? 'سيُفتح واتساب ويب على هذا الجهاز.' : 'سيُفتح تطبيق واتساب.'); render(); return; } const P = cfg().providers; const p = P && P.find((x) => x.id === el.dataset.id);
   if (k === 'emp-import' && el.files && el.files[0]) { if (!need('data')) return; const file = el.files[0]; el.value = ''; readSheetFile(file).then((rows) => { const r = importEmployees(rows); cfg().odoo.lastImport = nowIso(); audit(CUR.name, 'استيراد الموظفين', file.name + ': +' + r.added + ' / ' + r.updated); UI.empReport = 'استيراد ' + file.name + ': ' + r.total + ' سجل — أُضيف ' + r.added + '، حُدّث ' + r.updated + '. بلا رقم إقامة: ' + r.noIqama + '، بلا جوال: ' + r.noPhone + ' (الجوال مطلوب لإنشاء حساب دخول).'; UI.view = 'users'; UI.usersTab = 'emps'; save(); render(); }).catch((err) => toast('تعذّر قراءة الملف: ' + err.message, 'err')); return; }
@@ -2186,7 +2191,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT, CREWOPS_ACT, FOLLOWUP_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT, CREWOPS_ACT, FOLLOWUP_ACT, CLUSTER_ACT, SUPREG_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'top-q': 'topQ', 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; if (el.dataset.input === 'top-q') setTopQ(el.value); else UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs

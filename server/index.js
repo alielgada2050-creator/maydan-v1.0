@@ -109,6 +109,7 @@ function guardState(me, oldS, newS) {
   if (me.role === 'hr') { const free = new Set(['employees', 'docs', 'inbox', 'notifs', 'audit', 'version', 'v', 'lists', 'certTick', 'certSumTm', 'certsGen', 'certsImport', 'loanTick']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'الموارد البشرية تعدّل بطاقات الموظفين ومستنداتهم فقط.'); return; }
   guardJobs(me, oldS, newS); guardEmployees(me, oldS, newS);
   if (!['pm', 'eng'].includes(me.role) && J(oldS.suppliers) !== J(newS.suppliers)) E(403, 'سجل الموردين للمهندس المخوّل أو مدير المشروع.');
+  if (me.role !== 'pm' && J(oldS.matPrices) !== J(newS.matPrices)) E(403, 'أسعار المواد لمدير المشروع.');
   const pmScoped = me.role === 'pm' && ((me.scope || {}).offices || []).length + ((me.scope || {}).projects || []).length + ((me.scope || {}).crews || []).length > 0;
   if (me.role === 'pm' && !pmScoped) { if (J(oldS.settings) !== J(newS.settings)) E(403, 'تعديل الإعدادات لمدير المنصة فقط.'); return; }
   if (me.role === 'ops') { const free = new Set(['inbox', 'notifs', 'audit', 'version', 'v', 'certTick', 'certSumTm', 'loanTick']); for (const k of new Set(Object.keys(oldS).concat(Object.keys(newS)))) if (!free.has(k) && J(oldS[k]) !== J(newS[k])) E(403, 'مدير العمليات يرسل التنبيهات فقط ولا يعدّل البيانات.'); return; }

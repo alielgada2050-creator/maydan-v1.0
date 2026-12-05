@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ReBit8AkAMnwxnROsJUPBaD8y74ijZQ1eUeUTWq/4UI=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: blob: 'self' https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R5shdZSaXyL8jfoeu1KPetGT37ZuXwUn0QXyAeQOskM=' https://unpkg.com https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; font-src https://fonts.gstatic.com; img-src data: blob: 'self' https://unpkg.com https://*.tile.openstreetmap.org https://tile.googleapis.com https://maps.gstatic.com; connect-src https: http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0F172A"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex,nofollow">
@@ -623,7 +623,7 @@ html[data-theme=dark] .af-badge{background:#0C4A6E;color:#E0F2FE}html[data-theme
 .me-h{display:flex;gap:10px;align-items:center}.me-av{width:40px;height:40px;border-radius:12px;background:#F8FAFC;color:#0F172A;display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 auto}
 .me-t{display:grid;min-width:0}.me-t b{color:#fff;font-size:14.5px;overflow-wrap:anywhere}.me-t span{color:#CBD5E1;font-size:12.5px}.me-on{display:inline-flex;align-items:center;gap:6px;color:#86EFAC!important}.me-on i{width:8px;height:8px;border-radius:50%;background:#22C55E}
 .me-wa{display:grid;gap:4px;font-size:12px;color:#CBD5E1}.me-wa select{min-height:36px;border-radius:8px;border:1px solid #475569;background:#0B1220;color:#F8FAFC;padding:0 8px;font:inherit;font-size:13px}
-.me-out{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:10px;background:#F8FAFC;color:#0F172A;font-weight:700;font-size:13.5px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.me-out:hover{background:#fff}.me-out:active{transform:scale(.97)}.me-out:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px}
+.nav .me .me-out{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:10px;background:#F8FAFC;color:#0F172A;font-weight:700;font-size:13.5px;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.nav .me .me-out:hover{background:#fff}.nav .me .me-out:active{transform:scale(.97)}.me-out:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px}
 .cx{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
 .cx-b{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;transition:transform 160ms cubic-bezier(.23,1,.32,1)}.cx-b:active{transform:scale(.96)}.cx-b:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cx-b i{width:16px;height:16px;background:center/contain no-repeat}
@@ -656,6 +656,14 @@ html[data-theme=dark] .cc-ok{background:#052E16;color:#BBF7D0;border-color:#1665
 .pf-fa{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:520px){.pf-f{grid-template-columns:60px 1fr}.pf-fa{grid-column:1/-1;justify-content:flex-start}.pf-f .pf-th{width:60px;height:46px}}
 .pf-photo{position:relative}.pf-cam{position:absolute;inset-block-end:-6px;inset-inline-start:-6px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#0F172A;color:#fff;display:grid;place-items:center;cursor:pointer}.pf-cam:focus-visible{outline:2px solid #7DD3FC}
+/* v24 · supply calculator, supplier registry, cluster linking */
+.calc{display:grid;gap:12px}.seg{display:inline-flex;flex-wrap:wrap;gap:6px}.segb{all:unset;cursor:pointer;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:var(--card)}.segb[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc)}.segb:focus-visible{outline:2px solid var(--acc)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;align-items:end}.cfld{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--mut)}.cfld .in{font-size:16px}.ccheck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.cres{display:grid;gap:10px}.ckpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ckpi div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid}.ckpi span{font-size:12px;color:var(--mut)}.ckpi b{font-size:19px;font-variant-numeric:tabular-nums}@media (max-width:760px){.ckpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.suplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:10px}.supc{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;background:var(--card)}.supc.off{opacity:.6}.supc-n{font-size:15.5px;display:block}.supc small{color:var(--mut);font-size:12px}
+.supc-d{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:0}.supc-d dt{font-size:11.5px;color:var(--mut)}.supc-d dd{margin:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.clpairs{display:grid;gap:8px}.clp{list-style:none;margin:0;padding:0;display:grid;gap:6px}.clp li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;border-inline-start:4px solid #C2410C}.clp li>div{flex:1 1 260px;display:grid;min-width:0}.clp small{color:var(--mut);font-size:12px}.clp .clwhy{color:var(--acc);font-weight:600}
+.clb{margin:8px 0 2px;font-size:12.5px;font-weight:700;color:var(--acc)}.chip.sm{min-height:28px;padding:0 10px;font-size:12px}.chip.cl-dig{border-color:#F59E0B}.chip.cl-el{border-color:#2563EB}
 </style>
 </head>
 <body>
@@ -1166,7 +1174,7 @@ const ACT_RULES = {
   'eq-add': ['crewcfg', 1], 'eq-edit': ['edit', 1], 'move-crew': ['moveorg', 1], 'move-eq': ['move', 1], 'move-w': ['move', 1], 'move-dy': ['move', 1],
   'crew-hold': ['request', 1], 'crew-resume': ['request', 1], 'proj-add': ['org'], 'proj-edit': ['org'], 'person-edit': ['org'], 'assign-person': ['org'], 'br-add': ['org'],
   'task-add': ['tasks'], 'task-edit': ['tasks'], 'doc-del': ['permits'], 'emp-user': ['users'], 'maint-log': ['edit'], 'odo-update': ['edit'],
-  'fl-gate': ['permits'], 'fl-add': ['tasks'], 'fl-edit': ['tasks'], 'fl-coord': ['notify'], 'fl-cl-coord': ['notify'], 'fl-fwd': ['notify'], 'fl-ro': ['settings'], 'fl-rep-to': ['notify'], 'fl-folder': ['permits'], 'fl-qa': ['permits']
+  'fl-gate': ['permits'], 'fl-add': ['tasks'], 'fl-edit': ['tasks'], 'fl-coord': ['notify'], 'fl-cl-coord': ['notify'], 'cl-link': ['notify'], 'cl-unlink': ['notify'], 'cl-setkind': ['edit'], 'fl-fwd': ['notify'], 'fl-ro': ['settings'], 'fl-rep-to': ['notify'], 'fl-folder': ['permits'], 'fl-qa': ['permits']
 };
 
 function normName(n) { return String(n || '').replace(/^\s*م\s*[./]?\s*/, '').replace(/\s+/g, ' ').trim(); }
@@ -1433,7 +1441,7 @@ function flTick() {
     if (j.gate && j.gate.mode === 'override' && !j.gate.fileId && j.gate.due < td && j.alerts.gate !== td) { flNotify('gate', ['permits_sup', 'civil'], 'تأخر إرفاق الرخصة بعد تجاوز المهندس', flJobText(j) + '\nتجاوز بواسطة ' + j.gate.by + ' — كان الإرفاق مطلوباً قبل ' + j.gate.due, [j]); j.alerts.gate = td; n++; }
     if (j.pdc && j.stage === 'pdc' && daysTo(j.pdc.due) <= 10 && j.alerts.pdc !== td) { flNotify('permit', ['permits_sup', 'permits_eng'], 'مهلة الاستشاري (60 يوماً) تنتهي خلال ' + daysTo(j.pdc.due) + ' يوم', flJobText(j), [j]); j.alerts.pdc = td; n++; }
   });
-  n += fuTick();
+  n += fuTick(); n += clTick();
   n += certTick(); n += loanTick();
   if (n) save();
   return n;
@@ -1552,22 +1560,30 @@ function flDetail(j) {
 
 // ---------- cluster map ----------
 function flClusterList() {
-  const d = UI.flDay || 'week'; const off = UI.flOff || ''; const tm = addDays(1);
-  const J = flJobs().filter(jobInScope).filter((j) => flActive(j) && (!off || j.office === off) && (d === 'all' || (d === 'tomorrow' ? j.date === tm : daysTo(j.date) >= -1 && daysTo(j.date) <= 7)));
+  const d = UI.clDay || 'all'; const off = UI.flOff || ''; const tm = addDays(1); const kf = UI.clKind || '', wf = UI.clWo || '';
+  const J = flJobs().filter(jobInScope).filter((j) => flActive(j) && (!off || j.office === off) && (!kf || clKind(j) === kf) && (!wf || woCode(j) === wf)
+    && (d === 'all' || (d === 'tomorrow' ? j.date === tm : d === 'c21' ? Math.abs(daysTo(clDate(j) || today())) <= CL_WIN : daysTo(j.date) >= -1 && daysTo(j.date) <= 7))).map(clEnrich);
   return { J, C: flClusters(J, UI.flRad || cfg().flow.clusterKm) };
 }
 function viewCluster() {
-  const { J, C } = flClusterList(); const sv = flSavings(C); const rad = UI.flRad || cfg().flow.clusterKm; const d = UI.flDay || 'week';
+  const { J, C } = flClusterList(); const sv = flSavings(C); const rad = UI.flRad || cfg().flow.clusterKm; const d = UI.clDay || 'all'; const kf = UI.clKind || '', wf = UI.clWo || '';
+  const wos = [...new Set(flJobs().filter(flActive).map(woCode).filter(Boolean))].sort();
   return html`<div class="ph"><div><h1 style="font-size:28px">خريطة الكلاستر والنطاق الجغرافي</h1><p>تجميع المعاملات المتقاربة حسب المسافة والحي والمحطة والمخطط، لتنسيق السلامة والمعدات والمراقبين والسفلتة مرة واحدة. الإحداثيات في البيانات التجريبية تقريبية للعرض.</p></div></div>
   <div class="row"><div class="chips" role="group" aria-label="نطاق التجميع">${[1, 2, 5].map((r) => html`<button type="button" class="chip" data-act="fl-rad" data-k="${r}" aria-pressed="${rad === r}">${r} كم</button>`)}</div>
-    <div class="chips" role="group" aria-label="الفترة">${[['tomorrow', 'الغد'], ['week', 'هذا الأسبوع'], ['all', 'الكل']].map((x) => html`<button type="button" class="chip" data-act="fl-day" data-k="${x[0]}" aria-pressed="${d === x[0]}">${x[1]}</button>`)}</div>
+    <div class="chips" role="group" aria-label="الفترة">${[['tomorrow', 'الغد'], ['week', 'هذا الأسبوع'], ['c21', 'دورة 21 يوماً'], ['all', 'كل غير المنفذة']].map((x) => html`<button type="button" class="chip" data-act="cl-day" data-k="${x[0]}" aria-pressed="${d === x[0]}">${x[1]}</button>`)}</div>
+    <div class="chips" role="group" aria-label="نوع التنسيق"><button type="button" class="chip" data-act="cl-kind" data-k="" aria-pressed="${!kf}">الحفر والكهرباء</button>${Object.entries(CL_KIND).map(([k, t]) => html`<button type="button" class="chip" data-act="cl-kind" data-k="${k}" aria-pressed="${kf === k}">${t}</button>`)}</div>
+    <div class="chips" role="group" aria-label="نوع أمر العمل"><button type="button" class="chip" data-act="cl-wo" data-k="" aria-pressed="${!wf}">كل أوامر العمل</button>${wos.map((w) => html`<button type="button" class="chip" data-act="cl-wo" data-k="${w}" aria-pressed="${wf === w}">${w}</button>`)}</div>
     <div class="chips" role="group" aria-label="المكتب"><button type="button" class="chip" data-act="fl-off" data-k="" aria-pressed="${!UI.flOff}">كل المكاتب</button>${DB.lists.offices.map((o) => html`<button type="button" class="chip" data-act="fl-off" data-k="${o}" aria-pressed="${UI.flOff === o}">${o}</button>`)}</div></div>
   <div class="flkpi"><div class="flk"><span>معاملات في الفترة</span><b>${J.length}</b></div><div class="flk"><span>كلاسترات</span><b>${C.length}</b></div><div class="flk"><span>كلاسترات متعددة</span><b class="t-warn">${C.filter((c) => c.jobs.length > 1).length}</b></div><div class="flk"><span>زيارات يمكن توفيرها</span><b class="t-ok">${sv.trips}</b></div><div class="flk"><span>وفر تقديري</span><b class="t-ok">${sv.sar.toLocaleString('en')} ر.س</b></div></div>
+  ${clPanel(flJobs().filter(jobInScope).filter((j) => flActive(j) && (!kf || clKind(j) === kf) && (!wf || woCode(j) === wf)))}
   <div class="clwrap"><div class="card" style="padding:0;overflow:hidden"><div id="cmap" class="cmap" role="region" aria-label="خريطة الكلاستر"></div>
     <div class="row" style="padding:10px 14px;font-size:12px;gap:12px">${FL_FULL.filter((s) => s !== 'closed').map((s) => html`<span class="row" style="gap:4px"><i class="dot" style="background:${FL_COLORS[s]}"></i>${FL_STAGES[s][0]}</span>`)}</div></div>
     <div class="cllist">${C.map((c, i) => html`<article class="card clcard ${c.jobs.length > 1 ? 'multi' : ''}"><div class="row between"><b>كلاستر ${i + 1} — ${c.district}</b><span class="pill ${c.jobs.length > 1 ? 'warn' : 'mutp'}">${c.jobs.length} معاملة</span></div>
       <span class="t-mut" style="font-size:12px">${c.offices.join('، ')} · ${c.meters} م حفر · نصف قطر ${c.rad.toFixed(1)} كم</span>
-      <ul class="nb">${c.jobs.map((j) => html`<li><button type="button" class="lnk" data-act="fl-open" data-id="${j.id}">${j.baseNo || j.id} — ${j.kind}</button><span class="t-mut">${j.date} · ${FL_STAGES[j.stage][0]}</span></li>`)}</ul>
+      ${clBatches(c.jobs).map((b, bi, all) => html`${all.length > 1 || c.jobs.length > 1 ? html`<p class="clb">الدفعة ${bi + 1}: ${b.from || '—'} ← ${b.to || '—'} · ${b.jobs.length} معاملة${b.exp ? ' · أقرب انتهاء رخصة ' + b.exp : ''}</p>` : ''}
+      <ul class="nb">${b.jobs.map((j) => html`<li><button type="button" class="lnk" data-act="fl-open" data-id="${j.id}">${j.baseNo || clRef(j)}${j.baseNo && woCode(j) ? " (" + woCode(j) + ")" : ""} — ${j.kind}</button><span class="t-mut">${clDate(j)} · ${FL_STAGES[j.stage] ? FL_STAGES[j.stage][0] : j.stage}${[j.plan ? 'مخطط ' + j.plan : '', j.station ? 'محطة ' + j.station : '', j.plot ? 'قطعة ' + j.plot : ''].filter(Boolean).map((x) => ' · ' + x).join('')}</span>
+        <span class="row" style="gap:4px"><button type="button" class="chip sm ${clKind(j) === 'dig' ? 'cl-dig' : 'cl-el'}" data-act="cl-setkind" data-id="${j.id}" title="تبديل نوع التنسيق">${CL_KIND[clKind(j)]}</button>${j.link ? html`<span class="pill ok">مرتبطة</span>` : ''}</span></li>`)}</ul>
+      ${b.jobs.length > 1 && can('notify') && b.jobs.some((j) => !j.link || j.link !== b.jobs[0].link) ? html`<button class="btn sm" type="button" data-act="cl-link" data-ids="${b.jobs.map((j) => j.id).join(',')}">ربط الدفعة ${bi + 1} وتنفيذها معاً</button>` : ''}`)}
       ${c.jobs.length > 1 && can('notify') ? html`<button class="btn sm pri" type="button" data-act="fl-cl-coord" data-i="${i}">إرسال تنسيق موحّد للمهندسين</button>` : ''}</article>`)}${C.length ? '' : html`<p class="t-mut">لا توجد معاملات في هذه الفترة.</p>`}</div></div>
   <div class="card"><div class="row between"><h2 style="font-size:17px">التحليل الذكي للتنسيق</h2><button class="btn pri" type="button" data-act="fl-ai" ${UI.flAi && UI.flAi.busy ? new Safe('disabled') : ''}>${UI.flAi && UI.flAi.busy ? 'جارٍ التحليل…' : 'حلّل خطة الأسبوع'}</button></div>
     ${UI.flAi && UI.flAi.text ? html`<div class="aiout">${UI.flAi.text}</div><p class="t-mut" style="font-size:12px">المصدر: ${UI.flAi.via}</p>` : html`<p class="t-mut">يقترح ترتيب التنفيذ لكل كلاستر، وتوحيد توريد السلامة والإنارة، وتسلسل الكهرباء ثم السفلتة قبل انتهاء الرخص. يعمل بمزودي الذكاء الاصطناعي المجانيين (OpenRouter وGroq وGemini) أو بتحليل محلي.</p>`}</div>`;
@@ -1656,7 +1672,7 @@ async function flThumbs() {
 // ---------- render hooks ----------
 function flBeforeRender() { if (CMAP) { CMAP.remove(); CMAP = null; } }
 function flAfterRender() {
-  if (CUR && FL_TICKED !== today() && DB.roster) { FL_TICKED = today(); if (flTick()) setTimeout(render, 0); }
+  if (CUR && !['hr', 'ops', 'viewer'].includes(CUR.role) && FL_TICKED !== today() && DB.roster) { FL_TICKED = today(); if (flTick()) setTimeout(render, 0); }
   if (UI.view === 'cluster') flMountCluster();
   if (UI.view === 'cards') flThumbs();
 }
@@ -1738,7 +1754,7 @@ const FL_ACT = {
   'fl-open': (d) => { UI.flSel = d.id; if (UI.view !== 'cluster') UI.view = 'flow'; render(); const el = $('.fldetail'); if (el && UI.view === 'flow') el.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
   'fl-goto': (d) => { UI.view = 'flow'; UI.flSel = d.id; render(); },
   'fl-close-detail': () => { UI.flSel = null; render(); },
-  'fl-off': (d) => { UI.flOff = d.k; render(); }, 'fl-rad': (d) => { UI.flRad = +d.k; render(); }, 'fl-day': (d) => { UI.flDay = d.k; render(); },
+  'fl-off': (d) => { UI.flOff = d.k; render(); }, 'fl-rad': (d) => { UI.flRad = +d.k; render(); }, 'fl-day': (d) => { UI.flDay = d.k; render(); }, 'cl-day': (d) => { UI.clDay = d.k; render(); },
   'in-role': (d) => { UI.inRole = d.k; render(); }, 'in-st': (d) => { UI.inSt = d.k; render(); }, 'rep-k': (d) => { UI.repK = d.k; render(); },
   'fl-coord': (d) => { const j = DB.jobs.find((x) => x.id === d.id); if (!j || !need('notify')) return; const n = flCoordinate(j, 'manual'); save(); toast('أُرسل تنبيه التنسيق لقسم الرخص' + (n ? ' والمهندسين (' + n + ' معاملات قريبة)' : '') + '.'); render(); },
   'fl-adv': (d) => {
@@ -2843,7 +2859,7 @@ const SUPPLY = {
   waste: ['إزالة مخلفات', 'م³', 'نقل ناتج الحفر والمخلفات']
 };
 const SUP_ST = { req: ['بانتظار الاعتماد', 'warn'], ok: ['معتمد — بانتظار المورد', 'info'], ord: ['مُسند للمورد', 'info'], del: ['تم التوريد — بانتظار المطابقة', 'warn'], done: ['مطابق ومغلق', 'ok'], rej: ['مرفوض', 'bad'] };
-const QTY_DEF = { width: 0.6, depth: 1.0, sandT: 0.3, concT: 0.1, subT: 0.2, overlap: 0.3, asphT: 0.07, density: 2.35, swell: 1.25, tol: 10 };
+const QTY_DEF = { width: 0.6, depth: 1.0, openW: 1.5, openD: 1.5, sandT: 0.3, concT: 0.1, subT: 0.2, overlap: 0.3, asphT: 0.07, density: 2.35, swell: 1.25, comp: 1.15, tol: 10 };
 const qcfg = () => Object.assign({}, QTY_DEF, (cfg().qty || {}));
 const r2 = (x) => Math.round(x * 100) / 100;
 function qtyEstimate(j) {
@@ -2938,28 +2954,24 @@ const SUPPLY_ACT = {
       if (over) notifyAdmins('فرق كمية توريد — ' + jobRef(j), SUPPLY[s.kind][0] + ': ' + s.dq + ' مقابل ' + base + ' (' + dv + '%)');
       if (j.flow) flLog(j, j.stage, 'استلام ' + SUPPLY[s.kind][0] + ' ' + s.dq + ' ' + SUPPLY[s.kind][1]); audit(CUR.name, 'استلام توريد مع إيصال', SUPPLY[s.kind][0] + ' · ' + jobRef(j)); }, { ok: 'تأكيد الاستلام' }); },
   'sup-close': (d) => { const j = DB.jobs.find((x) => x.id === d.id); const s = j && supById(j, d.k); if (!s || !canApproveSupply(j)) return; s.st = 'done'; s.closeBy = { by: CUR.name, tm: nowIso() }; audit(CUR.name, 'مطابقة توريد', SUPPLY[s.kind][0] + ' · ' + jobRef(j)); save(); render(); },
-  'supl-add': () => { if (!CUR || !['admin', 'pm'].includes(CUR.role)) return toast('سجل الموردين لمدير المشروع أو مدير المنصة.', 'err');
-    openForm('مورد جديد', [{ k: 'name', label: 'اسم المورد' }, { k: 'no', label: 'رقم المورد', ltr: true }, { k: 'phone', label: 'الجوال', ltr: true }, { k: 'kinds', label: 'المواد التي يوردها', type: 'checks', opts: Object.keys(SUPPLY).map((k) => [k, SUPPLY[k][0]]), val: [] }], (v) => {
-      if (String(v.name || '').trim().length < 2) return 'اكتب اسم المورد.'; if (!/^[A-Za-z0-9\-]{1,20}$/.test(String(v.no || '').trim())) return 'أدخل رقم المورد (حروف لاتينية وأرقام).'; if (v.phone && !/^\+?\d{9,15}$/.test(v.phone.trim())) return 'رقم الجوال غير صالح.';
-      DB.suppliers = DB.suppliers || []; if (DB.suppliers.some((x) => x.no === v.no.trim())) return 'رقم المورد مسجل مسبقاً.'; DB.suppliers.push({ id: uid('sp'), name: v.name.trim().slice(0, 80), no: v.no.trim(), phone: String(v.phone || '').replace(/\D/g, ''), kinds: v.kinds || [] }); audit(CUR.name, 'إضافة مورد', v.name.trim()); }); },
   'qty-cfg': () => { if (!need('settings')) return; const Q = qcfg();
-    openForm('معاملات حساب الكميات', [['width', 'عرض الحفرية الافتراضي (م)'], ['depth', 'العمق الافتراضي (م)'], ['sandT', 'سماكة الرمل حول الكابل (م)'], ['concT', 'سماكة بلاطات الخرسانة (م)'], ['subT', 'سماكة الصبيز (م)'], ['overlap', 'زيادة القص لكل جانب في السفلتة (م)'], ['asphT', 'سماكة الأسفلت (م)'], ['density', 'كثافة الأسفلت (طن/م³)'], ['swell', 'معامل انتفاش ناتج الحفر'], ['tol', 'حد تفاوت الكميات المسموح (%)']].map((x) => ({ k: x[0], label: x[1], type: 'number', val: Q[x[0]], ltr: true })), (v) => {
+    openForm('معاملات حساب الكميات', [['width', 'عرض الحفرية الافتراضي (م)'], ['depth', 'العمق الافتراضي (م)'], ['sandT', 'سماكة الرمل حول الكابل (م)'], ['concT', 'سماكة بلاطات الخرسانة (م)'], ['subT', 'سماكة الصبيز (م)'], ['overlap', 'زيادة القص لكل جانب في السفلتة (م)'], ['asphT', 'سماكة الأسفلت (م)'], ['density', 'كثافة الأسفلت (طن/م³)'], ['swell', 'معامل انتفاش ناتج الحفر'], ['openW', 'عرض الحفر المفتوح الافتراضي (م)'], ['openD', 'عمق الحفر المفتوح الافتراضي (م)'], ['comp', 'معامل الدمك للدفان والرمل والصبيز'], ['tol', 'حد تفاوت الكميات المسموح (%)']].map((x) => ({ k: x[0], label: x[1], type: 'number', val: Q[x[0]], ltr: true })), (v) => {
       const o = {}; for (const k of Object.keys(QTY_DEF)) { const n = +v[k]; if (!(n >= 0) || n > 100) return 'قيمة غير صالحة: ' + k; o[k] = n; } cfg().qty = o; audit(CUR.name, 'تعديل معاملات الكميات', JSON.stringify(o)); }, { ok: 'حفظ', note: 'القيم الافتراضية تقريبية — طابقها مع جداول الكميات في العقد الموحد قبل الاعتماد.' }); }
 };
 
 // ---------- supply view ----------
 function viewSupply() {
-  const J = jobsV(); const rows = J.flatMap((j) => supList(j).map((s) => ({ j, s }))); const tab = UI.supTab || 'req';
+  const J = jobsV(); const rows = J.flatMap((j) => supList(j).map((s) => ({ j, s }))); const tab = UI.supTab || (rows.some((r) => r.s.st === 'req') ? 'req' : 'calc');
   const flt = { req: (r) => r.s.st === 'req', run: (r) => ['ok', 'ord', 'del'].includes(r.s.st), all: () => true };
   const L = rows.filter(flt[tab] || flt.all).sort((a, b) => String(b.s.tm).localeCompare(a.s.tm));
   const over = rows.filter((r) => r.s.dq && Math.abs(((r.s.dq - (r.s.est || r.s.qty)) / ((r.s.est || r.s.qty) || 1)) * 100) > qcfg().tol);
   const asph = J.filter((j) => j.flow).map((j) => ({ j, e: qtyEstimate(j) })).filter((x) => x.e);
   const tot = (k) => r2(asph.reduce((a, x) => a + x.e[k], 0));
   return html`<div class="ph"><div><h1 style="font-size:28px">التوريد والمواد</h1><p>طلبات السلامة والإنارة والدفان والرمل والصبيز والخرسانة والأسفلت وإزالة المخلفات — من طلب المراقب إلى اعتماد المهندس ومدير المشروع، وإسناد المورد، وإيصال الموقع، ومطابقة الكمية مع المحسوب من طول الحفر.</p></div>
-    <div class="row">${CUR && ['admin', 'pm'].includes(CUR.role) ? html`<button class="btn" type="button" data-act="supl-add">+ مورد</button>` : ''}${can('settings') ? html`<button class="btn" type="button" data-act="qty-cfg">معاملات الحساب</button>` : ''}</div></div>
+    <div class="row">${canSupl() ? html`<button class="btn" type="button" data-act="supl-edit" data-id="">+ مورد جديد</button>` : ''}${can('settings') ? html`<button class="btn" type="button" data-act="qty-cfg">معاملات الحساب</button>` : ''}</div></div>
   <div class="flkpi"><div class="flk"><span>بانتظار الاعتماد</span><b class="t-warn">${rows.filter(flt.req).length}</b></div><div class="flk"><span>قيد التوريد</span><b>${rows.filter(flt.run).length}</b></div><div class="flk"><span>فروق كميات</span><b class="t-bad">${over.length}</b></div><div class="flk"><span>أسفلت محسوب</span><b>${tot('asphalt')} طن</b></div><div class="flk"><span>دفان محسوب</span><b>${tot('backfill')} م³</b></div></div>
-  <div class="tabs" role="tablist">${[['req', 'بانتظار الاعتماد'], ['run', 'قيد التوريد'], ['all', 'كل الطلبات'], ['qty', 'كميات المعاملات'], ['sup', 'الموردون']].map((t) => html`<button type="button" role="tab" aria-selected="${tab === t[0]}" data-act="sup-tab" data-k="${t[0]}">${t[1]}</button>`)}</div>
-  ${tab === 'sup' ? html`<div class="card">${(DB.suppliers || []).length ? html`<div class="tblw"><table><thead><tr><th>رقم المورد</th><th>المورد</th><th>المواد</th><th>الطلبات</th></tr></thead><tbody>${(DB.suppliers || []).map((x) => html`<tr><td class="ltr"><b>${x.no}</b></td><td>${x.name}</td><td>${(x.kinds || []).map((k) => SUPPLY[k] ? SUPPLY[k][0] : k).join('، ') || '—'}</td><td>${rows.filter((r) => r.s.supplier && r.s.supplier.id === x.id).length}</td></tr>`)}</tbody></table></div>` : html`<p class="empty">لا موردين مسجلين بعد.</p>`}</div>`
+  <div class="tabs" role="tablist">${[['calc', 'حاسبة الكميات والتكلفة'], ['req', 'بانتظار الاعتماد'], ['run', 'قيد التوريد'], ['all', 'كل الطلبات'], ['qty', 'كميات المعاملات'], ['mat', 'المواد والأسعار'], ['sup', 'الموردون']].map((t) => html`<button type="button" role="tab" aria-selected="${tab === t[0]}" data-act="sup-tab" data-k="${t[0]}">${t[1]}</button>`)}</div>
+  ${tab === 'sup' ? supplierTab() : tab === 'mat' ? materialsTab() : tab === 'calc' ? calcTab() : tab === 'supOLD' ? html`<div class="card">${(DB.suppliers || []).length ? html`<div class="tblw"><table><thead><tr><th>رقم المورد</th><th>المورد</th><th>المواد</th><th>الطلبات</th></tr></thead><tbody>${(DB.suppliers || []).map((x) => html`<tr><td class="ltr"><b>${x.no}</b></td><td>${x.name}</td><td>${(x.kinds || []).map((k) => SUPPLY[k] ? SUPPLY[k][0] : k).join('، ') || '—'}</td><td>${rows.filter((r) => r.s.supplier && r.s.supplier.id === x.id).length}</td></tr>`)}</tbody></table></div>` : html`<p class="empty">لا موردين مسجلين بعد.</p>`}</div>`
   : tab === 'qty' ? html`<div class="card"><div class="tblw"><table class="qtbl"><thead><tr><th>المعاملة</th><th>الفرقة</th><th>الطول م</th><th>دفان م³</th><th>رمل م³</th><th>صبيز م³</th><th>خرسانة م³</th><th>أسفلت طن</th><th>مخلفات م³</th></tr></thead><tbody>${asph.map((x) => html`<tr><td><button type="button" class="lnk" data-act="fl-goto" data-id="${x.j.id}">${x.j.uid || x.j.baseNo}</button></td><td>${x.j.crewId || '—'}</td><td class="ltr">${x.e.L}</td>${['backfill', 'sand', 'subbase', 'concrete', 'asphalt', 'waste'].map((k) => { const t = supTotals(x.j, k); return html`<td class="ltr">${x.e[k]}${t.del ? html`<div class="t-mut" style="font-size:11px">وُرِّد ${t.del}</div>` : ''}</td>`; })}</tr>`)}
       <tr class="tot"><td colspan="2"><b>الإجمالي</b></td><td class="ltr"><b>${tot('L')}</b></td>${['backfill', 'sand', 'subbase', 'concrete', 'asphalt', 'waste'].map((k) => html`<td class="ltr"><b>${tot(k)}</b></td>`)}</tr></tbody></table></div>
       <p class="t-mut" style="font-size:12px">تُحسب تلقائياً من طول الحفر وعرضه وعمقه في بيانات كل معاملة. كمية الأسفلت = الطول × (العرض + زيادة القص للجانبين) × السماكة × الكثافة. راجع المعاملات من «معاملات الحساب» لتطابق العقد الموحد.</p></div>`
@@ -3479,6 +3491,212 @@ const FOLLOWUP_ACT = {
     download(toXlsx(rows, 'البلاغات'), nm + '.xlsx');
   },
 };
+
+// ---- module: 87-cluster.js ----
+// ================= 87 · cluster linking: one visit per site — 21-day batches, re-survey alerts, excavation vs electrical =================
+// Work orders 802 (LV network extension), 804 (MV substation), 402 / 360 need excavation; 801 (meters), 334 (automation)
+// and faults are electrical. Every transaction can be switched between «حفر» and «كهرباء» for coordination.
+// Linking key (any one is enough): same plan number, same station, same plot in the same plan, or within CL_NEAR km.
+// Only transactions that are not dug yet are linked. Alerts fire once per pair.
+const CL_DIG = ['802', '804', '402', '360'], CL_ELEC = ['801', '334'];
+const CL_PRE = ['survey', 'svnote', 'permit', 'plan', 'gate', 'safety'];
+const CL_KIND = { dig: 'حفريات', elec: 'كهرباء وعدادات' };
+const CL_WIN = 21; const CL_NEAR = 0.35;
+const woCode = (j) => (String(j.woType || '').match(/\d{3}/) || String(j.cert || '').match(/-(\d{3})\b/) || [])[1] || (String(j.woType || '').match(/\d{3}/) || [''])[0];
+function clKind(j) {
+  if (j.coordKind) return j.coordKind; const c = woCode(j); if (CL_DIG.includes(c)) return 'dig'; if (CL_ELEC.includes(c)) return 'elec';
+  return j.workType === 'excav' || /حفر|حفرية|تمديد|كابل/.test((j.kind || '') + (j.title || '')) ? 'dig' : /عداد|كهرب|عطل|اتمتة|أتمتة/.test((j.kind || '') + (j.woType || '')) ? 'elec' : 'dig';
+}
+// plan / station / plot numbers written in the Odoo notes are read into the transaction (Arabic or Latin digits)
+const CL_RX = { plan: /مخطط\s*(?:رقم)?\s*[:\-#]?\s*([0-9][0-9\/\-]{1,12})/, station: /(?:محط[ةه]|ميني\s*بيلر|S\/S|RMU)\s*(?:رقم)?\s*[:\-#]?\s*([A-Za-z]{0,3}[\-\s]?[0-9]{2,8})/i, plot: /قطع[ةه]\s*(?:رقم)?\s*[:\-#]?\s*([0-9]{1,6})/ };
+const CL_DONE = new WeakMap();
+function clEnrich(j) {
+  const t = [j.title, j.kind, j.site].concat(Object.values(j.notes || {}), (j.log || []).map((l) => l.note)).filter(Boolean).join(' \n ').replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  if (CL_DONE.get(j) === t.length) return j; CL_DONE.set(j, t.length);
+  Object.keys(CL_RX).forEach((k) => { if (!j[k]) { const m = t.match(CL_RX[k]); if (m) j[k] = m[1].replace(/\s+/g, '').slice(0, 20); } }); return j;
+}
+const clDate = (j) => j.surveyAt || j.date || j.planned || '';
+const clPre = (j) => CL_PRE.includes(j.stage);
+function clWhy(a, b) {
+  const w = []; if (a.plan && a.plan === b.plan) w.push('نفس المخطط ' + a.plan); if (a.station && a.station === b.station) w.push('نفس المحطة ' + a.station); if (a.plot && a.plot === b.plot && a.plan === b.plan) w.push('نفس القطعة ' + a.plot);
+  if (flHasXY(a) && flHasXY(b)) { const d = km(a, b); if (d <= CL_NEAR) w.push('على بُعد ' + Math.round(d * 1000) + ' م'); } return w;
+}
+// pairs of not-yet-dug transactions of the same coordination kind that should be executed in one visit
+function clPairs(list) {
+  const L = list.filter((j) => clPre(j)).map(clEnrich); const out = [];
+  for (let i = 0; i < L.length; i++) for (let k = i + 1; k < L.length; k++) {
+    const a = L[i], b = L[k]; if (clKind(a) !== clKind(b) || (a.link && a.link === b.link)) continue; const why = clWhy(a, b); if (!why.length) continue;
+    const [x, y] = clDate(a) <= clDate(b) ? [a, b] : [b, a]; const gap = clDate(x) && clDate(y) ? Math.abs(daysTo(clDate(y)) - daysTo(clDate(x))) : 0;
+    out.push({ key: [x.id, y.id].sort().join('|'), first: x, second: y, why, gap, kind: clKind(x) });
+  }
+  return out.sort((p, q) => q.gap - p.gap);
+}
+function clTick() {
+  DB.clPairs = DB.clPairs || {}; let n = 0;
+  clPairs(flJobs().filter(flActive)).forEach((p) => {
+    if (DB.clPairs[p.key]) return; DB.clPairs[p.key] = today(); n++;
+    flNotify('coord', ['permits_eng', p.kind === 'dig' ? 'civil' : 'elec'], 'معاملة تمت معاينتها سابقاً في نفس الموقع — نسّق لتنفيذهما معاً', clPairText(p), [p.first, p.second], { prio: 1 });
+  });
+  return n;
+}
+const clRef = (j) => (j.uid || j.txNo || j.baseNo || j.id) + (woCode(j) ? ' (' + woCode(j) + ')' : '');
+function clPairText(p) { return '• ' + clRef(p.first) + ' — معاينة ' + (clDate(p.first) || '—') + ' · ' + (p.first.district || '') + '\n• ' + clRef(p.second) + ' — معاينة ' + (clDate(p.second) || '—') + '\nالسبب: ' + p.why.join('، ') + (p.gap ? '\nالفارق بين المعاينتين ' + p.gap + ' يوماً' : '') + '\nاربطهما ونفّذهما في زيارة واحدة بدل الحفر مرتين.'; }
+// a cluster's transactions split into 21-day batches by survey date
+function clBatches(jobs) {
+  const S = jobs.slice().sort((a, b) => String(clDate(a)).localeCompare(String(clDate(b)))); const B = [];
+  S.forEach((j) => { const d = clDate(j); const cur = B[B.length - 1]; if (cur && d && cur.from && daysTo(d) - daysTo(cur.from) < CL_WIN) cur.jobs.push(j); else B.push({ from: d, jobs: [j] }); });
+  return B.map((b) => ({ ...b, to: b.from ? addDays(CL_WIN - 1, b.from) : '', exp: b.jobs.map((j) => j.permitExp).filter(Boolean).sort()[0] || '' }));
+}
+function clPanel(list) {
+  const P = clPairs(list); if (!P.length) return html`<div class="card"><h2 style="font-size:17px;margin:0">تأصيل المعاملات</h2><p class="t-mut" style="margin:4px 0 0">لا توجد معاملات متكررة في نفس الموقع بانتظار الحفر.</p></div>`;
+  return html`<div class="card clpairs"><div class="row between"><div><h2 style="font-size:17px;margin:0">تأصيل المعاملات — ${P.length} زوج في نفس الموقع</h2><p class="t-mut" style="margin:2px 0 0;font-size:12.5px">معاملات لم تُحفر بعد وتمت معاينتها في نفس المخطط أو المحطة أو القطعة أو على بُعد أقل من ${CL_NEAR * 1000} م — اربطها لتنفيذها في زيارة واحدة.</p></div>${UI.clAi && UI.clAi.busy ? html`<span class="t-mut">جارٍ البحث الذكي…</span>` : html`<button class="btn sm" type="button" data-act="cl-ai">بحث ذكي في الملاحظات</button>`}</div>
+    ${UI.clAi && UI.clAi.text ? html`<div class="aiout">${UI.clAi.text}</div><p class="t-mut" style="font-size:12px">المصدر: ${UI.clAi.via}</p>` : ''}
+    <ul class="clp">${P.slice(0, 30).map((p) => html`<li><span class="pill ${p.kind === 'dig' ? 'warn' : 'info'}">${CL_KIND[p.kind]}</span><div><b>${clRef(p.first)} ↔ ${clRef(p.second)}</b><small>${p.first.district || ''} · معاينة ${clDate(p.first) || '—'} و${clDate(p.second) || '—'}${p.gap ? ' (فارق ' + p.gap + ' يوم)' : ''}</small><small class="clwhy">${p.why.join(' · ')}</small></div>
+      <span class="row" style="gap:4px">${can('notify') ? html`<button class="btn sm pri" type="button" data-act="cl-link" data-ids="${p.first.id + ',' + p.second.id}">ربط وتنفيذ معاً</button>` : ''}<button class="btn sm ghost" type="button" data-act="fl-open" data-id="${p.first.id}">فتح</button></span></li>`)}</ul></div>`;
+}
+async function clAi() {
+  const L = flJobs().filter(flActive).filter(clPre).map(clEnrich).slice(0, 150); UI.clAi = { busy: true }; render();
+  const data = L.map((j) => ({ id: clRef(j), wo: woCode(j), kind: CL_KIND[clKind(j)], district: j.district, plan: j.plan || '', station: j.station || '', plot: j.plot || '', survey: clDate(j), lat: j.lat ? +(+j.lat).toFixed(4) : null, lng: j.lng ? +(+j.lng).toFixed(4) : null, notes: Object.values(j.notes || {}).filter(Boolean).join(' | ').slice(0, 160) }));
+  const sys = 'أنت منسق معاملات لمقاول كهرباء في الرياض. من القائمة، استخرج أزواجاً أو مجموعات من المعاملات التي يبدو أنها في نفس الموقع (نفس المخطط أو المحطة المجاورة أو رقم القطعة أو نفس الشارع في الملاحظات أو إحداثيات متقاربة جداً) ولم تُحفر بعد، لتنفيذها في زيارة واحدة. اكتب بالعربية نقاطاً قصيرة: المعاملات، سبب الربط، والإجراء. لا تختلق أرقاماً.';
+  const a = await aiChat([{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify(data).slice(0, 18000) }]);
+  const P = clPairs(L); UI.clAi = a ? { text: a.text.slice(0, 5000), via: a.via } : { text: P.length ? P.slice(0, 12).map((p) => '• ' + clRef(p.first) + ' مع ' + clRef(p.second) + ': ' + p.why.join('، ')).join('\n') : 'لم يُعثر على معاملات متكررة.', via: 'مطابقة محلية لأرقام المخطط والمحطة والقطعة والمسافة (لا يوجد مزود ذكاء اصطناعي مضبوط)' };
+  if (a) audit(CUR.name, 'بحث ذكي للتأصيل', a.via); render();
+}
+const CLUSTER_ACT = {
+  'cl-kind': (d) => { UI.clKind = d.k; render(); }, 'cl-wo': (d) => { UI.clWo = d.k; render(); },
+  'cl-ai': () => clAi(),
+  'cl-link': (d) => {
+    if (!need('notify')) return; const J = String(d.ids || '').split(',').map((id) => DB.jobs.find((j) => j.id === id)).filter(Boolean); if (J.length < 2) return;
+    const crews = crewAssignOpts('— بدون تغيير —'); const date = J.map((j) => j.date).filter(Boolean).sort().pop() || today();
+    openForm('ربط ' + J.length + ' معاملات للتنفيذ في زيارة واحدة', [{ k: 'date', label: 'موعد التنفيذ الموحّد', type: 'date', val: date < today() ? today() : date }, { k: 'crewId', label: 'الفرقة المنفذة للجميع', type: 'select', opts: crews, val: J[0].crewId || '', wide: true }, { k: 'note', label: 'ملاحظة التنسيق', type: 'textarea' }], (v) => {
+      if (!validDate(v.date)) return 'تاريخ غير صالح.'; const g = J.find((j) => j.link) ? J.find((j) => j.link).link : uid('lk');
+      J.forEach((j) => { j.link = g; j.date = v.date; if (v.crewId) j.crewId = v.crewId; flLog(j, j.stage, 'رُبطت للتنفيذ مع ' + J.filter((x) => x !== j).map(clRef).join('، ') + (v.note ? ' — ' + String(v.note).trim().slice(0, 200) : '')); jobTouch(j); });
+      flNotify('coord', ['permits_eng', 'civil', 'elec'], 'تنفيذ موحّد ' + v.date + ': ' + J.map(clRef).join(' + '), J.map((j) => '• ' + clRef(j) + ' — ' + (j.district || '')).join('\n') + (v.note ? '\n' + v.note : ''), J, { prio: 1 });
+      audit(CUR.name, 'ربط معاملات', J.map(clRef).join(' + ')); toast('رُبطت ' + J.length + ' معاملات للتنفيذ في ' + v.date + '.');
+    }, { ok: 'ربط' });
+  },
+  'cl-unlink': (d) => { const j = DB.jobs.find((x) => x.id === d.id); if (!j || !need('notify')) return; delete j.link; flLog(j, j.stage, 'فك ربط التنفيذ الموحّد'); save(); render(); },
+  'cl-setkind': (d) => { const j = DB.jobs.find((x) => x.id === d.id); if (!j || !jobCanEdit(j)) return; j.coordKind = clKind(j) === 'dig' ? 'elec' : 'dig'; flLog(j, j.stage, 'نوع التنسيق: ' + CL_KIND[j.coordKind]); save(); render(); },
+};
+
+// ---- module: 88-supply-reg.js ----
+// ================= 88 · supplier registry (company, commercial registration, VAT), materials & prices, excavation calculator =================
+// Supplier credibility: a 10-digit commercial registration (CR) that has not expired, a copy of the CR on file and a manual check
+// by the PM/admin → «موثوق». A 15-digit VAT number (starts and ends with 3) is recorded when given.
+// Calculator: open cut (حفر مفتوح) or trench (شق / ترنش) → excavation, sand, backfill, subbase, concrete, asphalt and spoil removal,
+// priced with the cheapest active supplier (or the default price) — approximate, to make ordering quick; the contract tables decide.
+const canSupl = () => !!CUR && ['admin', 'pm'].includes(CUR.role);
+const CR_RX = /^[1-7]\d{9}$/, VAT_RX = /^3\d{13}3$/;
+function suplTrust(x) {
+  const crOk = CR_RX.test(x.cr || ''); const exp = x.crExp ? daysTo(x.crExp) : null;
+  if (!crOk) return { lvl: 'bad', t: 'بدون سجل تجاري' }; if (exp !== null && exp < 0) return { lvl: 'bad', t: 'السجل منتهٍ' };
+  if (x.verified && x.crFile) return exp !== null && exp <= 30 ? { lvl: 'warn', t: 'موثوق — السجل ينتهي خلال ' + exp + ' يوم' } : { lvl: 'ok', t: 'موثوق' };
+  return { lvl: 'warn', t: x.crFile ? 'بانتظار التحقق' : 'يحتاج صورة السجل والتحقق' };
+}
+const suplActive = () => (DB.suppliers || []).filter((x) => x.active !== false);
+const matPrice = (k) => +((DB.matPrices || {})[k]) || 0; // in the data (not settings) so the PM can maintain it
+function bestOffer(k) {
+  const L = suplActive().filter((x) => (!x.kinds || !x.kinds.length || x.kinds.includes(k)) && x.prices && +x.prices[k] > 0 && suplTrust(x).lvl !== 'bad').sort((a, b) => a.prices[k] - b.prices[k]);
+  return L[0] ? { price: +L[0].prices[k], sup: L[0] } : { price: matPrice(k), sup: null };
+}
+
+// ---------- calculator ----------
+function calcState() { const Q = qcfg(); UI.calc = UI.calc || { type: 'trench', L: 100, W: Q.width, D: Q.depth, asph: true, tiles: true, waste: true, jobId: '' }; return UI.calc; }
+function calcQty(c) {
+  const Q = qcfg(); const L = Math.max(0, +c.L || 0), W = Math.max(0, +c.W || 0), D = Math.max(0, +c.D || 0); if (!L || !W || !D) return null;
+  const AW = W + 2 * Q.overlap; const exc = L * W * D; const sand = L * W * Q.sandT; const conc = c.tiles ? L * W * Q.concT : 0;
+  const sub = c.asph ? L * AW * Q.subT : 0; const asph = c.asph ? L * AW * Q.asphT * Q.density : 0; const top = c.asph ? L * W * (Q.subT + Q.asphT) : 0;
+  const back = Math.max(0, exc - sand - conc - top);
+  return { exc: r2(exc), sand: r2(sand * Q.comp), backfill: r2(back * Q.comp), subbase: r2(sub * Q.comp), concrete: r2(conc), asphalt: r2(asph), asphaltArea: r2(c.asph ? L * AW : 0), waste: c.waste ? r2(exc * Q.swell) : 0 };
+}
+function calcLines(c) {
+  const q = calcQty(c); if (!q) return null;
+  const L = ['sand', 'backfill', 'subbase', 'concrete', 'asphalt', 'waste'].filter((k) => q[k] > 0).map((k) => { const o = bestOffer(k); return { k, qty: q[k], unit: SUPPLY[k][1], price: o.price, sup: o.sup, total: r2(q[k] * o.price) }; });
+  const sum = r2(L.reduce((a, x) => a + x.total, 0)); return { q, L, sum, vat: r2(sum * 0.15), all: r2(sum * 1.15) };
+}
+function calcTab() {
+  const c = calcState(); const R = calcLines(c); const J = jobsV().filter((j) => j.st !== 'done').slice(0, 400); const missing = R ? R.L.filter((x) => !x.price).length : 0;
+  const f = (k, label, step) => html`<label class="cfld"><span>${label}</span><input class="in ltr" type="number" inputmode="decimal" min="0" step="${step || '0.01'}" value="${c[k]}" data-change="calc" data-k="${k}"></label>`;
+  return html`<div class="card calc"><div class="row between"><h2 style="font-size:18px;margin:0">حاسبة كميات الحفرية والتكلفة</h2><span class="t-mut" style="font-size:12.5px">حساب تقريبي سريع للطلب — يُعتمد على جداول العقد الموحد</span></div>
+    <div class="seg" role="group" aria-label="نوع الحفر">${[['trench', 'حفر شق (ترنش) لتمديد الكابلات'], ['open', 'حفر مفتوح (غرف، وصلات، محطات)']].map(([k, t]) => html`<button type="button" class="segb" data-act="calc-type" data-k="${k}" aria-pressed="${c.type === k}">${t}</button>`)}</div>
+    <div class="cgrid">${f('L', c.type === 'open' ? 'الطول (م)' : 'طول الحفرية (م)', '1')}${f('W', 'العرض (م)')}${f('D', 'العمق (م)')}
+      <label class="ccheck"><input type="checkbox" data-change="calc" data-k="asph" ${c.asph ? new Safe('checked') : ''}> سطح مسفلت (صبيز + أسفلت)</label><label class="ccheck"><input type="checkbox" data-change="calc" data-k="tiles" ${c.tiles ? new Safe('checked') : ''}> بلاطات حماية خرسانية</label><label class="ccheck"><input type="checkbox" data-change="calc" data-k="waste" ${c.waste ? new Safe('checked') : ''}> إزالة ناتج الحفر</label></div>
+    ${R ? html`<div class="cres"><div class="ckpi"><div><span>حجم الحفر</span><b>${R.q.exc} م³</b></div><div><span>مساحة السفلتة</span><b>${R.q.asphaltArea} م²</b></div><div><span>الإجمالي قبل الضريبة</span><b>${R.sum.toLocaleString('en')} ر.س</b></div><div><span>شامل ضريبة 15٪</span><b>${R.all.toLocaleString('en')} ر.س</b></div></div>
+      <div class="tblw"><table><thead><tr><th scope="col">المادة</th><th scope="col">الكمية</th><th scope="col">سعر الوحدة</th><th scope="col">المورد</th><th scope="col">المبلغ</th></tr></thead><tbody>${R.L.map((x) => html`<tr><td><b>${SUPPLY[x.k][0]}</b></td><td class="ltr">${x.qty} ${x.unit}</td><td class="ltr">${x.price ? x.price + ' ر.س' : html`<span class="pill warn">بدون سعر</span>`}</td><td>${x.sup ? html`${x.sup.company || x.sup.name}` : html`<span class="t-mut">السعر الافتراضي</span>`}</td><td class="ltr"><b>${x.total.toLocaleString('en')}</b></td></tr>`)}
+        <tr class="tot"><td colspan="4"><b>الإجمالي (قبل الضريبة)</b></td><td class="ltr"><b>${R.sum.toLocaleString('en')} ر.س</b></td></tr></tbody></table></div>
+      ${missing ? html`<p class="alert wr">${missing} مواد بلا سعر — أضف الأسعار من «المواد والأسعار» أو في بيانات الموردين.</p>` : ''}
+      <p class="t-mut" style="font-size:12px">الحساب: الحفر = الطول × العرض × العمق · الرمل = الطول × العرض × ${qcfg().sandT} م · الأسفلت = الطول × (العرض + ${qcfg().overlap * 2} م قص) × ${qcfg().asphT} م × ${qcfg().density} طن/م³ · الدفان = الحفر − الرمل − البلاطات − طبقات السطح · الدفان والرمل والصبيز × معامل دمك ${qcfg().comp} · المخلفات = الحفر × ${qcfg().swell}.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end"><label class="cfld" style="flex:1 1 280px"><span>إنشاء طلبات توريد لمعاملة</span><select class="in" data-change="calc" data-k="jobId"><option value="">— اختر المعاملة —</option>${J.map((j) => html`<option value="${j.id}" ${c.jobId === j.id ? new Safe('selected') : ''}>${jobRef(j)} · ${j.district || ''}</option>`)}</select></label>
+        <button class="btn pri" type="button" data-act="calc-req" ${c.jobId ? '' : new Safe('disabled')}>طلب التوريد بهذه الكميات</button><button class="btn" type="button" data-act="calc-ai" ${UI.calcAi && UI.calcAi.busy ? new Safe('disabled') : ''}>${UI.calcAi && UI.calcAi.busy ? 'جارٍ المراجعة…' : 'مراجعة بالذكاء الاصطناعي'}</button><button class="btn ghost" type="button" data-act="calc-csv">تصدير Excel</button></div>
+      ${UI.calcAi && UI.calcAi.text ? html`<div class="aiout">${UI.calcAi.text}</div><p class="t-mut" style="font-size:12px">المصدر: ${UI.calcAi.via}</p>` : ''}</div>` : html`<p class="empty">أدخل الطول والعرض والعمق.</p>`}</div>`;
+}
+function calcCheck(c, R) {
+  const N = []; const Q = qcfg();
+  if (c.type === 'trench' && (+c.W > 1.2)) N.push('عرض الشق أكبر من 1.2 م — راجع هل هو حفر مفتوح.'); if (c.type === 'trench' && +c.D < 0.8) N.push('عمق أقل من 0.8 م قد لا يطابق متطلبات دفن كابلات الجهد المنخفض.');
+  if (+c.D > 1.8) N.push('عمق أكبر من 1.8 م يستلزم دعم جوانب الحفرية وتصريح سلامة.'); if (c.asph && R.q.asphalt / Math.max(1, +c.L) > 0.4) N.push('كمية الأسفلت لكل متر مرتفعة — تحقق من العرض وزيادة القص.');
+  if (!c.asph) N.push('السطح غير مسفلت: لا صبيز ولا أسفلت — تأكد من متطلبات البلدية للإعادة.'); N.push('الكميات شاملة معامل دمك ' + Q.comp + ' للدفان والرمل والصبيز، والمخلفات بمعامل انتفاش ' + Q.swell + '.');
+  return N.map((x) => '• ' + x).join('\n');
+}
+const SUPREG_ACT = {
+  'calc-type': (d) => { const c = calcState(); const Q = qcfg(); c.type = d.k === 'open' ? 'open' : 'trench'; c.W = c.type === 'open' ? Q.openW : Q.width; c.D = c.type === 'open' ? Q.openD : Q.depth; UI.calcAi = null; render(); },
+  'calc-req': () => {
+    const c = calcState(); const j = DB.jobs.find((x) => x.id === c.jobId); const R = calcLines(c); if (!j || !R || !need('request')) return; if (!jobCanEdit(j)) return toast('الطلب لمسؤولي هذه المعاملة.', 'err');
+    openForm('طلبات توريد — ' + jobRef(j), [{ k: 'kinds', label: 'المواد المطلوبة', type: 'checks', opts: R.L.map((x) => [x.k, SUPPLY[x.k][0] + ' — ' + x.qty + ' ' + x.unit]), val: R.L.map((x) => x.k) }, { k: 'due', label: 'مطلوب بتاريخ', type: 'date', val: today() }, { k: 'note', label: 'ملاحظة', type: 'textarea' }], (v) => {
+      const K = [].concat(v.kinds || []); if (!K.length) return 'اختر مادة واحدة على الأقل.'; if (!validDate(v.due)) return 'تاريخ غير صالح.';
+      K.forEach((k) => { const x = R.L.find((y) => y.k === k); if (!x) return; const s = { id: uid('su'), kind: k, qty: x.qty, est: x.qty, price: x.price, due: v.due, note: ('حاسبة: ' + (c.type === 'open' ? 'حفر مفتوح' : 'شق') + ' ' + c.L + '×' + c.W + '×' + c.D + ' م' + (v.note ? ' — ' + String(v.note).trim() : '')).slice(0, 300), st: 'req', by: CUR.name, tm: nowIso(), log: [], suggested: x.sup ? { id: x.sup.id, name: x.sup.company || x.sup.name } : null }; supList(j).push(s); });
+      supNotify(j, { kind: K[0] }, 'طلبات توريد من الحاسبة', 'طلب ' + CUR.name + ': ' + K.map((k) => { const x = R.L.find((y) => y.k === k); return SUPPLY[k][0] + ' ' + x.qty + ' ' + x.unit; }).join(' · ') + '\nالتكلفة التقديرية ' + R.L.filter((x) => K.includes(x.k)).reduce((a, x) => a + x.total, 0).toLocaleString('en') + ' ر.س قبل الضريبة — بانتظار الاعتماد.', true);
+      if (j.flow) flLog(j, j.stage, 'طلبات توريد من الحاسبة: ' + K.map((k) => SUPPLY[k][0]).join('، ')); audit(CUR.name, 'طلبات توريد من الحاسبة', jobRef(j)); UI.supTab = 'req'; toast('أُرسلت ' + K.length + ' طلبات للاعتماد.');
+    }, { ok: 'إرسال' });
+  },
+  'calc-ai': async () => {
+    const c = calcState(); const R = calcLines(c); if (!R) return; UI.calcAi = { busy: true }; render();
+    const sys = 'أنت مهندس كميات لمقاول شبكات كهرباء أرضية في الرياض. راجع حساب كميات حفرية (رمل، دفان، صبيز، خرسانة، أسفلت، مخلفات) بإيجاز بالعربية: هل الأبعاد منطقية لنوع الحفر، وما الكميات التي قد تكون زائدة أو ناقصة، ونصائح لتقليل الهدر والتكلفة. لا تختلق أسعاراً.';
+    const a = await aiChat([{ role: 'system', content: sys }, { role: 'user', content: JSON.stringify({ type: c.type === 'open' ? 'حفر مفتوح' : 'شق ترنش', L: +c.L, W: +c.W, D: +c.D, asphaltSurface: c.asph, tiles: c.tiles, params: qcfg(), quantities: R.q, cost: R.L.map((x) => ({ m: SUPPLY[x.k][0], qty: x.qty, unit: x.unit, price: x.price })) }) }], { tier: 'fast', maxTokens: 700 });
+    UI.calcAi = a ? { text: a.text.slice(0, 3000), via: a.via } : { text: calcCheck(c, R), via: 'مراجعة محلية بقواعد تقريبية (لا يوجد مزود ذكاء اصطناعي مضبوط)' }; render();
+  },
+  'calc-csv': () => { const c = calcState(); const R = calcLines(c); if (!R) return; download(toXlsx([['المادة', 'الكمية', 'الوحدة', 'سعر الوحدة', 'المورد', 'المبلغ']].concat(R.L.map((x) => [SUPPLY[x.k][0], x.qty, x.unit, x.price, x.sup ? x.sup.company || x.sup.name : 'افتراضي', x.total]), [['الإجمالي', '', '', '', '', R.sum], ['ضريبة 15٪', '', '', '', '', R.vat], ['الإجمالي شامل الضريبة', '', '', '', '', R.all]]), 'الحاسبة'), 'حساب-كميات-' + (c.type === 'open' ? 'مفتوح' : 'شق') + '-' + c.L + 'م.xlsx'); },
+  'supl-edit': (d) => {
+    if (!canSupl()) return toast('سجل الموردين لمدير المشروع أو مدير المنصة.', 'err'); const x = (DB.suppliers || []).find((y) => y.id === d.id) || { kinds: [], prices: {} }; const isNew = !x.id;
+    const K = Object.keys(SUPPLY).filter((k) => k !== 'safety');
+    openForm(isNew ? 'مورد جديد' : 'تعديل المورد — ' + (x.company || x.name), [{ k: 'company', label: 'اسم الشركة / المؤسسة', val: x.company || '', req: true, wide: true }, { k: 'name', label: 'اسم المسؤول', val: x.name || '' }, { k: 'phone', label: 'الجوال', ltr: true, val: x.phone || '', ph: '05xxxxxxxx' },
+      { k: 'cr', label: 'رقم السجل التجاري (10 أرقام)', ltr: true, val: x.cr || '' }, { k: 'crExp', label: 'تاريخ انتهاء السجل', type: 'date', val: x.crExp || '' }, { k: 'vat', label: 'الرقم الضريبي (اختياري — 15 رقماً)', ltr: true, val: x.vat || '' }, { k: 'city', label: 'المدينة', val: x.city || 'الرياض' },
+      { k: 'no', label: 'رمز المورد لدينا (اختياري)', ltr: true, val: x.no || '' }, { k: 'kinds', label: 'المواد التي يوردها', type: 'checks', opts: Object.keys(SUPPLY).map((k) => [k, SUPPLY[k][0]]), val: x.kinds || [] }]
+      .concat(K.map((k) => ({ k: 'p_' + k, label: 'سعر ' + SUPPLY[k][0] + ' (ر.س / ' + SUPPLY[k][1] + ')', type: 'number', ltr: true, val: (x.prices || {})[k] || '' })))
+      .concat([{ k: 'crFile', label: 'صورة السجل التجاري (صورة أو PDF)', type: 'file', wide: true }, { k: 'verified', label: 'تحققتُ من السجل التجاري وسريانه لدى وزارة التجارة', type: 'check', val: !!x.verified, wide: true }]), async (v) => {
+      const company = String(v.company || '').trim(); if (company.length < 2) return 'اكتب اسم الشركة.'; const cr = String(v.cr || '').replace(/\D/g, ''); const vat = String(v.vat || '').replace(/\D/g, ''); const ph = String(v.phone || '').replace(/\D/g, '');
+      if (cr && !CR_RX.test(cr)) return 'رقم السجل التجاري يجب أن يكون 10 أرقام.'; if (vat && !VAT_RX.test(vat)) return 'الرقم الضريبي 15 رقماً يبدأ وينتهي بـ 3.'; if (ph && !/^9665\d{8}$/.test(normPhone(ph))) return 'رقم جوال سعودي غير صالح.'; if (v.crExp && !validDate(v.crExp)) return 'تاريخ غير صالح.';
+      if (v.no && !/^[A-Za-z0-9\-]{1,20}$/.test(String(v.no).trim())) return 'رمز المورد: حروف لاتينية وأرقام.'; if (cr && (DB.suppliers || []).some((y) => y.id !== x.id && y.cr === cr)) return 'هذا السجل التجاري مسجل لمورد آخر.';
+      if (v.verified && !cr) return 'لا يمكن التوثيق بدون رقم السجل التجاري.'; const prices = {}; for (const k of K) { const n = +v['p_' + k]; if (v['p_' + k] !== '' && v['p_' + k] != null && !(n >= 0 && n < 1e6)) return 'سعر غير صالح: ' + SUPPLY[k][0]; if (n > 0) prices[k] = r2(n); }
+      const f = v.crFile && v.crFile.size ? v.crFile : null; let crFile = x.crFile || '';
+      if (f) { if (f.size > 10 * 1024 * 1024 || !(/^image\//.test(f.type) || f.type === 'application/pdf')) return 'صورة أو PDF حتى 10 ميجابايت.'; const id = uid('f'); try { await filePut(id, f); } catch (e) { return 'تعذّر حفظ الملف.'; } if (crFile) fileDel(crFile); crFile = id; }
+      Object.assign(x, { company: company.slice(0, 100), name: String(v.name || '').trim().slice(0, 80) || company.slice(0, 80), phone: ph ? normPhone(ph) : '', cr, crExp: v.crExp || '', vat, city: String(v.city || '').trim().slice(0, 40), no: String(v.no || '').trim() || cr, kinds: [].concat(v.kinds || []).filter((k) => SUPPLY[k]), prices, crFile });
+      x.verified = v.verified ? (x.verified && x.verified.cr === cr ? x.verified : { by: CUR.name, tm: nowIso(), cr }) : null;
+      if (isNew) { x.id = uid('sp'); x.active = true; x.tm = nowIso(); DB.suppliers = (DB.suppliers || []).concat([x]); } audit(CUR.name, isNew ? 'إضافة مورد' : 'تعديل مورد', company + (cr ? ' · سجل ' + cr : '')); toast(isNew ? 'أُضيف المورد.' : 'حُفظ المورد.');
+    }, { ok: 'حفظ' });
+  },
+  'supl-toggle': (d) => { if (!canSupl()) return; const x = (DB.suppliers || []).find((y) => y.id === d.id); if (!x) return; x.active = x.active === false; audit(CUR.name, x.active ? 'تفعيل مورد' : 'إيقاف مورد', x.company || x.name); save(); render(); },
+  'supl-file': async (d) => { const x = (DB.suppliers || []).find((y) => y.id === d.id); if (!x || !x.crFile) return; try { const b = await fileGet(x.crFile); if (!b) return toast('الملف غير محفوظ على هذا الجهاز.', 'err'); window.open(URL.createObjectURL(b), '_blank', 'noopener'); } catch (e) { toast('تعذّر فتح الملف.', 'err'); } },
+  'mat-price': () => {
+    if (!canSupl()) return toast('الأسعار لمدير المشروع أو مدير المنصة.', 'err'); const K = Object.keys(SUPPLY).filter((k) => k !== 'safety');
+    openForm('الأسعار الافتراضية للمواد', K.map((k) => ({ k, label: SUPPLY[k][0] + ' (ر.س / ' + SUPPLY[k][1] + ')', type: 'number', ltr: true, val: matPrice(k) || '' })), (v) => {
+      const o = {}; for (const k of K) { const n = +v[k]; if (v[k] !== '' && !(n >= 0 && n < 1e6)) return 'سعر غير صالح: ' + SUPPLY[k][0]; if (n > 0) o[k] = r2(n); } DB.matPrices = o; audit(CUR.name, 'تعديل أسعار المواد', JSON.stringify(o));
+    }, { ok: 'حفظ', note: 'يُستخدم السعر الافتراضي عندما لا يوجد سعر من مورد موثوق.' });
+  },
+};
+function supplierTab() {
+  const S = (DB.suppliers || []).slice().sort((a, b) => (a.active === false) - (b.active === false) || String(a.company || a.name).localeCompare(String(b.company || b.name), 'ar'));
+  const orders = (id) => DB.jobs.reduce((n, j) => n + (j.supply || []).filter((s) => s.supplier && s.supplier.id === id).length, 0);
+  const trusted = S.filter((x) => x.active !== false && suplTrust(x).lvl === 'ok').length;
+  return html`<div class="card"><div class="row between" style="flex-wrap:wrap;gap:8px"><div><h2 style="font-size:18px;margin:0">سجل الموردين</h2><p class="t-mut" style="margin:2px 0 0;font-size:12.5px">${S.length} مورد · ${trusted} موثوق (سجل تجاري ساري + صورة السجل + تحقق المدير)</p></div>${canSupl() ? html`<button class="btn pri" type="button" data-act="supl-edit" data-id="">+ مورد جديد</button>` : ''}</div>
+    ${S.length ? html`<div class="suplist">${S.map((x) => { const t = suplTrust(x); return html`<article class="supc ${x.active === false ? 'off' : ''}"><div class="row between" style="gap:8px;align-items:flex-start"><div><b class="supc-n">${x.company || x.name}</b><small>${[x.name !== x.company ? x.name : '', x.city].filter(Boolean).join(' · ')}</small></div><span class="pill ${x.active === false ? 'mutp' : t.lvl}">${x.active === false ? 'موقوف' : t.t}</span></div>
+      <dl class="supc-d"><div><dt>السجل التجاري</dt><dd class="ltr">${x.cr || '—'}${x.crExp ? ' · حتى ' + x.crExp : ''}</dd></div><div><dt>الرقم الضريبي</dt><dd class="ltr">${x.vat || '—'}</dd></div>${x.no && x.no !== x.cr ? html`<div><dt>رمز المورد</dt><dd class="ltr">${x.no}</dd></div>` : ''}<div><dt>المواد</dt><dd>${(x.kinds || []).map((k) => SUPPLY[k] ? SUPPLY[k][0] + (x.prices && x.prices[k] ? ' ' + x.prices[k] + ' ر.س' : '') : k).join('، ') || '—'}</dd></div><div><dt>الطلبات</dt><dd>${orders(x.id)}</dd></div></dl>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${contactLinks({ name: x.name || x.company, phone: x.phone })}${x.crFile ? html`<button class="btn sm ghost" type="button" data-act="supl-file" data-id="${x.id}">صورة السجل</button>` : ''}${canSupl() ? html`<button class="btn sm" type="button" data-act="supl-edit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" type="button" data-act="supl-toggle" data-id="${x.id}">${x.active === false ? 'تفعيل' : 'إيقاف'}</button>` : ''}</div></article>`; })}</div>` : html`<p class="empty">لا موردين بعد.</p>`}</div>`;
+}
+function materialsTab() {
+  const K = Object.keys(SUPPLY).filter((k) => k !== 'safety');
+  return html`<div class="card"><div class="row between"><h2 style="font-size:18px;margin:0">المواد والأسعار</h2>${canSupl() ? html`<button class="btn" type="button" data-act="mat-price">تعديل الأسعار الافتراضية</button>` : ''}</div>
+    <div class="tblw"><table><thead><tr><th scope="col">المادة</th><th scope="col">الاستخدام</th><th scope="col">الوحدة</th><th scope="col">السعر الافتراضي</th><th scope="col">أفضل عرض موثوق</th><th scope="col">الموردون</th></tr></thead><tbody>${K.map((k) => { const o = bestOffer(k); const n = suplActive().filter((x) => (x.kinds || []).includes(k)).length; return html`<tr><td><b>${SUPPLY[k][0]}</b></td><td>${SUPPLY[k][2]}</td><td>${SUPPLY[k][1]}</td><td class="ltr">${matPrice(k) ? matPrice(k) + ' ر.س' : '—'}</td><td>${o.sup ? html`<b class="ltr">${o.price} ر.س</b> — ${o.sup.company || o.sup.name}` : '—'}</td><td>${n}</td></tr>`; })}</tbody></table></div></div>`;
+}
 
 // ---- module: 90-quals.js ----
 // ================= 90 · qualifications (courses, TUV, SEC authorization cards) + branch/crew structure =================
@@ -4270,6 +4488,10 @@ function startDemo() {
   DB.users = demoUsers.map((x, i) => ({ id: 'demo-' + i, name: x[0], iqama: '2' + String(100000000 + i), phone: '9665000009' + String(i).padStart(2, '0'), email: 'demo' + i + '@example.com', role: x[1], scope: x[2] ? { spec: x[2] } : {}, active: true, created: nowIso() }));
   DB.jobs.filter((j) => j.flow && ['elec', 'asphalt', 'dig'].includes(j.stage)).slice(0, 4).forEach((j) => { j.elecEng = { name: 'م. خالد العنزي', iqama: '2100000004', phone: '966500000904' }; });
   DB.reqs = [{ id: uid('r'), name: 'فهد القحطاني', iqama: '1098765432', phone: '966500000777', email: '', role: 'eng', msg: 'طلب صلاحية مهندس تنفيذ — حساب تجريبي.', tm: nowIso(), st: 'pending' }];
+  // demo only: fictional suppliers (CR numbers are placeholders) and indicative prices to show the calculator
+  DB.matPrices = { sand: 45, backfill: 30, subbase: 55, concrete: 320, asphalt: 260, waste: 25 };
+  DB.suppliers = [{ id: 'sp-d1', company: 'مؤسسة الرمال الذهبية للتوريدات (تجريبي)', name: 'سعد العتيبي', phone: '966500000811', cr: '1010000001', crExp: addDays(300), vat: '300000000000003', city: 'الرياض', no: 'SUP-01', kinds: ['sand', 'backfill', 'subbase'], prices: { sand: 42, backfill: 28, subbase: 52 }, crFile: '', verified: { by: 'زائر تجريبي', tm: nowIso(), cr: '1010000001' }, active: true },
+    { id: 'sp-d2', company: 'شركة الطرق المتحدة للأسفلت (تجريبي)', name: 'ماجد الحربي', phone: '966500000812', cr: '1010000002', crExp: addDays(20), vat: '', city: 'الرياض', no: 'SUP-02', kinds: ['asphalt', 'concrete'], prices: { asphalt: 255, concrete: 310 }, crFile: '', verified: null, active: true }];
   CUR = DB.users[0]; UI.view = 'dash'; UI.sel = 'E-07';
   audit(CUR.name, 'نجاح', 'دخول بالوضع التجريبي');
   requestService('E-07', 'gcb'); UI.view = 'dash'; render();
@@ -5931,6 +6153,7 @@ document.addEventListener('submit', (e) => { const form = e.target.closest('[dat
 document.addEventListener('change', (e) => {
   const el = e.target.closest('[data-change]'); if (!el) return; const k = el.dataset.change;
   if (k === 'fu-sel') { UI[el.dataset.k] = el.value; render(); return; }
+  if (k === 'calc') { const c = calcState(); const f = el.dataset.k; c[f] = el.type === 'checkbox' ? el.checked : f === 'jobId' ? el.value : Math.max(0, Math.min(f === 'L' ? 100000 : 20, +el.value || 0)); UI.calcAi = null; render(); return; }
   if (k === 'fu-route') { if (el.value) ACT['fl-rep-to']({ id: el.dataset.id, k: el.value }); return; }
   if (k === 'wa-mode') { WA_MODE = el.value === 'web' ? 'web' : 'app'; try { localStorage.setItem('maydan_wa', WA_MODE); } catch (err) { /* private mode */ } toast(WA_MODE === 'web' ? 'سيُفتح واتساب ويب على هذا الجهاز.' : 'سيُفتح تطبيق واتساب.'); render(); return; } const P = cfg().providers; const p = P && P.find((x) => x.id === el.dataset.id);
   if (k === 'emp-import' && el.files && el.files[0]) { if (!need('data')) return; const file = el.files[0]; el.value = ''; readSheetFile(file).then((rows) => { const r = importEmployees(rows); cfg().odoo.lastImport = nowIso(); audit(CUR.name, 'استيراد الموظفين', file.name + ': +' + r.added + ' / ' + r.updated); UI.empReport = 'استيراد ' + file.name + ': ' + r.total + ' سجل — أُضيف ' + r.added + '، حُدّث ' + r.updated + '. بلا رقم إقامة: ' + r.noIqama + '، بلا جوال: ' + r.noPhone + ' (الجوال مطلوب لإنشاء حساب دخول).'; UI.view = 'users'; UI.usersTab = 'emps'; save(); render(); }).catch((err) => toast('تعذّر قراءة الملف: ' + err.message, 'err')); return; }
@@ -5963,7 +6186,7 @@ document.addEventListener('change', (e) => {
     fr.readAsText(el.files[0].size > 5e6 ? new Blob() : el.files[0]);
   }
 });
-Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT, CREWOPS_ACT, FOLLOWUP_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
+Object.assign(ACT, FL_ACT, SEARCH_ACT, QUALS_ACT, ORG_ACT, DRIVE_ACT, SHEET_ACT, PROFILE_ACT, WORK_ACT, CREWOPS_ACT, FOLLOWUP_ACT, CLUSTER_ACT, SUPREG_ACT); document.addEventListener('keydown', profileKey); ['q-sel', 'emp-edit', 'srch-crew'].forEach((k) => { const f = ACT[k]; ACT[k] = (d, el, ev) => { if (PF) profileClose(); return f(d, el, ev); }; }); if (!SERVER_PAGE && location.protocol === 'https:' && 'serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); } document.addEventListener('keydown', searchKey); Object.assign(FORMS, HSE_FORMS); applyActRules(ACT);
 const INPUTS = { 'top-q': 'topQ', 'q-q': 'qQ', 'org-q': 'orgQ', 'g-q': 'gQ', 'card-q': 'cardQ', 'eq-q': 'eqQ', 'tx-q': 'txQ', 'emp-q': 'empQ', 'fl-q': 'flQ', 'task-q': 'taskQ' };
 document.addEventListener('input', (e) => { const el = e.target.closest('[data-input]'); if (!el || !INPUTS[el.dataset.input]) return; if (el.dataset.input === 'top-q') setTopQ(el.value); else UI[INPUTS[el.dataset.input]] = el.value; const pos = el.selectionStart; const sel = '[data-input="' + el.dataset.input + '"]'; render(); const n = $(sel); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
 // drag & drop ordering for jobs

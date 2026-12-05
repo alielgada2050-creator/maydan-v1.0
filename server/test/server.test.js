@@ -212,3 +212,11 @@ test('loans between crews: lending engineer approves, nobody else can move items
   guardState(engB, ON, back);
   const del = JSON.parse(JSON.stringify(ON)); del.loans = []; assert.throws(() => guardState(engA, ON, del), /حذف/);
 });
+
+test('material prices: only the project manager (or admin) changes them', () => {
+  const { guardState } = require('../index.js');
+  const S = { settings: {}, users: [], crews: [], jobs: [], matPrices: { sand: 40 } };
+  const n = JSON.parse(JSON.stringify(S)); n.matPrices.sand = 1;
+  guardState({ id: 'p', role: 'pm', name: 'pm', phone: '0500000003', scope: {} }, S, n);
+  assert.throws(() => guardState({ id: 'e', role: 'eng', name: 'e', phone: '0500000004', scope: { crews: [] } }, S, n), /أسعار المواد/);
+});

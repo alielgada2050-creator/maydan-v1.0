@@ -92,22 +92,30 @@ function flDetail(j) {
 
 // ---------- cluster map ----------
 function flClusterList() {
-  const d = UI.flDay || 'week'; const off = UI.flOff || ''; const tm = addDays(1);
-  const J = flJobs().filter(jobInScope).filter((j) => flActive(j) && (!off || j.office === off) && (d === 'all' || (d === 'tomorrow' ? j.date === tm : daysTo(j.date) >= -1 && daysTo(j.date) <= 7)));
+  const d = UI.clDay || 'all'; const off = UI.flOff || ''; const tm = addDays(1); const kf = UI.clKind || '', wf = UI.clWo || '';
+  const J = flJobs().filter(jobInScope).filter((j) => flActive(j) && (!off || j.office === off) && (!kf || clKind(j) === kf) && (!wf || woCode(j) === wf)
+    && (d === 'all' || (d === 'tomorrow' ? j.date === tm : d === 'c21' ? Math.abs(daysTo(clDate(j) || today())) <= CL_WIN : daysTo(j.date) >= -1 && daysTo(j.date) <= 7))).map(clEnrich);
   return { J, C: flClusters(J, UI.flRad || cfg().flow.clusterKm) };
 }
 function viewCluster() {
-  const { J, C } = flClusterList(); const sv = flSavings(C); const rad = UI.flRad || cfg().flow.clusterKm; const d = UI.flDay || 'week';
+  const { J, C } = flClusterList(); const sv = flSavings(C); const rad = UI.flRad || cfg().flow.clusterKm; const d = UI.clDay || 'all'; const kf = UI.clKind || '', wf = UI.clWo || '';
+  const wos = [...new Set(flJobs().filter(flActive).map(woCode).filter(Boolean))].sort();
   return html`<div class="ph"><div><h1 style="font-size:28px">خريطة الكلاستر والنطاق الجغرافي</h1><p>تجميع المعاملات المتقاربة حسب المسافة والحي والمحطة والمخطط، لتنسيق السلامة والمعدات والمراقبين والسفلتة مرة واحدة. الإحداثيات في البيانات التجريبية تقريبية للعرض.</p></div></div>
   <div class="row"><div class="chips" role="group" aria-label="نطاق التجميع">${[1, 2, 5].map((r) => html`<button type="button" class="chip" data-act="fl-rad" data-k="${r}" aria-pressed="${rad === r}">${r} كم</button>`)}</div>
-    <div class="chips" role="group" aria-label="الفترة">${[['tomorrow', 'الغد'], ['week', 'هذا الأسبوع'], ['all', 'الكل']].map((x) => html`<button type="button" class="chip" data-act="fl-day" data-k="${x[0]}" aria-pressed="${d === x[0]}">${x[1]}</button>`)}</div>
+    <div class="chips" role="group" aria-label="الفترة">${[['tomorrow', 'الغد'], ['week', 'هذا الأسبوع'], ['c21', 'دورة 21 يوماً'], ['all', 'كل غير المنفذة']].map((x) => html`<button type="button" class="chip" data-act="cl-day" data-k="${x[0]}" aria-pressed="${d === x[0]}">${x[1]}</button>`)}</div>
+    <div class="chips" role="group" aria-label="نوع التنسيق"><button type="button" class="chip" data-act="cl-kind" data-k="" aria-pressed="${!kf}">الحفر والكهرباء</button>${Object.entries(CL_KIND).map(([k, t]) => html`<button type="button" class="chip" data-act="cl-kind" data-k="${k}" aria-pressed="${kf === k}">${t}</button>`)}</div>
+    <div class="chips" role="group" aria-label="نوع أمر العمل"><button type="button" class="chip" data-act="cl-wo" data-k="" aria-pressed="${!wf}">كل أوامر العمل</button>${wos.map((w) => html`<button type="button" class="chip" data-act="cl-wo" data-k="${w}" aria-pressed="${wf === w}">${w}</button>`)}</div>
     <div class="chips" role="group" aria-label="المكتب"><button type="button" class="chip" data-act="fl-off" data-k="" aria-pressed="${!UI.flOff}">كل المكاتب</button>${DB.lists.offices.map((o) => html`<button type="button" class="chip" data-act="fl-off" data-k="${o}" aria-pressed="${UI.flOff === o}">${o}</button>`)}</div></div>
   <div class="flkpi"><div class="flk"><span>معاملات في الفترة</span><b>${J.length}</b></div><div class="flk"><span>كلاسترات</span><b>${C.length}</b></div><div class="flk"><span>كلاسترات متعددة</span><b class="t-warn">${C.filter((c) => c.jobs.length > 1).length}</b></div><div class="flk"><span>زيارات يمكن توفيرها</span><b class="t-ok">${sv.trips}</b></div><div class="flk"><span>وفر تقديري</span><b class="t-ok">${sv.sar.toLocaleString('en')} ر.س</b></div></div>
+  ${clPanel(flJobs().filter(jobInScope).filter((j) => flActive(j) && (!kf || clKind(j) === kf) && (!wf || woCode(j) === wf)))}
   <div class="clwrap"><div class="card" style="padding:0;overflow:hidden"><div id="cmap" class="cmap" role="region" aria-label="خريطة الكلاستر"></div>
     <div class="row" style="padding:10px 14px;font-size:12px;gap:12px">${FL_FULL.filter((s) => s !== 'closed').map((s) => html`<span class="row" style="gap:4px"><i class="dot" style="background:${FL_COLORS[s]}"></i>${FL_STAGES[s][0]}</span>`)}</div></div>
     <div class="cllist">${C.map((c, i) => html`<article class="card clcard ${c.jobs.length > 1 ? 'multi' : ''}"><div class="row between"><b>كلاستر ${i + 1} — ${c.district}</b><span class="pill ${c.jobs.length > 1 ? 'warn' : 'mutp'}">${c.jobs.length} معاملة</span></div>
       <span class="t-mut" style="font-size:12px">${c.offices.join('، ')} · ${c.meters} م حفر · نصف قطر ${c.rad.toFixed(1)} كم</span>
-      <ul class="nb">${c.jobs.map((j) => html`<li><button type="button" class="lnk" data-act="fl-open" data-id="${j.id}">${j.baseNo || j.id} — ${j.kind}</button><span class="t-mut">${j.date} · ${FL_STAGES[j.stage][0]}</span></li>`)}</ul>
+      ${clBatches(c.jobs).map((b, bi, all) => html`${all.length > 1 || c.jobs.length > 1 ? html`<p class="clb">الدفعة ${bi + 1}: ${b.from || '—'} ← ${b.to || '—'} · ${b.jobs.length} معاملة${b.exp ? ' · أقرب انتهاء رخصة ' + b.exp : ''}</p>` : ''}
+      <ul class="nb">${b.jobs.map((j) => html`<li><button type="button" class="lnk" data-act="fl-open" data-id="${j.id}">${j.baseNo || clRef(j)}${j.baseNo && woCode(j) ? " (" + woCode(j) + ")" : ""} — ${j.kind}</button><span class="t-mut">${clDate(j)} · ${FL_STAGES[j.stage] ? FL_STAGES[j.stage][0] : j.stage}${[j.plan ? 'مخطط ' + j.plan : '', j.station ? 'محطة ' + j.station : '', j.plot ? 'قطعة ' + j.plot : ''].filter(Boolean).map((x) => ' · ' + x).join('')}</span>
+        <span class="row" style="gap:4px"><button type="button" class="chip sm ${clKind(j) === 'dig' ? 'cl-dig' : 'cl-el'}" data-act="cl-setkind" data-id="${j.id}" title="تبديل نوع التنسيق">${CL_KIND[clKind(j)]}</button>${j.link ? html`<span class="pill ok">مرتبطة</span>` : ''}</span></li>`)}</ul>
+      ${b.jobs.length > 1 && can('notify') && b.jobs.some((j) => !j.link || j.link !== b.jobs[0].link) ? html`<button class="btn sm" type="button" data-act="cl-link" data-ids="${b.jobs.map((j) => j.id).join(',')}">ربط الدفعة ${bi + 1} وتنفيذها معاً</button>` : ''}`)}
       ${c.jobs.length > 1 && can('notify') ? html`<button class="btn sm pri" type="button" data-act="fl-cl-coord" data-i="${i}">إرسال تنسيق موحّد للمهندسين</button>` : ''}</article>`)}${C.length ? '' : html`<p class="t-mut">لا توجد معاملات في هذه الفترة.</p>`}</div></div>
   <div class="card"><div class="row between"><h2 style="font-size:17px">التحليل الذكي للتنسيق</h2><button class="btn pri" type="button" data-act="fl-ai" ${UI.flAi && UI.flAi.busy ? new Safe('disabled') : ''}>${UI.flAi && UI.flAi.busy ? 'جارٍ التحليل…' : 'حلّل خطة الأسبوع'}</button></div>
     ${UI.flAi && UI.flAi.text ? html`<div class="aiout">${UI.flAi.text}</div><p class="t-mut" style="font-size:12px">المصدر: ${UI.flAi.via}</p>` : html`<p class="t-mut">يقترح ترتيب التنفيذ لكل كلاستر، وتوحيد توريد السلامة والإنارة، وتسلسل الكهرباء ثم السفلتة قبل انتهاء الرخص. يعمل بمزودي الذكاء الاصطناعي المجانيين (OpenRouter وGroq وGemini) أو بتحليل محلي.</p>`}</div>`;
@@ -196,7 +204,7 @@ async function flThumbs() {
 // ---------- render hooks ----------
 function flBeforeRender() { if (CMAP) { CMAP.remove(); CMAP = null; } }
 function flAfterRender() {
-  if (CUR && FL_TICKED !== today() && DB.roster) { FL_TICKED = today(); if (flTick()) setTimeout(render, 0); }
+  if (CUR && !['hr', 'ops', 'viewer'].includes(CUR.role) && FL_TICKED !== today() && DB.roster) { FL_TICKED = today(); if (flTick()) setTimeout(render, 0); }
   if (UI.view === 'cluster') flMountCluster();
   if (UI.view === 'cards') flThumbs();
 }
@@ -278,7 +286,7 @@ const FL_ACT = {
   'fl-open': (d) => { UI.flSel = d.id; if (UI.view !== 'cluster') UI.view = 'flow'; render(); const el = $('.fldetail'); if (el && UI.view === 'flow') el.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
   'fl-goto': (d) => { UI.view = 'flow'; UI.flSel = d.id; render(); },
   'fl-close-detail': () => { UI.flSel = null; render(); },
-  'fl-off': (d) => { UI.flOff = d.k; render(); }, 'fl-rad': (d) => { UI.flRad = +d.k; render(); }, 'fl-day': (d) => { UI.flDay = d.k; render(); },
+  'fl-off': (d) => { UI.flOff = d.k; render(); }, 'fl-rad': (d) => { UI.flRad = +d.k; render(); }, 'fl-day': (d) => { UI.flDay = d.k; render(); }, 'cl-day': (d) => { UI.clDay = d.k; render(); },
   'in-role': (d) => { UI.inRole = d.k; render(); }, 'in-st': (d) => { UI.inSt = d.k; render(); }, 'rep-k': (d) => { UI.repK = d.k; render(); },
   'fl-coord': (d) => { const j = DB.jobs.find((x) => x.id === d.id); if (!j || !need('notify')) return; const n = flCoordinate(j, 'manual'); save(); toast('أُرسل تنبيه التنسيق لقسم الرخص' + (n ? ' والمهندسين (' + n + ' معاملات قريبة)' : '') + '.'); render(); },
   'fl-adv': (d) => {
