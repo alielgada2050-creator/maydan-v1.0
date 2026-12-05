@@ -664,6 +664,19 @@ html[data-theme=dark] .cc-ok{background:#052E16;color:#BBF7D0;border-color:#1665
 .supc-d{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:0}.supc-d dt{font-size:11.5px;color:var(--mut)}.supc-d dd{margin:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .clpairs{display:grid;gap:8px}.clp{list-style:none;margin:0;padding:0;display:grid;gap:6px}.clp li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;border-inline-start:4px solid #C2410C}.clp li>div{flex:1 1 260px;display:grid;min-width:0}.clp small{color:var(--mut);font-size:12px}.clp .clwhy{color:var(--acc);font-weight:600}
 .clb{margin:8px 0 2px;font-size:12.5px;font-weight:700;color:var(--acc)}.chip.sm{min-height:28px;padding:0 10px;font-size:12px}.chip.cl-dig{border-color:#F59E0B}.chip.cl-el{border-color:#2563EB}
+/* v25 · animated tower scene behind the login and the header; larger platform name */
+.hero-scene{position:absolute;inset:0;z-index:0;pointer-events:none;color:#CBD5E1;opacity:.5;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 38%,#000 70%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 38%,#000 70%)}.hero-h .hero-scene{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 60%);mask-image:linear-gradient(to left,transparent 0,#000 60%)}.hero-scene .scn{width:100%;height:100%;display:block}
+.hero-formal>*:not(.hero-scene){position:relative;z-index:1}.hero-h .hero-scene{opacity:.55}.hero-h .hero-scene.on-cover{opacity:.4;color:#E2E8F0}.hero-h .hh-in{z-index:1}.hero-h::before{z-index:0}
+.scn-world{transform-origin:30% 90%;animation:scnCam 26s cubic-bezier(.45,0,.55,1) infinite alternate}
+.scn-cab path{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.75}.scn-ground{stroke:currentColor;stroke-width:1;opacity:.35}
+.scn-flow path{fill:none;stroke:#7DD3FC;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 220;animation:scnFlow 4s linear infinite;filter:drop-shadow(0 0 4px #38BDF8)}
+@keyframes scnCam{from{transform:translateX(-26px) scale(1)}to{transform:translateX(26px) scale(1.06)}}
+@keyframes scnFlow{to{stroke-dashoffset:-224}}
+@media (prefers-reduced-motion:reduce){.scn-world,.scn-flow path{animation:none}}
+.af-brand{gap:16px;align-items:center}.auth .hero-formal .af-name,.af-name{font-size:clamp(40px,4.6vw,64px);line-height:1;font-weight:900;letter-spacing:-.01em;color:#fff;display:block}.af-brand .brand-sub{font-size:13px;letter-spacing:.12em;color:#7DD3FC;margin-top:6px}
+.hero-h .hh-app b{font-size:clamp(26px,2.6vw,36px);font-weight:900;line-height:1.1}.hero-h .hh-app{gap:10px;align-items:center}
+.hc-name{font-size:22px;font-weight:900}
+@media (max-width:760px){.af-name{font-size:40px}.hero-h .hh-app b{font-size:26px}}
 </style>
 </head>
 <body>
